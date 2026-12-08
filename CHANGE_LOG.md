@@ -1,8 +1,47 @@
 # INFO
 
-This log contains changes made to the project. Each entry contains changed made after the last version but before the number was changed. Any changes made after a number change are considered part of the next release. This is regardless if versions are still being released with that version number attached. 
+This log contains changes made to the project. Each entry contains changed made after the last version but before the number was changed. Any changes made after a number change are considered part of the next release. This is regardless if versions are still being released with that version number attached.
 
 # Versions
+
+## 1.14.4-6.5.x - Unreleased (MC 1.14 port)
+
+Migrated the mod from Minecraft 1.12.2 to 1.14.4. The bulk of the port is import/API updates
+and internal data-structure changes to match the new Forge/vanilla APIs (block state flattening,
+deferred registries, voxel shapes, etc.) - summarized below as a single line rather than listing
+every mechanical change, since most of it isn't meaningful to document individually. Only
+genuinely new surfaces (things a player or another mod author would notice) are called out.
+
+Note: several gameplay features/fixes (sword missile, radioactive block decay, EMP rework, held-item
+missile, Korean translations, etc.) were developed on a shared 1.12/1.14 branch and are already
+documented under their respective `1.12.2-6.x.x` entries above/below - they apply to this version
+too but are not repeated here.
+
+### User Facing Changes
+
+* Changed: migrated to Minecraft 1.14.4
+* Changed: mod id/resource domain shortened from `icbmclassic` to `icbm` - any resource/data pack
+  overrides or saved block/item ids referencing the old domain will need to be updated
+* Renamed: "Defuser" item to "Deactivation Tool" (functionality unchanged for now; intended to be
+  expanded to work on more than EOD-flagged blocks/entities)
+* Changed: block drops for ICBM blocks now use vanilla loot tables instead of hardcoded drop logic
+
+### Dev Facing Changes
+
+* Added: data generators for block states, item models, recipes, and loot tables - new
+  block/item variants should be added via data gen rather than hand-written JSON where possible
+* Changed: block/tile registration now goes through Forge's `DeferredRegister` instead of manual
+  registry calls
+* Changed: in-game GUIs (launcher screen, EMP tower, radar) migrated to vanilla's `Widget`/
+  `IGuiEventListener` system instead of the mod's own GUI component/tooltip interfaces
+* Changed: internal position/geometry helpers (`Pos`, `Cube`, `Rectangle`, `Quaternion`, the
+  world-position interfaces) removed in favor of vanilla `BlockPos`/`Vec3d`
+* Removed: the `IExplosive` capability interface and `ExplosiveDefuseEvent` (explosive
+  customization system) - not yet replaced for 1.14; external addons relying on these will need
+  to wait for a replacement API
+* Fixed: access transformers not applying correctly for external mods depending on ICBM-Classic
+* Changed: translations moved from the legacy `.lang` format to `en_us.json`
+* Added: `mods.toml` metadata (replaces `mcmod.info`)
 
 ## 1.12.2-6.4.1 - September 30th, 2024
 
@@ -63,7 +102,7 @@ Order of chance is destruction -> engine/guidance -> payload. Chance is less tha
     * guidance -> set to deadlogic zero fuel, falls out of sky but maintains existing velocity
 * Payload: 10%
     * ExMissile -> explosive
-    * ActionMissile(cluster) -> action
+    * ActionMissile (cluster) -> action
     * SAM -> Explosion: 1f
 
 ### Dev Changes
@@ -89,7 +128,7 @@ Order of chance is destruction -> engine/guidance -> payload. Chance is less tha
 * Added: configs for radar station
 * Changed: simulation enter height to 500 from 250
 * Changed: simulation exit height to 450 from 250
-* Changed: simulation exit speed to 1m/t from 2m/t 
+* Changed: simulation exit speed to 1m/t from 2m/t
 * Changed: sam firing delay from %tick to countdown reset
 * Changed: sam firing delay to 40 ticks from 10 ticks
 * Fixed: config gui crash due to parsing error
@@ -127,7 +166,7 @@ TODO finish
 * Added: launcher rotation system
 * Added: launcher firing solution system
 * Added: uuid for launchers to track firing events
-* Fixed(workaround): flying block crashing due to mods with broken block renders
+* Fixed (workaround): flying block crashing due to mods with broken block renders
 * Fixed: redmatters not handling removal of explosive entities causing antimatter to fail to kill redmatter
 * Fixed: some issues with redmatter movement
 * Fixed: collision issues with redmatter causing issues with antimatter not killing redmatter
@@ -206,7 +245,6 @@ Mostly dev changes for CC addon https://github.com/BuiltBrokenModding/ICBM-Class
 ## 5.2.1 - April 25th, 2023
 
 * Fixed: redmatter init not getting config scale due to unimplemented method
-
 
 ## 5.2.0 - April 25th, 2023
 
@@ -367,6 +405,7 @@ New ray traces system works by tracing towards the edge of the collection bound.
 ## 4.0.1 - March 28th, 2020
 
 ### Runtime Changes
+
 * Added: dustSulfur to ore dictionary
 * Added: dustSaltpeter to ore dictionary
 * Fixed: Grenade infinite looping when accessing capability
@@ -375,88 +414,95 @@ New ray traces system works by tracing towards the edge of the collection bound.
 * Removed: random drop spread from tnt defuse
 
 ### Developer Changes
+
 * Added: sonar code scanning
 * Added: JaCoCo code coverage reporting
 * Added: github action pipeline
-* Changed: IExplosiveData#getTier() to be non-null
+* Changed: IExplosiveData#getTier () to be non-null
 
 ## 4.0.0
 
 This is not a complete list as we got lazy tracking things in the change log. Cutting this version after commit 9f4470b63e5d535a74e72b5a5b39c3fa988c3988
 
 ### Runtime Changes
- * Added: lang support to most chat commands
- * Added: Launch button to launcher control panels
- * Added: Launch button to cruise launcher
- * Added: Tooltip to rocket launcher to indicate that it can fire any missile when the player is in creative mode
- * Added: Configuration option to dis-/allow antimatter blast destroying blocks (set to not destroy blocks by default)
- * Added: Configuration option to dis-/allow antimatter blast killing entities (set to not kill entities by default)
- * Added: Configuration options to set the amount of time bomb carts, explosives, and grenades should take to explode after being ignited (seperate config options per bomb cart/explosive/grenade type)
 
- * Changed: Explosion resistance of concrete blocks (reinforced concrete is now more resistant than vanilla obsidian)
- * Changed: Anti-Gravitational blast no longer affects creative players
+* Added: lang support to most chat commands
+* Added: Launch button to launcher control panels
+* Added: Launch button to cruise launcher
+* Added: Tooltip to rocket launcher to indicate that it can fire any missile when the player is in creative mode
+* Added: Configuration option to dis-/allow antimatter blast destroying blocks (set to not destroy blocks by default)
+* Added: Configuration option to dis-/allow antimatter blast killing entities (set to not kill entities by default)
+* Added: Configuration options to set the amount of time bomb carts, explosives, and grenades should take to explode after being ignited (seperate config options per bomb cart/explosive/grenade type)
 
- * Fixed: Gui background and tooltips not being drawn
- * Fixed: Several minor things in English and German localization
- * Fixed: Orientation of placed down anvil explosive
- * Fixed: Contagious explosive removing mobs instead of mutating them
- * Fixed: Contagious explosive making too much sound
- * Fixed: Russian, German and English language files
- * Fixed: Radar station not properly getting removed from the world causing other blocks to behave unexpectedly
- * Fixed: Disabling items in config causing a crash
- * Fixed: Warning with EntityDataManager
- * Fixed: Pick block for launcher base and launcher frame
- * Fixed: Launcher control panels facing away from the player when placing them down
- * Fixed: Configuration option to disallow antimatter blast from destroying unbreakable blocks not working
- * Fixed: Explosives sliding around after being ignited
- * Fixed: Anti-Gravitational blast picking up liquids as well as fire and more, causing lag
+* Changed: Explosion resistance of concrete blocks (reinforced concrete is now more resistant than vanilla obsidian)
+* Changed: Anti-Gravitational blast no longer affects creative players
 
- * Improved: Item tooltips
- * Improved: Performance at several parts of the mod
- * Improved: Creative tab sorting
- * Improved: Render of explosives (now flash like vanilla TNT and expand shortly before exploding)
- * Improved: Chemical explosives (now only damages in air-range, meaning it wont pass through walls anymore
-             Damage is only applied where particles are spawned. Damage has been tweaked and scales with the time you are
-             inside the area of effect. Added kill messages, etc.)
- * Improved: Antimatter blast behaviour. This includes optimizations, including making it work better with water
- 
- * Removed: S-Mine
- * Removed: Missile Module
- * Removed; Homing Missile
- * Removed: Anti-ballistic Missile
- * Removed: Cluster Missile
- * Removed: Nuclear Cluster Missile
- * Removed: Rejuvenation Explosives and Missile
- * Removed: Battery Box
+* Fixed: Gui background and tooltips not being drawn
+* Fixed: Several minor things in English and German localization
+* Fixed: Orientation of placed down anvil explosive
+* Fixed: Contagious explosive removing mobs instead of mutating them
+* Fixed: Contagious explosive making too much sound
+* Fixed: Russian, German and English language files
+* Fixed: Radar station not properly getting removed from the world causing other blocks to behave unexpectedly
+* Fixed: Disabling items in config causing a crash
+* Fixed: Warning with EntityDataManager
+* Fixed: Pick block for launcher base and launcher frame
+* Fixed: Launcher control panels facing away from the player when placing them down
+* Fixed: Configuration option to disallow antimatter blast from destroying unbreakable blocks not working
+* Fixed: Explosives sliding around after being ignited
+* Fixed: Anti-Gravitational blast picking up liquids as well as fire and more, causing lag
+
+* Improved: Item tooltips
+* Improved: Performance at several parts of the mod
+* Improved: Creative tab sorting
+* Improved: Render of explosives (now flash like vanilla TNT and expand shortly before exploding)
+* Improved: Chemical explosives (now only damages in air-range, meaning it wont pass through walls anymore
+  Damage is only applied where particles are spawned. Damage has been tweaked and scales with the time you are
+  inside the area of effect. Added kill messages, etc.)
+* Improved: Antimatter blast behaviour. This includes optimizations, including making it work better with water
+
+* Removed: S-Mine
+* Removed: Missile Module
+* Removed; Homing Missile
+* Removed: Anti-ballistic Missile
+* Removed: Cluster Missile
+* Removed: Nuclear Cluster Missile
+* Removed: Rejuvenation Explosives and Missile
+* Removed: Battery Box
 
 ### Development Changes
- * Added: Several events (BlastCancelEvent, ExplosiveDefuseEvent, LaserRemoteTriggerEvent, LauncherSetTargetEvent, MissileChunkEvent, MissileRideEvent, RadarGunTraceEvent, RemoteTriggerEvent)
- * Added: Data fixers for explosives and more to be compatible with releases below this version
- * Added: NBTConstants file for all nbt keys
- * Added: Enums for TNT blast's push type and EMP tower's EMP mode
- * Added: @ObjectHolder annotation for blocks and items
- * Added: Additional smoke variant that doesn't move upwards after time
- * Added: Fallback for loading a world with an explosive that no longer exists. (Otherwise the game would crash)
- * Added: Code that verifies that we are not using the same NBT save string twice for two different things
- * Added: Tier "NONE" which used for blasts that do not have an explosive/missile/bomb cart/grenade
 
- * Fixed: LanguageUtility#splitByLine not splitting correctly
+* Added: Several events (BlastCancelEvent, ExplosiveDefuseEvent, LaserRemoteTriggerEvent, LauncherSetTargetEvent, MissileChunkEvent, MissileRideEvent, RadarGunTraceEvent, RemoteTriggerEvent)
+* Added: Data fixers for explosives and more to be compatible with releases below this version
+* Added: NBTConstants file for all nbt keys
+* Added: Enums for TNT blast's push type and EMP tower's EMP mode
+* Added: @ObjectHolder annotation for blocks and items
+* Added: Additional smoke variant that doesn't move upwards after time
+* Added: Fallback for loading a world with an explosive that no longer exists. (Otherwise the game would crash)
+* Added: Code that verifies that we are not using the same NBT save string twice for two different things
+* Added: Tier "NONE" which used for blasts that do not have an explosive/missile/bomb cart/grenade
 
- * Changed: Chinese class/method/field/variable names to be in English
+* Fixed: LanguageUtility#splitByLine not splitting correctly
 
- * Improved: Code
- * Improved: Language file handling
- * Improved: Some class names
- * Improved: Checks of equality with Blocks.AIR. They are now using Block#isAir for compatbility
- 
- * Removed: Unused model files
+* Changed: Chinese class/method/field/variable names to be in English
+
+* Improved: Code
+* Improved: Language file handling
+* Improved: Some class names
+* Improved: Checks of equality with Blocks.AIR. They are now using Block#isAir for compatbility
+
+* Removed: Unused model files
 
 ## 3.3.1
+
 ### Runtime Changes
+
 * Added: Support for Atomic Science uranium in nuke recipe
 
 ## 3.3.0
+
 ### Runtime Changes
+
 * Added: Worker thread system (generates several threads to do blast calculations)
 * Added: Block placement queue to reduce lag when runing several blasts at once
 * Added: Redmatter death messages
@@ -489,6 +535,7 @@ This is not a complete list as we got lazy tracking things in the change log. Cu
 * Improved: redmatter fluid handling
 
 ### Development Changes
+
 * Added: batch scripts to make building easier
 * Added: run and output folder to .gitignore
 
@@ -499,7 +546,9 @@ This is not a complete list as we got lazy tracking things in the change log. Cu
 * Renamed: methods
 
 ## 3.2.0
+
 ### Runtime Changes
+
 * Added: Chunloading for impact target
 * Added: Missile simulation to allow missiles to move while world is unloaded
 * Added: Delayed missile launch to act as a launching animation
@@ -509,9 +558,10 @@ This is not a complete list as we got lazy tracking things in the change log. Cu
 * Fixed: Missing battery recipes
 * Fixed: Some recipes not using sulfurDust ore dictionary value
 
-
 ## 3.1.0
+
 ### Runtime Changes
+
 * Added: IC2 support
 * Added: Config for sulfur drop
 * Added: Add blast command to spawn blasts
@@ -538,6 +588,7 @@ This is not a complete list as we got lazy tracking things in the change log. Cu
 * Removed: redmatter beam scale that made it hard to look at
 
 ### Development Changes
+
 * Added: Scale option to blast creation
 * Added: sub command system to reduce work making commands
 
@@ -545,9 +596,11 @@ This is not a complete list as we got lazy tracking things in the change log. Cu
 * Renamed: packet handlers and other classes
 
 ## 3.0.0- 3.0.1 [1.12 Beta]
+
 Not full list of changes as I neglected to use version #s during the update
 
 ### Runtime Changes
+
 * Added: handling for power pass through for full launcher frame & support
 * Added: More explosive cart types
 
@@ -560,6 +613,7 @@ Not full list of changes as I neglected to use version #s during the update
 * Temp Removed: Cruise Launcher
 
 ### Development Changes
+
 * Rewrote: mod for 1.12
 * Rewrote: to include parts of CodingLib
 * Rewrote: to include parts of VoltzEngine
