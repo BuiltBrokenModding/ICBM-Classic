@@ -56,7 +56,7 @@ When the build completes, Gradle reports `BUILD SUCCESSFUL`. The build runs test
 
 ## Commit messages
 
-The repository installs `scripts/commit-msg` to check commit message format. Follow Conventional Commit syntax, with one project-specific type: `migration`. Since commit history is used to prepare user-facing changelogs, use `feat` and `fix` for user-facing changes intended for those changelogs. Use `migration` for compatibility work specific to an unreleased game-version migration, rather than classifying it as a shipped feature or fix. For example: `migration(config): restore legacy resource matching`. Use `refactor` for internal restructuring that is not specifically migration work.
+The repository installs `scripts/commit-msg` to check commit message format. See the [project Conventional Commit guidance](dev/conventional-commits.md) for the standard syntax and project-specific type choices.
 
 ## Markdown linting
 
