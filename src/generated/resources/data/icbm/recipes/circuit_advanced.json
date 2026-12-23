@@ -1,0 +1,40 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "wcw",
+    "ibi",
+    "wcw"
+  ],
+  "key": {
+    "w": [
+      {
+        "tag": "forge:wires/copper"
+      },
+      {
+        "item": "icbm:wire_copper"
+      }
+    ],
+    "c": [
+      {
+        "tag": "forge:ingots/copper"
+      },
+      {
+        "item": "icbm:ingot_copper"
+      }
+    ],
+    "i": {
+      "item": "minecraft:redstone_torch"
+    },
+    "b": [
+      {
+        "tag": "forge:circuit_basic"
+      },
+      {
+        "item": "icbm:circuit_basic"
+      }
+    ]
+  },
+  "result": {
+    "item": "icbm:circuit_advanced"
+  }
+}

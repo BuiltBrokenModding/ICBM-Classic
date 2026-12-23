@@ -12,12 +12,22 @@
     "b": {
       "item": "minecraft:stone_button"
     },
-    "i": {
-      "tag": "forge:ingots/steel"
-    },
-    "c": {
-      "tag": "forge:circuit_advanced"
-    }
+    "i": [
+      {
+        "tag": "forge:ingots/steel"
+      },
+      {
+        "item": "icbm:ingot_steel"
+      }
+    ],
+    "c": [
+      {
+        "tag": "forge:circuit_advanced"
+      },
+      {
+        "item": "icbm:circuit_advanced"
+      }
+    ]
   },
   "result": {
     "item": "icbm:tool_detonator_remote"

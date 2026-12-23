@@ -1,26 +1,32 @@
 package icbm.datagen;
 
+import icbm.classic.ICBMConstants;
 import icbm.classic.content.blocks.explosive.BlockExplosive;
 import icbm.classic.content.reg.BlockReg;
 import icbm.classic.content.reg.ItemReg;
 import net.minecraft.block.Block;
 import net.minecraft.block.Blocks;
+import net.minecraft.data.CookingRecipeBuilder;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.IFinishedRecipe;
 import net.minecraft.data.RecipeProvider;
 import net.minecraft.data.ShapedRecipeBuilder;
 import net.minecraft.item.Item;
 import net.minecraft.item.Items;
+import net.minecraft.item.crafting.Ingredient;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.Tag;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.common.Tags;
 
+import java.util.Arrays;
 import java.util.function.Consumer;
 
 public class RecipeGenerator extends RecipeProvider {
     private static final Tag<Item> INGOT_STEEL = new ItemTags.Wrapper(new ResourceLocation("forge", "ingots/steel"));
     private static final Tag<Item> CIRCUIT_BASIC = new ItemTags.Wrapper(new ResourceLocation("forge", "circuit_basic"));
+    private static final Tag<Item> WIRE_COPPER = new ItemTags.Wrapper(new ResourceLocation("forge", "wires/copper"));
+    private static final Tag<Item> WIRE_GOLD = new ItemTags.Wrapper(new ResourceLocation("forge", "wires/gold"));
 
     public RecipeGenerator(DataGenerator generatorIn) {
         super(generatorIn);
@@ -35,6 +41,8 @@ public class RecipeGenerator extends RecipeProvider {
         Tag<Item> DUSTS_SULFUR = new ItemTags.Wrapper(new ResourceLocation("forge", "dusts/sulfur")); // needed for Debilitation and Incendiary
         Tag<Item> INGOT_URANIUM = new ItemTags.Wrapper(new ResourceLocation("forge", "ingots/uranium")); // needed for Nuclear
         Tag<Item> INGOT_COPPER = new ItemTags.Wrapper(new ResourceLocation("forge", "ingots/copper")); // needed for defuser
+        Tag<Item> INGOT_IRON = new ItemTags.Wrapper(new ResourceLocation("forge", "ingots/iron"));
+        Tag<Item> INGOT_GOLD = new ItemTags.Wrapper(new ResourceLocation("forge", "ingots/gold"));
         Tag<Item> PLANK_WOOD = new ItemTags.Wrapper(new ResourceLocation("forge", "plank_wood"));
         Tag<Item> CIRCUIT_ADVANCED = new ItemTags.Wrapper(new ResourceLocation("forge", "circuit_advanced"));
 
@@ -325,6 +333,109 @@ public class RecipeGenerator extends RecipeProvider {
             .key('s', Tags.Items.SEEDS)
             .addCriterion("item", hasItem(Tags.Items.SEEDS))
             .build(pWriter);
+
+        shaped(ItemReg.BATTERY.get())
+            .patternLine("RCR")
+            .patternLine("PPP")
+            .patternLine("SIS")
+            .key('R', Items.REDSTONE)
+            .key('C', itemOrTag(INGOT_COPPER, ItemReg.INGOT_COPPER.get()))
+            .key('P', Items.PAPER)
+            .key('S', itemOrTag(DUSTS_SULFUR, ItemReg.DUST_SULFUR.get()))
+            .key('I', itemOrTag(INGOT_IRON, Items.IRON_INGOT))
+            .addCriterion("item", hasItem(Items.REDSTONE))
+            .build(pWriter);
+
+        shaped(ItemReg.CIRCUIT_BASIC.get(), 4)
+            .patternLine("rcr")
+            .patternLine("iii")
+            .patternLine("bbb")
+            .key('r', Items.REDSTONE)
+            .key('c', Items.CLAY_BALL)
+            .key('i', itemOrTag(INGOT_COPPER, ItemReg.INGOT_COPPER.get()))
+            .key('b', PLANK_WOOD)
+            .addCriterion("copper", hasItem(INGOT_COPPER))
+            .addCriterion("icbm_copper", hasItem(ItemReg.INGOT_COPPER.get()))
+            .build(pWriter);
+
+        shaped(ItemReg.CIRCUIT_ADVANCED.get())
+            .patternLine("wcw")
+            .patternLine("ibi")
+            .patternLine("wcw")
+            .key('w', itemOrTag(WIRE_COPPER, ItemReg.WIRE_COPPER.get()))
+            .key('c', itemOrTag(INGOT_COPPER, ItemReg.INGOT_COPPER.get()))
+            .key('i', Items.REDSTONE_TORCH)
+            .key('b', itemOrTag(CIRCUIT_BASIC, ItemReg.CIRCUIT_BASIC.get()))
+            .addCriterion("forge_circuit", hasItem(CIRCUIT_BASIC))
+            .addCriterion("icbm_circuit", hasItem(ItemReg.CIRCUIT_BASIC.get()))
+            .build(pWriter);
+
+        shaped(ItemReg.CIRCUIT_ELITE.get())
+            .patternLine("wcw")
+            .patternLine("ibi")
+            .patternLine("wcw")
+            .key('w', itemOrTag(WIRE_GOLD, ItemReg.WIRE_GOLD.get()))
+            .key('c', Items.QUARTZ)
+            .key('i', itemOrTag(INGOT_GOLD, Items.GOLD_INGOT))
+            .key('b', itemOrTag(CIRCUIT_BASIC, ItemReg.CIRCUIT_BASIC.get()))
+            .addCriterion("forge_circuit", hasItem(CIRCUIT_BASIC))
+            .addCriterion("icbm_circuit", hasItem(ItemReg.CIRCUIT_BASIC.get()))
+            .build(pWriter);
+
+        shaped(ItemReg.WIRE_COPPER.get(), 18)
+            .patternLine("cwc")
+            .patternLine("csc")
+            .patternLine("cwc")
+            .key('c', itemOrTag(INGOT_COPPER, ItemReg.INGOT_COPPER.get()))
+            .key('w', PLANK_WOOD)
+            .key('s', Items.STICK)
+            .addCriterion("item", hasItem(ItemReg.INGOT_COPPER.get()))
+            .build(pWriter);
+
+        shaped(ItemReg.WIRE_GOLD.get(), 18)
+            .patternLine("gwg")
+            .patternLine("gsg")
+            .patternLine("gwg")
+            .key('g', itemOrTag(INGOT_GOLD, Items.GOLD_INGOT))
+            .key('w', PLANK_WOOD)
+            .key('s', Items.STICK)
+            .addCriterion("item", hasItem(Items.GOLD_INGOT))
+            .build(pWriter);
+
+        shaped(ItemReg.CLUMP_STEEL.get())
+            .patternLine("ic")
+            .patternLine("cc")
+            .key('i', Items.IRON_INGOT)
+            .key('c', Ingredient.fromItems(Items.COAL, Items.CHARCOAL))
+            .addCriterion("item", hasItem(Items.IRON_INGOT))
+            .build(pWriter);
+
+        shaped(ItemReg.PLATE_STEEL.get(), 4)
+            .patternLine("ii")
+            .patternLine("ii")
+            .key('i', itemOrTag(INGOT_STEEL, ItemReg.INGOT_STEEL.get()))
+            .addCriterion("steel", hasItem(INGOT_STEEL))
+            .addCriterion("icbm_steel", hasItem(ItemReg.INGOT_STEEL.get()))
+            .build(pWriter);
+
+        shaped(ItemReg.EXPLOSIVE_EMP.get())
+            .patternLine("rer")
+            .patternLine("sas")
+            .patternLine("sss")
+            .key('r', Items.REDSTONE)
+            .key('e', ItemReg.BATTERY.get())
+            .key('a', BlockReg.EXPLOSIVE_REPULSIVE.get())
+            .key('s', ItemReg.WIRE_COPPER.get())
+            .addCriterion("item", hasItem(ItemReg.BATTERY.get()))
+            .build(pWriter);
+
+        CookingRecipeBuilder.smeltingRecipe(Ingredient.fromItems(ItemReg.CLUMP_STEEL.get()), ItemReg.INGOT_STEEL.get(), 0.1F, 200)
+            .addCriterion("item", hasItem(ItemReg.CLUMP_STEEL.get()))
+            .build(pWriter, new ResourceLocation(ICBMConstants.DOMAIN, "steel_ingot_from_clump"));
+
+        CookingRecipeBuilder.smeltingRecipe(Ingredient.fromItems(ItemReg.PLATE_IRON.get()), Items.IRON_INGOT, 0.0F, 200)
+            .addCriterion("item", hasItem(ItemReg.PLATE_IRON.get()))
+            .build(pWriter, new ResourceLocation(ICBMConstants.DOMAIN, "iron_ingot_from_plate"));
         // ================================
 
         // ======== TOOLS ========
@@ -332,12 +443,13 @@ public class RecipeGenerator extends RecipeProvider {
             .patternLine("w w")
             .patternLine("rar")
             .patternLine("ici")
-            .key('i', INGOT_COPPER)
-            .key('c', CIRCUIT_BASIC)
+            .key('i', itemOrTag(INGOT_COPPER, ItemReg.INGOT_COPPER.get()))
+            .key('c', itemOrTag(CIRCUIT_BASIC, ItemReg.CIRCUIT_BASIC.get()))
             .key('w', PLANK_WOOD)
             .key('r', Items.REDSTONE)
             .key('a', Items.SHEARS)
             .addCriterion("item", hasItem(INGOT_COPPER))
+            .addCriterion("icbm_copper", hasItem(ItemReg.INGOT_COPPER.get()))
             .build(pWriter);
 
         shaped(ItemReg.TOOL_POSITION_LASER.get())
@@ -345,10 +457,11 @@ public class RecipeGenerator extends RecipeProvider {
             .patternLine(" bw")
             .key('g', Blocks.GLASS)
             .key('b', Blocks.STONE_BUTTON)
-            .key('i', INGOT_STEEL)
-            .key('c', CIRCUIT_BASIC)
+            .key('i', itemOrTag(INGOT_STEEL, ItemReg.INGOT_STEEL.get()))
+            .key('c', itemOrTag(CIRCUIT_BASIC, ItemReg.CIRCUIT_BASIC.get()))
             .key('w', PLANK_WOOD)
             .addCriterion("item", hasItem(INGOT_STEEL))
+            .addCriterion("icbm_steel", hasItem(ItemReg.INGOT_STEEL.get()))
             .build(pWriter);
 
         shaped(ItemReg.TOOL_DETONATOR_REMOTE.get())
@@ -357,9 +470,10 @@ public class RecipeGenerator extends RecipeProvider {
             .patternLine("ibi")
             .key('r', Items.REDSTONE_TORCH)
             .key('b', Items.STONE_BUTTON)
-            .key('i', INGOT_STEEL)
-            .key('c', CIRCUIT_ADVANCED)
+            .key('i', itemOrTag(INGOT_STEEL, ItemReg.INGOT_STEEL.get()))
+            .key('c', itemOrTag(CIRCUIT_ADVANCED, ItemReg.CIRCUIT_ADVANCED.get()))
             .addCriterion("item", hasItem(INGOT_COPPER))
+            .addCriterion("icbm_copper", hasItem(ItemReg.INGOT_COPPER.get()))
             .build(pWriter);
         // ================================
     }
@@ -390,11 +504,15 @@ public class RecipeGenerator extends RecipeProvider {
             .patternLine("ici")
             .patternLine("ifi")
             .key('x', explosive)
-            .key('i', INGOT_STEEL)
-            .key('c', CIRCUIT_BASIC)
+            .key('i', itemOrTag(INGOT_STEEL, ItemReg.INGOT_STEEL.get()))
+            .key('c', itemOrTag(CIRCUIT_BASIC, ItemReg.CIRCUIT_BASIC.get()))
             .key('f', Items.FLINT_AND_STEEL)
             .addCriterion("item", hasItem(explosive))
             .build(writer);
+    }
+
+    private Ingredient itemOrTag(Tag<Item> tag, Item item) {
+        return Ingredient.merge(Arrays.asList(Ingredient.fromTag(tag), Ingredient.fromItems(item)));
     }
 
     private ShapedRecipeBuilder shaped(Item item, int count) {

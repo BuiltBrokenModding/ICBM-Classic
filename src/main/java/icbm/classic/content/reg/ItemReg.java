@@ -27,6 +27,22 @@ public class ItemReg {
     public static final RegistryObject<Item> DUST_SALTPETER = ITEMS.register("dust_saltpeter", () -> new Item(new Item.Properties().group(ICBMClassic.CREATIVE_TAB)));
     public static final RegistryObject<Item> CLUMP_SALTPETER = ITEMS.register("clump_saltpeter", () -> new Item(new Item.Properties().group(ICBMClassic.CREATIVE_TAB)));
 
+    public static final RegistryObject<ItemCrafting> INGOT_STEEL = craftingItem("ingot_steel");
+    public static final RegistryObject<ItemCrafting> INGOT_COPPER = craftingItem("ingot_copper");
+    public static final RegistryObject<ItemCrafting> CLUMP_STEEL = craftingItem("clump_steel");
+    public static final RegistryObject<ItemCrafting> PLATE_STEEL = craftingItem("plate_steel");
+    public static final RegistryObject<ItemCrafting> PLATE_IRON = craftingItem("plate_iron");
+    public static final RegistryObject<ItemCrafting> CIRCUIT_BASIC = craftingItem("circuit_basic");
+    public static final RegistryObject<ItemCrafting> CIRCUIT_ADVANCED = craftingItem("circuit_advanced");
+    public static final RegistryObject<ItemCrafting> CIRCUIT_ELITE = craftingItem("circuit_elite");
+    public static final RegistryObject<ItemCrafting> WIRE_COPPER = craftingItem("wire_copper");
+    public static final RegistryObject<ItemCrafting> WIRE_GOLD = craftingItem("wire_gold");
+    public static final RegistryObject<ItemBattery> BATTERY = ITEMS.register("battery", () -> new ItemBattery(new Item.Properties().group(ICBMClassic.CREATIVE_TAB)));
+
+    private static RegistryObject<ItemCrafting> craftingItem(String id) {
+        return ITEMS.register(id, () -> new ItemCrafting(new Item.Properties().group(ICBMClassic.CREATIVE_TAB)));
+    }
+
     //TODO OreDictionary.registerOre("dustSulfur", new ItemStack(ItemReg.itemSulfurDust));
     //TODO OreDictionary.registerOre("dustSaltpeter", new ItemStack(ItemReg.itemSaltpeterDust));
     //TODO OreDictionary.registerOre("dustSulfur", sulfurItem);

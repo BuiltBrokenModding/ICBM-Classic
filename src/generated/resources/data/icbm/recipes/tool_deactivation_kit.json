@@ -6,12 +6,22 @@
     "ici"
   ],
   "key": {
-    "i": {
-      "tag": "forge:ingots/copper"
-    },
-    "c": {
-      "tag": "forge:circuit_basic"
-    },
+    "i": [
+      {
+        "tag": "forge:ingots/copper"
+      },
+      {
+        "item": "icbm:ingot_copper"
+      }
+    ],
+    "c": [
+      {
+        "tag": "forge:circuit_basic"
+      },
+      {
+        "item": "icbm:circuit_basic"
+      }
+    ],
     "w": {
       "tag": "forge:plank_wood"
     },

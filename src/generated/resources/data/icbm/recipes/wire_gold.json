@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "gwg",
+    "gsg",
+    "gwg"
+  ],
+  "key": {
+    "g": [
+      {
+        "tag": "forge:ingots/gold"
+      },
+      {
+        "item": "minecraft:gold_ingot"
+      }
+    ],
+    "w": {
+      "tag": "forge:plank_wood"
+    },
+    "s": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "item": "icbm:wire_gold",
+    "count": 18
+  }
+}

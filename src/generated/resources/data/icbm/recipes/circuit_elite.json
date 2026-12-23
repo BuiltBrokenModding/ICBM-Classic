@@ -1,0 +1,40 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "wcw",
+    "ibi",
+    "wcw"
+  ],
+  "key": {
+    "w": [
+      {
+        "tag": "forge:wires/gold"
+      },
+      {
+        "item": "icbm:wire_gold"
+      }
+    ],
+    "c": {
+      "item": "minecraft:quartz"
+    },
+    "i": [
+      {
+        "tag": "forge:ingots/gold"
+      },
+      {
+        "item": "minecraft:gold_ingot"
+      }
+    ],
+    "b": [
+      {
+        "tag": "forge:circuit_basic"
+      },
+      {
+        "item": "icbm:circuit_basic"
+      }
+    ]
+  },
+  "result": {
+    "item": "icbm:circuit_elite"
+  }
+}

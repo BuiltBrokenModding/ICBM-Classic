@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ii",
+    "ii"
+  ],
+  "key": {
+    "i": [
+      {
+        "tag": "forge:ingots/steel"
+      },
+      {
+        "item": "icbm:ingot_steel"
+      }
+    ]
+  },
+  "result": {
+    "item": "icbm:plate_steel",
+    "count": 4
+  }
+}

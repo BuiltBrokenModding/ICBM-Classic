@@ -9,12 +9,22 @@
     "x": {
       "item": "icbm:explosive_contagious"
     },
-    "i": {
-      "tag": "forge:ingots/steel"
-    },
-    "c": {
-      "tag": "forge:circuit_basic"
-    },
+    "i": [
+      {
+        "tag": "forge:ingots/steel"
+      },
+      {
+        "item": "icbm:ingot_steel"
+      }
+    ],
+    "c": [
+      {
+        "tag": "forge:circuit_basic"
+      },
+      {
+        "item": "icbm:circuit_basic"
+      }
+    ],
     "f": {
       "item": "minecraft:flint_and_steel"
     }

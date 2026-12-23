@@ -11,12 +11,22 @@
     "b": {
       "item": "minecraft:stone_button"
     },
-    "i": {
-      "tag": "forge:ingots/steel"
-    },
-    "c": {
-      "tag": "forge:circuit_basic"
-    },
+    "i": [
+      {
+        "tag": "forge:ingots/steel"
+      },
+      {
+        "item": "icbm:ingot_steel"
+      }
+    ],
+    "c": [
+      {
+        "tag": "forge:circuit_basic"
+      },
+      {
+        "item": "icbm:circuit_basic"
+      }
+    ],
     "w": {
       "tag": "forge:plank_wood"
     }

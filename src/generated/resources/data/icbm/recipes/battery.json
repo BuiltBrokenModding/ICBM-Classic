@@ -1,0 +1,43 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "RCR",
+    "PPP",
+    "SIS"
+  ],
+  "key": {
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "C": [
+      {
+        "tag": "forge:ingots/copper"
+      },
+      {
+        "item": "icbm:ingot_copper"
+      }
+    ],
+    "P": {
+      "item": "minecraft:paper"
+    },
+    "S": [
+      {
+        "tag": "forge:dusts/sulfur"
+      },
+      {
+        "item": "icbm:dust_sulfur"
+      }
+    ],
+    "I": [
+      {
+        "tag": "forge:ingots/iron"
+      },
+      {
+        "item": "minecraft:iron_ingot"
+      }
+    ]
+  },
+  "result": {
+    "item": "icbm:battery"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "cwc",
+    "csc",
+    "cwc"
+  ],
+  "key": {
+    "c": [
+      {
+        "tag": "forge:ingots/copper"
+      },
+      {
+        "item": "icbm:ingot_copper"
+      }
+    ],
+    "w": {
+      "tag": "forge:plank_wood"
+    },
+    "s": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "item": "icbm:wire_copper",
+    "count": 18
+  }
+}

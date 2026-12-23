@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "rer",
+    "sas",
+    "sss"
+  ],
+  "key": {
+    "r": {
+      "item": "minecraft:redstone"
+    },
+    "e": {
+      "item": "icbm:battery"
+    },
+    "a": {
+      "item": "icbm:explosive_repulsive"
+    },
+    "s": {
+      "item": "icbm:wire_copper"
+    }
+  },
+  "result": {
+    "item": "icbm:explosive_emp"
+  }
+}

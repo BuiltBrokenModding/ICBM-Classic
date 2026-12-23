@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "rcr",
+    "iii",
+    "bbb"
+  ],
+  "key": {
+    "r": {
+      "item": "minecraft:redstone"
+    },
+    "c": {
+      "item": "minecraft:clay_ball"
+    },
+    "i": [
+      {
+        "tag": "forge:ingots/copper"
+      },
+      {
+        "item": "icbm:ingot_copper"
+      }
+    ],
+    "b": {
+      "tag": "forge:plank_wood"
+    }
+  },
+  "result": {
+    "item": "icbm:circuit_basic",
+    "count": 4
+  }
+}

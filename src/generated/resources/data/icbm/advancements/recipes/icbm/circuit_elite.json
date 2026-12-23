@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:recipes/root",
+  "rewards": {
+    "recipes": [
+      "icbm:circuit_elite"
+    ]
+  },
+  "criteria": {
+    "forge_circuit": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "forge:circuit_basic"
+          }
+        ]
+      }
+    },
+    "icbm_circuit": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "icbm:circuit_basic"
+          }
+        ]
+      }
+    },
+    "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "icbm:circuit_elite"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "forge_circuit",
+      "icbm_circuit",
+      "has_the_recipe"
+    ]
+  ]
+}
