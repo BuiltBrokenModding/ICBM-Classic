@@ -5,11 +5,11 @@ Use this guide to prepare a new computer to build and run ICBM-Classic. If you a
 <details>
 <summary>Prerequisites: install Git and the required JDK</summary>
 
-### Install Git
+## Install Git
 
 Install Git from the [official Git downloads page](https://git-scm.com/downloads).
 
-### Install the required JDK
+## Install the required JDK
 
 Check the `java.toolchain` block in [`build.gradle`](../build.gradle) for the required Java language version and vendor. Install a **JDK** from the vendor specified there; this project currently specifies Amazon as its toolchain vendor. Use Amazon Corretto's [official download page](https://aws.amazon.com/corretto/) and follow the official installation instructions for [Windows](https://docs.aws.amazon.com/corretto/latest/corretto-8-ug/windows-install.html), [macOS](https://docs.aws.amazon.com/corretto/latest/corretto-8-ug/macos-install.html), or [Linux](https://docs.aws.amazon.com/corretto/latest/corretto-8-ug/linux-install.html). Select the JDK release that matches `build.gradle`, not a JRE or an unrelated Java release.
 
@@ -53,6 +53,18 @@ On macOS or Linux, run:
 The first run downloads the configured Gradle distribution and project dependencies, including Forge dependencies, so it may take a while and needs internet access. Run the wrapper from the trusted project checkout; do not download wrapper files or dependency JARs from third-party sites. The `build` task also copies the repository's `scripts/commit-msg` hook into `.git/hooks` as configured in `build.gradle`.
 
 When the build completes, Gradle reports `BUILD SUCCESSFUL`. The build runs tests; if any fail, review the report at `build/reports/tests/test/index.html` and the console output.
+
+## Markdown linting
+
+Markdown linting is included in Gradle's `check` task and runs as part of `build`. To run it on its own:
+
+```powershell
+.\gradlew.bat markdownlint
+```
+
+On macOS or Linux, run `./gradlew markdownlint`. Gradle uses Node.js 22 or newer and npm from `PATH` when both are available; otherwise, the Node Gradle plugin downloads its pinned Node.js version. The package files and lint dependencies are kept under `build/markdownlint`, so `node_modules` is not created in the repository root. See `build.gradle`, `config/markdownlint/package.json`, and `.markdownlint-cli2.jsonc` for the versions and rules.
+
+The custom rule flags selected control, zero-width, and bidirectional characters, but it does not guarantee safety against every Markdown parser or renderer vulnerability.
 
 ## 3. Optional: use IntelliJ IDEA
 
