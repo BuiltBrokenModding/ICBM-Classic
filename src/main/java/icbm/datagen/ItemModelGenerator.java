@@ -21,17 +21,17 @@ public class ItemModelGenerator extends ItemModelProvider {
         singleLayerItem(ItemReg.DUST_SULFUR);
         singleLayerItem(ItemReg.DUST_SALTPETER);
         singleLayerItem(ItemReg.CLUMP_SALTPETER);
-        singleLayerItem(ItemReg.INGOT_STEEL, new ResourceLocation("minecraft", "item/iron_ingot"));
-        singleLayerItem(ItemReg.INGOT_COPPER, new ResourceLocation("minecraft", "item/gold_ingot"));
-        singleLayerItem(ItemReg.CLUMP_STEEL, new ResourceLocation("minecraft", "item/iron_nugget"));
-        singleLayerItem(ItemReg.PLATE_STEEL, new ResourceLocation("minecraft", "item/iron_ingot"));
-        singleLayerItem(ItemReg.PLATE_IRON, new ResourceLocation("minecraft", "item/iron_ingot"));
-        singleLayerItem(ItemReg.CIRCUIT_BASIC, new ResourceLocation("minecraft", "item/redstone"));
-        singleLayerItem(ItemReg.CIRCUIT_ADVANCED, new ResourceLocation("minecraft", "item/repeater"));
-        singleLayerItem(ItemReg.CIRCUIT_ELITE, new ResourceLocation("minecraft", "item/comparator"));
-        singleLayerItem(ItemReg.WIRE_COPPER, new ResourceLocation("minecraft", "item/string"));
-        singleLayerItem(ItemReg.WIRE_GOLD, new ResourceLocation("minecraft", "item/gold_nugget"));
-        singleLayerItem(ItemReg.BATTERY, new ResourceLocation("minecraft", "item/redstone"));
+        singleLayerItem(ItemReg.INGOT_STEEL);
+        singleLayerItem(ItemReg.INGOT_COPPER);
+        singleLayerItem(ItemReg.CLUMP_STEEL);
+        singleLayerItem(ItemReg.PLATE_STEEL);
+        singleLayerItem(ItemReg.PLATE_IRON);
+        singleLayerItem(ItemReg.CIRCUIT_BASIC);
+        singleLayerItem(ItemReg.CIRCUIT_ADVANCED);
+        singleLayerItem(ItemReg.CIRCUIT_ELITE);
+        singleLayerItem(ItemReg.WIRE_COPPER);
+        singleLayerItem(ItemReg.WIRE_GOLD);
+        singleLayerItem(ItemReg.BATTERY);
 
         grenade(ItemReg.GRENADE_CONDENSED); //TODO consider gradle tool to flatten paths
         grenade(ItemReg.GRENADE_SHRAPNEL);

@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "item/string"
+    "layer0": "icbm:items/wire_copper"
   }
 }

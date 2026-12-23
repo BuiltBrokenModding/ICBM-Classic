@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "item/iron_nugget"
+    "layer0": "icbm:items/clump_steel"
   }
 }
