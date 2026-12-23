@@ -559,11 +559,11 @@ public class RecipeGenerator extends RecipeProvider {
             .patternLine("ici")
             .patternLine("ibi")
             .key('r', Items.REDSTONE_TORCH)
-            .key('b', Items.STONE_BUTTON)
+            .key('b', Items.OAK_BUTTON)
             .key('i', itemOrTag(INGOT_STEEL, ItemReg.INGOT_STEEL.get()))
             .key('c', itemOrTag(CIRCUIT_ADVANCED, ItemReg.CIRCUIT_ADVANCED.get()))
-            .addCriterion("item", hasItem(INGOT_COPPER))
-            .addCriterion("icbm_copper", hasItem(ItemReg.INGOT_COPPER.get()))
+            .addCriterion("steel", hasItem(INGOT_STEEL))
+            .addCriterion("icbm_steel", hasItem(ItemReg.INGOT_STEEL.get()))
             .build(pWriter);
         // ================================
     }

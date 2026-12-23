@@ -162,6 +162,22 @@ public class RecipeGeneratorTest {
         Assertions.assertEquals("icbm:cluster_missile", clusterMissileCargo.get("type").getAsString());
     }
 
+    @Test
+    public void remoteDetonatorUsesLegacyButtonAndSteelUnlockCriteria() throws Exception {
+        JsonObject remoteDetonator = getRecipe("tool_detonator_remote");
+        assertIngredientAlternative(remoteDetonator.getAsJsonObject("key"), "b", "item", "minecraft:oak_button");
+
+        JsonObject criteria = getAdvancement("tool_detonator_remote").getAsJsonObject("criteria");
+        Assertions.assertTrue(criteria.has("steel"));
+        Assertions.assertTrue(criteria.has("icbm_steel"));
+        Assertions.assertFalse(criteria.has("item"));
+        Assertions.assertFalse(criteria.has("icbm_copper"));
+        Assertions.assertEquals("forge:ingots/steel", criteria.getAsJsonObject("steel")
+            .getAsJsonObject("conditions").getAsJsonArray("items").get(0).getAsJsonObject().get("tag").getAsString());
+        Assertions.assertEquals("icbm:ingot_steel", criteria.getAsJsonObject("icbm_steel")
+            .getAsJsonObject("conditions").getAsJsonArray("items").get(0).getAsJsonObject().get("item").getAsString());
+    }
+
     private void assertRecipeOutput(JsonObject recipe, String itemId, int count) {
         JsonObject result = recipe.getAsJsonObject("result");
         Assertions.assertEquals(itemId, result.get("item").getAsString());
@@ -213,6 +229,16 @@ public class RecipeGeneratorTest {
         String resourcePath = "data/icbm/recipes/" + recipeId + ".json";
         URL resource = getClass().getClassLoader().getResource(resourcePath);
         Assertions.assertNotNull(resource, "Missing generated recipe resource: " + resourcePath);
+
+        try (InputStreamReader reader = new InputStreamReader(resource.openStream(), StandardCharsets.UTF_8)) {
+            return new JsonParser().parse(reader).getAsJsonObject();
+        }
+    }
+
+    private JsonObject getAdvancement(String recipeId) throws Exception {
+        String resourcePath = "data/icbm/advancements/recipes/icbm/" + recipeId + ".json";
+        URL resource = getClass().getClassLoader().getResource(resourcePath);
+        Assertions.assertNotNull(resource, "Missing generated recipe advancement: " + resourcePath);
 
         try (InputStreamReader reader = new InputStreamReader(resource.openStream(), StandardCharsets.UTF_8)) {
             return new JsonParser().parse(reader).getAsJsonObject();
