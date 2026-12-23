@@ -76,6 +76,6 @@ See git history for complete list. Following list is more specific contributions
 
 ## Development
 
-### Tools
+### Getting started
 
-* Sonar https://sonarcloud.io/dashboard?id=BuiltBrokenModding_ICBM-Classic
+See the [development setup guide](docs/development-setup.md) for installing the required JDK, building with the Gradle wrapper, and optionally configuring IntelliJ IDEA.
