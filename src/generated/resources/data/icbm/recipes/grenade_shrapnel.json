@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "s",
+    "x"
+  ],
+  "key": {
+    "s": {
+      "item": "minecraft:string"
+    },
+    "x": {
+      "item": "icbm:explosive_shrapnel"
+    }
+  },
+  "result": {
+    "item": "icbm:grenade_shrapnel"
+  }
+}

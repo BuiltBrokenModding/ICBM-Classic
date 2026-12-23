@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "s",
+    "x"
+  ],
+  "key": {
+    "s": {
+      "item": "minecraft:string"
+    },
+    "x": {
+      "item": "icbm:explosive_smoke"
+    }
+  },
+  "result": {
+    "item": "icbm:grenade_smoke"
+  }
+}

@@ -19,6 +19,9 @@ import net.minecraftforge.common.Tags;
 import java.util.function.Consumer;
 
 public class RecipeGenerator extends RecipeProvider {
+    private static final Tag<Item> INGOT_STEEL = new ItemTags.Wrapper(new ResourceLocation("forge", "ingots/steel"));
+    private static final Tag<Item> CIRCUIT_BASIC = new ItemTags.Wrapper(new ResourceLocation("forge", "circuit_basic"));
+
     public RecipeGenerator(DataGenerator generatorIn) {
         super(generatorIn);
     }
@@ -33,8 +36,6 @@ public class RecipeGenerator extends RecipeProvider {
         Tag<Item> INGOT_URANIUM = new ItemTags.Wrapper(new ResourceLocation("forge", "ingots/uranium")); // needed for Nuclear
         Tag<Item> INGOT_COPPER = new ItemTags.Wrapper(new ResourceLocation("forge", "ingots/copper")); // needed for defuser
         Tag<Item> PLANK_WOOD = new ItemTags.Wrapper(new ResourceLocation("forge", "plank_wood"));
-        Tag<Item> CIRCUIT_BASIC = new ItemTags.Wrapper(new ResourceLocation("forge", "circuit_basic"));
-        Tag<Item> INGOT_STEEL = new ItemTags.Wrapper(new ResourceLocation("forge", "ingots/steel"));
         Tag<Item> CIRCUIT_ADVANCED = new ItemTags.Wrapper(new ResourceLocation("forge", "circuit_advanced"));
 
         // reference for porting recipes: https://github.com/BuiltBrokenModding/ICBM-Classic/tree/prod/1.12/src/main/resources/assets/icbmclassic/recipes
@@ -246,6 +247,69 @@ public class RecipeGenerator extends RecipeProvider {
         // -------------------------------------
         // ================================================
 
+        // ======== Grandes ========
+        addGrenadeRecipe(pWriter, ItemReg.GRENADE_CONDENSED.get(), BlockReg.EXPLOSIVE_CONDENSED.get());
+        addGrenadeRecipe(pWriter, ItemReg.GRENADE_SHRAPNEL.get(), BlockReg.EXPLOSIVE_SHRAPNEL.get());
+        addGrenadeRecipe(pWriter, ItemReg.GRENADE_INCENDIARY.get(), BlockReg.EXPLOSIVE_INCENDIARY.get());
+        addGrenadeRecipe(pWriter, ItemReg.GRENADE_DEBILITATION.get(), BlockReg.EXPLOSIVE_DEBILITATION.get());
+        addGrenadeRecipe(pWriter, ItemReg.GRENADE_CHEMICAL.get(), BlockReg.EXPLOSIVE_CHEMICAL.get());
+        addGrenadeRecipe(pWriter, ItemReg.GRENADE_ANVIL.get(), BlockReg.EXPLOSIVE_ANVIL.get());
+        addGrenadeRecipe(pWriter, ItemReg.GRENADE_REPULSIVE.get(), BlockReg.EXPLOSIVE_REPULSIVE.get());
+        addGrenadeRecipe(pWriter, ItemReg.GRENADE_ATTRACTIVE.get(), BlockReg.EXPLOSIVE_ATTRACTIVE.get());
+        addGrenadeRecipe(pWriter, ItemReg.GRENADE_COLOR.get(), BlockReg.EXPLOSIVE_COLOR.get());
+        addGrenadeRecipe(pWriter, ItemReg.GRENADE_SMOKE.get(), BlockReg.EXPLOSIVE_SMOKE.get());
+
+		// ======== Carts ==========
+        addMinecartRecipe(pWriter, ItemReg.MINECART_CONDENSED.get(), BlockReg.EXPLOSIVE_CONDENSED.get());
+        addMinecartRecipe(pWriter, ItemReg.MINECART_SHRAPNEL.get(), BlockReg.EXPLOSIVE_SHRAPNEL.get());
+        addMinecartRecipe(pWriter, ItemReg.MINECART_INCENDIARY.get(), BlockReg.EXPLOSIVE_INCENDIARY.get());
+        addMinecartRecipe(pWriter, ItemReg.MINECART_DEBILITATION.get(), BlockReg.EXPLOSIVE_DEBILITATION.get());
+        addMinecartRecipe(pWriter, ItemReg.MINECART_CHEMICAL.get(), BlockReg.EXPLOSIVE_CHEMICAL.get());
+        addMinecartRecipe(pWriter, ItemReg.MINECART_ANVIL.get(), BlockReg.EXPLOSIVE_ANVIL.get());
+        addMinecartRecipe(pWriter, ItemReg.MINECART_REPULSIVE.get(), BlockReg.EXPLOSIVE_REPULSIVE.get());
+        addMinecartRecipe(pWriter, ItemReg.MINECART_ATTRACTIVE.get(), BlockReg.EXPLOSIVE_ATTRACTIVE.get());
+        addMinecartRecipe(pWriter, ItemReg.MINECART_COLOR.get(), BlockReg.EXPLOSIVE_COLOR.get());
+        addMinecartRecipe(pWriter, ItemReg.MINECART_SMOKE.get(), BlockReg.EXPLOSIVE_SMOKE.get());
+        addMinecartRecipe(pWriter, ItemReg.MINECART_FRAGMENTATION.get(), BlockReg.EXPLOSIVE_FRAGMENTATION.get());
+        addMinecartRecipe(pWriter, ItemReg.MINECART_CONTAGIOUS.get(), BlockReg.EXPLOSIVE_CONTAGIOUS.get());
+        addMinecartRecipe(pWriter, ItemReg.MINECART_SONIC.get(), BlockReg.EXPLOSIVE_SONIC.get());
+        addMinecartRecipe(pWriter, ItemReg.MINECART_BREACHING.get(), BlockReg.EXPLOSIVE_BREACHING.get());
+        addMinecartRecipe(pWriter, ItemReg.MINECART_THERMOBARIC.get(), BlockReg.EXPLOSIVE_THERMOBARIC.get());
+        addMinecartRecipe(pWriter, ItemReg.MINECART_NUCLEAR.get(), BlockReg.EXPLOSIVE_NUCLEAR.get());
+        addMinecartRecipe(pWriter, ItemReg.MINECART_EMP.get(), BlockReg.EXPLOSIVE_EMP.get());
+        addMinecartRecipe(pWriter, ItemReg.MINECART_EXOTHERMIC.get(), BlockReg.EXPLOSIVE_EXOTHERMIC.get());
+        addMinecartRecipe(pWriter, ItemReg.MINECART_ENDOTHERMIC.get(), BlockReg.EXPLOSIVE_ENDOTHERMIC.get());
+        addMinecartRecipe(pWriter, ItemReg.MINECART_GRAVITY.get(), BlockReg.EXPLOSIVE_GRAVITY.get());
+        addMinecartRecipe(pWriter, ItemReg.MINECART_ENDER.get(), BlockReg.EXPLOSIVE_ENDER.get());
+        addMinecartRecipe(pWriter, ItemReg.MINECART_ANTIMATTER.get(), BlockReg.EXPLOSIVE_ANTIMATTER.get());
+        addMinecartRecipe(pWriter, ItemReg.MINECART_REDMATTER.get(), BlockReg.EXPLOSIVE_REDMATTER.get());
+
+        // ========== Missiles ==========
+        addMissileRecipe(pWriter, ItemReg.MISSILE_CONDENSED.get(), BlockReg.EXPLOSIVE_CONDENSED.get());
+        addMissileRecipe(pWriter, ItemReg.MISSILE_SHRAPNEL.get(), BlockReg.EXPLOSIVE_SHRAPNEL.get());
+        addMissileRecipe(pWriter, ItemReg.MISSILE_INCENDIARY.get(), BlockReg.EXPLOSIVE_INCENDIARY.get());
+        addMissileRecipe(pWriter, ItemReg.MISSILE_DEBILITATION.get(), BlockReg.EXPLOSIVE_DEBILITATION.get());
+        addMissileRecipe(pWriter, ItemReg.MISSILE_CHEMICAL.get(), BlockReg.EXPLOSIVE_CHEMICAL.get());
+        addMissileRecipe(pWriter, ItemReg.MISSILE_ANVIL.get(), BlockReg.EXPLOSIVE_ANVIL.get());
+        addMissileRecipe(pWriter, ItemReg.MISSILE_REPULSIVE.get(), BlockReg.EXPLOSIVE_REPULSIVE.get());
+        addMissileRecipe(pWriter, ItemReg.MISSILE_ATTRACTIVE.get(), BlockReg.EXPLOSIVE_ATTRACTIVE.get());
+        addMissileRecipe(pWriter, ItemReg.MISSILE_COLOR.get(), BlockReg.EXPLOSIVE_COLOR.get());
+        addMissileRecipe(pWriter, ItemReg.MISSILE_SMOKE.get(), BlockReg.EXPLOSIVE_SMOKE.get());
+        addMissileRecipe(pWriter, ItemReg.MISSILE_FRAGMENTATION.get(), BlockReg.EXPLOSIVE_FRAGMENTATION.get());
+        addMissileRecipe(pWriter, ItemReg.MISSILE_CONTAGIOUS.get(), BlockReg.EXPLOSIVE_CONTAGIOUS.get());
+        addMissileRecipe(pWriter, ItemReg.MISSILE_SONIC.get(), BlockReg.EXPLOSIVE_SONIC.get());
+        addMissileRecipe(pWriter, ItemReg.MISSILE_BREACHING.get(), BlockReg.EXPLOSIVE_BREACHING.get());
+        addMissileRecipe(pWriter, ItemReg.MISSILE_THERMOBARIC.get(), BlockReg.EXPLOSIVE_THERMOBARIC.get());
+        addMissileRecipe(pWriter, ItemReg.MISSILE_NUCLEAR.get(), BlockReg.EXPLOSIVE_NUCLEAR.get());
+        addMissileRecipe(pWriter, ItemReg.MISSILE_EMP.get(), BlockReg.EXPLOSIVE_EMP.get());
+        addMissileRecipe(pWriter, ItemReg.MISSILE_EXOTHERMIC.get(), BlockReg.EXPLOSIVE_EXOTHERMIC.get());
+        addMissileRecipe(pWriter, ItemReg.MISSILE_ENDOTHERMIC.get(), BlockReg.EXPLOSIVE_ENDOTHERMIC.get());
+        addMissileRecipe(pWriter, ItemReg.MISSILE_GRAVITY.get(), BlockReg.EXPLOSIVE_GRAVITY.get());
+        addMissileRecipe(pWriter, ItemReg.MISSILE_ENDER.get(), BlockReg.EXPLOSIVE_ENDER.get());
+        addMissileRecipe(pWriter, ItemReg.MISSILE_ANTIMATTER.get(), BlockReg.EXPLOSIVE_ANTIMATTER.get());
+        addMissileRecipe(pWriter, ItemReg.MISSILE_REDMATTER.get(), BlockReg.EXPLOSIVE_REDMATTER.get());
+        // =================================
+
         // ======== CRAFTING ITEMS ========
         shaped(ItemReg.DUST_POISON.get(), 3)
             .patternLine("er")
@@ -298,6 +362,39 @@ public class RecipeGenerator extends RecipeProvider {
             .addCriterion("item", hasItem(INGOT_COPPER))
             .build(pWriter);
         // ================================
+    }
+
+    private void addGrenadeRecipe(Consumer<IFinishedRecipe> writer, Item grenade, Block explosive) {
+        shaped(grenade)
+            .patternLine("s")
+            .patternLine("x")
+            .key('s', Items.STRING)
+            .key('x', explosive)
+            .addCriterion("item", hasItem(explosive))
+            .build(writer);
+    }
+
+    private void addMinecartRecipe(Consumer<IFinishedRecipe> writer, Item minecart, Block explosive) {
+        shaped(minecart)
+            .patternLine("x")
+            .patternLine("c")
+            .key('x', explosive)
+            .key('c', Items.MINECART)
+            .addCriterion("item", hasItem(explosive))
+            .build(writer);
+    }
+
+    private void addMissileRecipe(Consumer<IFinishedRecipe> writer, Item missile, Block explosive) {
+        shaped(missile)
+            .patternLine("x i")
+            .patternLine("ici")
+            .patternLine("ifi")
+            .key('x', explosive)
+            .key('i', INGOT_STEEL)
+            .key('c', CIRCUIT_BASIC)
+            .key('f', Items.FLINT_AND_STEEL)
+            .addCriterion("item", hasItem(explosive))
+            .build(writer);
     }
 
     private ShapedRecipeBuilder shaped(Item item, int count) {

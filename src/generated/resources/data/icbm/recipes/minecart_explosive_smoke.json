@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "x",
+    "c"
+  ],
+  "key": {
+    "x": {
+      "item": "icbm:explosive_smoke"
+    },
+    "c": {
+      "item": "minecraft:minecart"
+    }
+  },
+  "result": {
+    "item": "icbm:minecart_explosive_smoke"
+  }
+}

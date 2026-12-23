@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "x i",
+    "ici",
+    "ifi"
+  ],
+  "key": {
+    "x": {
+      "item": "icbm:explosive_sonic"
+    },
+    "i": {
+      "tag": "forge:ingots/steel"
+    },
+    "c": {
+      "tag": "forge:circuit_basic"
+    },
+    "f": {
+      "item": "minecraft:flint_and_steel"
+    }
+  },
+  "result": {
+    "item": "icbm:missile_explosive_sonic"
+  }
+}
