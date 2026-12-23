@@ -1,0 +1,68 @@
+{
+  "config": {
+    "MD007": {
+      "indent": 4
+    },
+    "MD009": false,
+    "MD012": false,
+    "MD013": false,
+    "MD033": false,
+    "MD034": false,
+    "MD041": false
+  },
+  "overrides": [
+    {
+      "filter": ["CHANGE_LOG.md"],
+      "config": {
+        "MD024": {
+          "siblings_only": true
+        },
+        "MD025": false
+      },
+      "combine": "merge"
+    },
+    {
+      "filter": ["src/main/resources/assets/icbm/Credits.md"],
+      "config": {
+        "MD047": false,
+        "MD060": false
+      },
+      "combine": "merge"
+    },
+    {
+      "filter": [
+        "src/main/java/icbm/classic/lib/projectile/readme.md",
+        "src/main/resources/assets/icbm/textures/entity/Credits.md",
+        "src/test/resources/data/saves/README.md"
+      ],
+      "config": {
+        "MD047": false
+      },
+      "combine": "merge"
+    }
+  ],
+  "customRules": [
+    "./config/markdownlint/rules/suspicious-unicode.js"
+  ],
+  "noInlineConfig": true,
+  "ignores": [
+    "bin/**",
+    "run/**",
+    "run_server/**",
+    "out/**",
+    "**/.settings/**",
+    "**/build/**",
+    "**/.gradle/**",
+    "**/eclipse/**",
+    "**/*.idea/**",
+    "**/output/**",
+    "**/.okhttpcache/**",
+    "**/raw_audio/**",
+    "**/logs/**",
+    "**/run_tests/**",
+    "**/output_tests/**",
+    "**/node_modules/**",
+    "**/.scratch/**",
+    "src/main/resources/assets/icbmclassic/_generated_credits.md.md"
+  ]
+}

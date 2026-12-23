@@ -1,0 +1,13 @@
+{
+  "name": "icbm-classic-markdown-lint",
+  "private": true,
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "markdownlint-cli2": "0.25.0"
+  }
+}

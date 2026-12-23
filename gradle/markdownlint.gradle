@@ -1,0 +1,68 @@
+import java.util.concurrent.TimeUnit
+
+def nodePluginClassLoader = plugins.getPlugin('com.github.node-gradle.node').class.classLoader
+def nodeTaskClass = nodePluginClassLoader.loadClass('com.github.gradle.node.task.NodeTask')
+def npmTaskClass = nodePluginClassLoader.loadClass('com.github.gradle.node.npm.task.NpmTask')
+
+def isWindows = System.getProperty('os.name').toLowerCase().contains('windows')
+def findPathExecutable = { String commandName ->
+    def path = System.getenv('PATH') ?: ''
+    path.split(java.util.regex.Pattern.quote(File.pathSeparator)).findResult { String pathEntry ->
+        def candidate = new File(pathEntry, commandName)
+        candidate.isFile() ? candidate : null
+    }
+}
+def globalNodeExecutable = findPathExecutable(isWindows ? 'node.exe' : 'node')
+def globalNpmExecutable = findPathExecutable(isWindows ? 'npm.cmd' : 'npm')
+def globalNodeVersion = null
+if (globalNodeExecutable != null && globalNpmExecutable != null) {
+    try {
+        def process = new ProcessBuilder(globalNodeExecutable.absolutePath, '--version').redirectErrorStream(true).start()
+        if (process.waitFor(5, TimeUnit.SECONDS) && process.exitValue() == 0) {
+            globalNodeVersion = process.inputStream.text.trim()
+        } else {
+            process.destroyForcibly()
+        }
+    } catch (Exception ignored) {
+        globalNodeVersion = null
+    }
+}
+def nodeVersionMatcher = (globalNodeVersion ?: '') =~ /^v?(\d+)\./
+def globalNodeMajorVersion = nodeVersionMatcher.find() ? nodeVersionMatcher.group(1).toInteger() : 0
+def useGlobalNode = globalNodeMajorVersion >= 22 && globalNpmExecutable != null
+
+node {
+    version = '22.24.0'
+    download = !useGlobalNode
+    workDir = file("$buildDir/nodejs")
+    npmWorkDir = file("$buildDir/npm")
+    nodeProjectDir = file("$buildDir/markdownlint")
+    npmInstallCommand = 'ci'
+}
+
+def markdownLintProjectDir = file("$buildDir/markdownlint")
+
+tasks.register('prepareMarkdownlintProject', Sync) {
+    from 'config/markdownlint'
+    into markdownLintProjectDir
+}
+
+tasks.named('npmInstall') {
+    dependsOn tasks.named('prepareMarkdownlintProject')
+}
+
+tasks.register('markdownlint', nodeTaskClass) {
+    dependsOn tasks.named('npmInstall')
+    script = file("$markdownLintProjectDir/node_modules/markdownlint-cli2/markdownlint-cli2-bin.mjs")
+    args = ['--config', file('.markdownlint-cli2.jsonc').absolutePath, '**/*.md']
+    workingDir = project.projectDir
+}
+
+tasks.register('markdownlintRuleTest', npmTaskClass) {
+    dependsOn tasks.named('npmInstall')
+    args = ['test']
+}
+
+tasks.named('check') {
+    dependsOn tasks.named('markdownlint'), tasks.named('markdownlintRuleTest')
+}
