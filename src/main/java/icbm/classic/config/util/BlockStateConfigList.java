@@ -63,7 +63,7 @@ public abstract class BlockStateConfigList<VALUE> extends ResourceConfigList<Blo
     protected ResourceConfigEntry<BlockState, VALUE> handleBlockProps(Matcher domainMatcher, String source, String entry, int index) {
         final String domain = domainMatcher.group(1);
         final String resource = domainMatcher.group(2);
-        final ResourceLocation key = new ResourceLocation(domain, resource);
+        final ResourceLocation key = normalizeResourceLocation(source, entry, domain, resource);
 
         if (!isDomainValid(key.getNamespace())) {
             error(source, entry, "No matching mod domain found for '" + key + "'");
@@ -145,7 +145,7 @@ public abstract class BlockStateConfigList<VALUE> extends ResourceConfigList<Blo
         if (matcher.matches()) {
             final String domain = matcher.group(1);
             final String resource = matcher.group(2);
-            final ResourceLocation key = new ResourceLocation(domain, resource);
+            final ResourceLocation key = normalizeResourceLocation(source, entry, domain, resource);
 
             if (!isDomainValid(key.getNamespace())) {
                 error(source, entry, "No matching mod domain found for '" + key + "'");

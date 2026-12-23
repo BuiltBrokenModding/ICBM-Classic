@@ -182,6 +182,52 @@ class ResourceConfigListTest {
         }
 
         @Test
+        void uppercaseResourceLocationIsNormalizedAndWarned() {
+            final ResourceLocation key = new ResourceLocation("minecraft", "stone");
+            final List<String> warnings = new ArrayList<>();
+            final ResourceConfigList configList = new StubbedList("stub", (c) -> {}) {
+                @Override
+                protected void issue(String source, String entry, String message, boolean isError) {
+                    Assertions.assertFalse(isError);
+                    warnings.add(message);
+                }
+
+                @Override
+                protected Function getSimpleValue(ResourceLocation targetKey, @Nullable Object value) {
+                    Assertions.assertEquals(key, targetKey);
+                    return content -> "matched";
+                }
+            };
+
+            Assertions.assertTrue(configList.handleEntry("test", "MiNeCrAfT:StOnE", 0));
+
+            Assertions.assertTrue(configList.contentMatchers.containsKey(key));
+            Assertions.assertEquals(Collections.singletonList("Resource identifier 'MiNeCrAfT:StOnE' normalized to 'minecraft:stone'"), warnings);
+        }
+
+        @Test
+        void uppercaseDomainIsNormalizedAndWarned() {
+            final List<String> warnings = new ArrayList<>();
+            final ResourceConfigList configList = new StubbedList("stub", (c) -> {}) {
+                @Override
+                protected void issue(String source, String entry, String message, boolean isError) {
+                    Assertions.assertFalse(isError);
+                    warnings.add(message);
+                }
+
+                @Override
+                protected Function getDomainValue(String domain, @Nullable Object value) {
+                    Assertions.assertEquals("minecraft", domain);
+                    return content -> "matched";
+                }
+            };
+
+            Assertions.assertTrue(configList.handleEntry("test", "@domain:MINECRAFT", 0));
+
+            Assertions.assertEquals(Collections.singletonList("Resource domain 'MINECRAFT' normalized to 'minecraft'"), warnings);
+        }
+
+        @Test
         void keyValueRegex_withValue() {
 
             // Arrange

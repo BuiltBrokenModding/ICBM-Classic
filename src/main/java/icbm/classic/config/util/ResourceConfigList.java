@@ -10,6 +10,7 @@ import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.function.Consumer;
 import java.util.function.Function;
@@ -269,7 +270,7 @@ public abstract class ResourceConfigList<CONFIG extends ResourceConfigList, CONT
 
     protected ResourceConfigEntry<CONTENT, VALUE> handleDomain(Matcher domainMatcher, String source, String entry, int index) {
 
-        final String domain = domainMatcher.group(1);
+        final String domain = normalizeDomain(source, entry, domainMatcher.group(1));
 
         if(!isDomainValid(domain)) {
             error(source, entry, "No matching mod domain found for '" + domain + "'");
@@ -296,7 +297,7 @@ public abstract class ResourceConfigList<CONFIG extends ResourceConfigList, CONT
     protected ResourceConfigEntry<CONTENT, VALUE> handleSimple(Matcher regexMatcher, String source, String entry, Integer index) {
         final String domain = regexMatcher.group(1);
         final String resource = regexMatcher.group(2);
-        final ResourceLocation key = new ResourceLocation(domain, resource);
+        final ResourceLocation key = normalizeResourceLocation(source, entry, domain, resource);
 
         if(!isDomainValid(key.getNamespace())) {
             error(source, entry, "No matching mod domain found for '" + key + "'");
@@ -320,6 +321,23 @@ public abstract class ResourceConfigList<CONFIG extends ResourceConfigList, CONT
             return null;
         }
         return new ResourceConfigEntry<>("resource_simple", index, matcher).setKey(key);
+    }
+
+    protected String normalizeDomain(String source, String entry, String domain) {
+        final String normalizedDomain = domain.toLowerCase(Locale.ROOT);
+        if (!domain.equals(normalizedDomain)) {
+            warn(source, entry, "Resource domain '" + domain + "' normalized to '" + normalizedDomain + "'");
+        }
+        return normalizedDomain;
+    }
+
+    protected ResourceLocation normalizeResourceLocation(String source, String entry, String domain, String resource) {
+        final String normalizedDomain = domain.toLowerCase(Locale.ROOT);
+        final String normalizedResource = resource.toLowerCase(Locale.ROOT);
+        if (!domain.equals(normalizedDomain) || !resource.equals(normalizedResource)) {
+            warn(source, entry, "Resource identifier '" + domain + ":" + resource + "' normalized to '" + normalizedDomain + ":" + normalizedResource + "'");
+        }
+        return new ResourceLocation(normalizedDomain, normalizedResource);
     }
 
     protected Function<CONTENT, VALUE> getDomainValue(String domain, @Nullable VALUE value) {
