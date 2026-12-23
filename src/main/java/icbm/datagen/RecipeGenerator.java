@@ -480,6 +480,28 @@ public class RecipeGenerator extends RecipeProvider {
             .build(pWriter);
         // ====================================
 
+        // ======== CARGO CARRIERS ========
+        shaped(ItemReg.PARACHUTE.get(), 4)
+            .patternLine(" C ")
+            .patternLine("CGC")
+            .patternLine("SSS")
+            .key('C', Items.WHITE_CARPET)
+            .key('G', Items.SLIME_BALL)
+            .key('S', Items.STRING)
+            .addCriterion("item", hasItem(Items.WHITE_CARPET))
+            .build(pWriter);
+
+        shaped(ItemReg.BALLON.get(), 4)
+            .patternLine("SCS")
+            .patternLine("CGC")
+            .patternLine("SCS")
+            .key('C', Items.WHITE_CARPET)
+            .key('G', Items.BLAZE_POWDER)
+            .key('S', Items.STRING)
+            .addCriterion("item", hasItem(Items.WHITE_CARPET))
+            .build(pWriter);
+        // ================================
+
         // ======== TOOLS ========
         shaped(ItemReg.TOOL_DEACTIVATION_KIT.get())
             .patternLine("w w")

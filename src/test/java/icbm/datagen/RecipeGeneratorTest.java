@@ -110,6 +110,23 @@ public class RecipeGeneratorTest {
         assertIngredientAlternative(reinforcedGlass.getAsJsonObject("key"), "i", "item", "minecraft:iron_ingot");
     }
 
+    @Test
+    public void generatesRecipesForCargoCarriers() throws Exception {
+        JsonObject parachute = getRecipe("parachute");
+        assertRecipeOutput(parachute, "icbm:parachute", 4);
+        assertPattern(parachute, " C ", "CGC", "SSS");
+        assertIngredientAlternative(parachute.getAsJsonObject("key"), "C", "item", "minecraft:white_carpet");
+        assertIngredientAlternative(parachute.getAsJsonObject("key"), "G", "item", "minecraft:slime_ball");
+        assertIngredientAlternative(parachute.getAsJsonObject("key"), "S", "item", "minecraft:string");
+
+        JsonObject balloon = getRecipe("balloon");
+        assertRecipeOutput(balloon, "icbm:balloon", 4);
+        assertPattern(balloon, "SCS", "CGC", "SCS");
+        assertIngredientAlternative(balloon.getAsJsonObject("key"), "C", "item", "minecraft:white_carpet");
+        assertIngredientAlternative(balloon.getAsJsonObject("key"), "G", "item", "minecraft:blaze_powder");
+        assertIngredientAlternative(balloon.getAsJsonObject("key"), "S", "item", "minecraft:string");
+    }
+
     private void assertRecipeOutput(JsonObject recipe, String itemId, int count) {
         JsonObject result = recipe.getAsJsonObject("result");
         Assertions.assertEquals(itemId, result.get("item").getAsString());

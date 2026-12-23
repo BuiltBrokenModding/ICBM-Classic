@@ -236,6 +236,7 @@ c71a0a012a67c6696868991ab11c1c366a066998 assets\icbm\models\item\spikes_normal.j
 3a5b4f99d3e846f3719c1d6b5288df5204c4f664 assets\icbm\models\item\wire_copper.json
 2c4fdcf12955f5c534f08cde2d296426d53a6606 assets\icbm\models\item\wire_gold.json
 844dab913e4d5bc5bef86082341ea671abac7bcf data\icbm\advancements\recipes\icbm\antidote_pill.json
+2ba42ba2eb0512d3d0411f946e0b555a596c1e74 data\icbm\advancements\recipes\icbm\balloon.json
 ff1a300b39cabc9b8b3eb0ef205eab7a3e15899e data\icbm\advancements\recipes\icbm\battery.json
 cee2e73277e5e98b6e46ce718383214f1f127fdf data\icbm\advancements\recipes\icbm\circuit_advanced.json
 ca2d97e0ac4924280d82eb96995e38035fb5fe36 data\icbm\advancements\recipes\icbm\circuit_basic.json
@@ -324,6 +325,7 @@ a72f9b0bd92d187eaa4c12930e0d277fce7f843e data\icbm\advancements\recipes\icbm\mis
 b16459a57aa876dd10dd051d93fb1fc2567bc6d1 data\icbm\advancements\recipes\icbm\missile_explosive_smoke.json
 1adff3a401dd4097f66bacc714935ade5f650542 data\icbm\advancements\recipes\icbm\missile_explosive_sonic.json
 b0be41ea4f81238ba852250660ac19d05bf216ac data\icbm\advancements\recipes\icbm\missile_explosive_thermobaric.json
+146ac4c1db42dd52fa915f62abb3c9f36257851e data\icbm\advancements\recipes\icbm\parachute.json
 24718e85bcbcdefe4fe1b60f7bded0fa69ef8680 data\icbm\advancements\recipes\icbm\plate_steel.json
 2e741343d4520eb973564be80829bc45e6389765 data\icbm\advancements\recipes\icbm\steel_ingot_from_clump.json
 037f188924cb1f0b38708977dd2f980895852701 data\icbm\advancements\recipes\icbm\tool_deactivation_kit.json
@@ -375,6 +377,7 @@ b150fdf34d59af36c429ce13af9ff83b5d0f74c5 data\icbm\loot_tables\blocks\launcher_f
 cebebf418f84f78808156aa69f22fde1f6006543 data\icbm\loot_tables\blocks\spikes_normal.json
 6376bf3b5c580d55e3acad66237c13925f71e748 data\icbm\loot_tables\blocks\spikes_poison.json
 bb9825666126d9192ab17933b0c7261736d0239e data\icbm\recipes\antidote_pill.json
+bda893bdd7a1bf6566a087f97d6f50baa437d760 data\icbm\recipes\balloon.json
 ef5d33b643d4787586260e093fd9c1f556ef0565 data\icbm\recipes\battery.json
 10f2c7508d5cc33ee642afac6b0726a1f1321b54 data\icbm\recipes\circuit_advanced.json
 064691389773b20ec4d4e7999537d0d282b6558c data\icbm\recipes\circuit_basic.json
@@ -464,6 +467,7 @@ fa63f743b5e7430a1aef1225a52fabd790fd0084 data\icbm\recipes\missile_explosive_shr
 426e58b17a420f6e18d714ce126c856c53f5b013 data\icbm\recipes\missile_explosive_smoke.json
 3321ac1dd9ab6d84a6d2229a0633f10a2e8a63d3 data\icbm\recipes\missile_explosive_sonic.json
 0f07f9c5d6826509e8a5893d38616f3c346b5142 data\icbm\recipes\missile_explosive_thermobaric.json
+a7ca62953a00c6b94062a5b5ff3f92bf6d844b01 data\icbm\recipes\parachute.json
 d7c23332cf5144012aaa183a2df51d7a02577418 data\icbm\recipes\plate_steel.json
 0e28c639c6790c8b7c08b4b49ac49fb6e1447f36 data\icbm\recipes\steel_ingot_from_clump.json
 92cd7cd81599065f73c23ba22f2418cb9ddffe81 data\icbm\recipes\tool_deactivation_kit.json
