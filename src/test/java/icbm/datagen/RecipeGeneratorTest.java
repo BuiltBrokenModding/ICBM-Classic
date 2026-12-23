@@ -156,6 +156,12 @@ public class RecipeGeneratorTest {
         Assertions.assertEquals("icbm:cargo_holder", balloonCargo.get("type").getAsString());
     }
 
+    @Test
+    public void generatesDynamicClusterMissileRecipe() throws Exception {
+        JsonObject clusterMissileCargo = getRecipe("cluster_missile_cargo");
+        Assertions.assertEquals("icbm:cluster_missile", clusterMissileCargo.get("type").getAsString());
+    }
+
     private void assertRecipeOutput(JsonObject recipe, String itemId, int count) {
         JsonObject result = recipe.getAsJsonObject("result");
         Assertions.assertEquals(itemId, result.get("item").getAsString());

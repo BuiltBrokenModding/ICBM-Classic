@@ -4,6 +4,7 @@ import com.google.gson.JsonObject;
 import icbm.classic.ICBMConstants;
 import icbm.classic.content.blocks.explosive.BlockExplosive;
 import icbm.classic.content.cargo.RecipeCargoData;
+import icbm.classic.content.cluster.missile.RecipeCluster;
 import icbm.classic.content.reg.BlockReg;
 import icbm.classic.content.reg.ItemReg;
 import icbm.classic.content.reg.RecipeReg;
@@ -522,8 +523,9 @@ public class RecipeGenerator extends RecipeProvider {
             .addCriterion("item", hasItem(Items.WHITE_CARPET))
             .build(pWriter);
 
-        new DynamicCargoRecipe(RecipeCargoData.PARACHUTE_RECIPE_ID).build(pWriter);
-        new DynamicCargoRecipe(RecipeCargoData.BALLOON_RECIPE_ID).build(pWriter);
+        new DynamicRecipe(RecipeCargoData.PARACHUTE_RECIPE_ID, RecipeReg.CARGO_HOLDER.getId(), RecipeReg.CARGO_HOLDER.get()).build(pWriter);
+        new DynamicRecipe(RecipeCargoData.BALLOON_RECIPE_ID, RecipeReg.CARGO_HOLDER.getId(), RecipeReg.CARGO_HOLDER.get()).build(pWriter);
+        new DynamicRecipe(RecipeCluster.RECIPE_ID, RecipeReg.CLUSTER_MISSILE.getId(), RecipeReg.CLUSTER_MISSILE.get()).build(pWriter);
         // ================================
 
         // ======== TOOLS ========
@@ -603,11 +605,15 @@ public class RecipeGenerator extends RecipeProvider {
         return Ingredient.merge(Arrays.asList(Ingredient.fromTag(tag), Ingredient.fromItems(item)));
     }
 
-    private static class DynamicCargoRecipe implements IFinishedRecipe {
+    private static class DynamicRecipe implements IFinishedRecipe {
         private final ResourceLocation id;
+        private final ResourceLocation serializerId;
+        private final IRecipeSerializer<?> serializer;
 
-        private DynamicCargoRecipe(String path) {
+        private DynamicRecipe(String path, ResourceLocation serializerId, IRecipeSerializer<?> serializer) {
             this.id = new ResourceLocation(ICBMConstants.DOMAIN, path);
+            this.serializerId = serializerId;
+            this.serializer = serializer;
         }
 
         private void build(Consumer<IFinishedRecipe> writer) {
@@ -616,7 +622,7 @@ public class RecipeGenerator extends RecipeProvider {
 
         @Override
         public void serialize(JsonObject json) {
-            json.addProperty("type", RecipeReg.CARGO_HOLDER.getId().toString());
+            json.addProperty("type", serializerId.toString());
         }
 
         @Override
@@ -626,7 +632,7 @@ public class RecipeGenerator extends RecipeProvider {
 
         @Override
         public IRecipeSerializer<?> getSerializer() {
-            return RecipeReg.CARGO_HOLDER.get();
+            return serializer;
         }
 
         @Override
