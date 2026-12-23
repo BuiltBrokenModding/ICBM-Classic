@@ -1,0 +1,6 @@
+{
+  "parent": "icbm:item/base/grenade",
+  "textures": {
+    "layer0": "icbm:items/grenade/color"
+  }
+}

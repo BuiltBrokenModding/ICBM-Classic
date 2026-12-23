@@ -30,6 +30,8 @@ public class ItemModelGenerator extends ItemModelProvider {
         grenade(ItemReg.GRENADE_ANVIL);
         grenade(ItemReg.GRENADE_REPULSIVE);
         grenade(ItemReg.GRENADE_ATTRACTIVE);
+        grenade(ItemReg.GRENADE_COLOR);
+        grenade(ItemReg.GRENADE_SMOKE);
 
         singleLayerItem(ItemReg.MINECART_CONDENSED, "icbm:items/explosive_minecart"); //TODO unique texture per cart
         singleLayerItem(ItemReg.MINECART_SHRAPNEL, "icbm:items/explosive_minecart");

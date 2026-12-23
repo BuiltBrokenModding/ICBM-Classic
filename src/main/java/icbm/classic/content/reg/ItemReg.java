@@ -74,6 +74,16 @@ public class ItemReg {
             .maxStackSize(16)
             .group(ICBMClassic.CREATIVE_TAB))
     );
+    public static final RegistryObject<ItemGrenade> GRENADE_COLOR = ITEMS.register("grenade_color",
+        () -> new ItemGrenade(EntityReg.GRENADE_COLOR::get, new Item.Properties()
+            .maxStackSize(16)
+            .group(ICBMClassic.CREATIVE_TAB))
+    );
+    public static final RegistryObject<ItemGrenade> GRENADE_SMOKE = ITEMS.register("grenade_smoke",
+        () -> new ItemGrenade(EntityReg.GRENADE_SMOKE::get, new Item.Properties()
+            .maxStackSize(16)
+            .group(ICBMClassic.CREATIVE_TAB))
+    );
     // </editor-fold>
 
     // <editor-fold desc="entity-spawner-carts">

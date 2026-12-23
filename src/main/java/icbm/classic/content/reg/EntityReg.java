@@ -321,6 +321,14 @@ public final class EntityReg {
     public static final RegistryObject<EntityType<EntityGrenade>> GRENADE_ATTRACTIVE = grenade(
         "grenade_explosive_attractive", () -> ICBMExplosives.ATTRACTIVE,
         () -> new ItemStack(ItemReg.GRENADE_ATTRACTIVE.get()));
+
+    public static final RegistryObject<EntityType<EntityGrenade>> GRENADE_COLOR = grenade(
+        "grenade_explosive_color", () -> ICBMExplosives.COLOR,
+        () -> new ItemStack(ItemReg.GRENADE_COLOR.get()));
+
+    public static final RegistryObject<EntityType<EntityGrenade>> GRENADE_SMOKE = grenade(
+        "grenade_explosive_smoke", () -> ICBMExplosives.SMOKE,
+        () -> new ItemStack(ItemReg.GRENADE_SMOKE.get()));
     // </editor-fold>
 
     // <editor-fold desc="bomb carts">
