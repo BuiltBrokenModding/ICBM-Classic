@@ -57,6 +57,8 @@ Even small modifications cannot be legally credited properly. The project alread
 
 For the protection of the project and respect for artists that have done well by us... no AI for any assets. Doesn't matter if the fix is just coloring, match theme, correct issues, or even crop images. Zero means zero. Do it by hand or write a script to generate it. Doesn't matter if you get permission from the original artist... we will reject any AI assets. Including pulling every asset and replacing them with coder-art placeholders.
 
+AI may be used to copy existing assets between locations or update their JSON format. These organizational and format changes must not generate or alter the asset content.
+
 Even if somehow copyright was solved... this is ignoring the obvious problem that what the AI created is horrible. Usually eats the carbon footprint of an ICBM to even work. Let alone hurt the very artists that have made free projects like ICBM possible.
 
 ### Translations
