@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "DPD",
+    "PWP",
+    "DPD"
+  ],
+  "key": {
+    "D": [
+      {
+        "tag": "forge:dirt"
+      },
+      {
+        "item": "minecraft:dirt"
+      }
+    ],
+    "P": [
+      {
+        "tag": "minecraft:leaves"
+      },
+      {
+        "tag": "minecraft:saplings"
+      }
+    ],
+    "W": {
+      "item": "minecraft:water_bucket"
+    }
+  },
+  "result": {
+    "item": "icbm:clump_saltpeter",
+    "count": 4
+  }
+}

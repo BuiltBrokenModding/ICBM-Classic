@@ -31,6 +31,9 @@ public class RecipeGenerator extends RecipeProvider {
     private static final Tag<Item> CIRCUIT_BASIC = new ItemTags.Wrapper(new ResourceLocation("forge", "circuit_basic"));
     private static final Tag<Item> WIRE_COPPER = new ItemTags.Wrapper(new ResourceLocation("forge", "wires/copper"));
     private static final Tag<Item> WIRE_GOLD = new ItemTags.Wrapper(new ResourceLocation("forge", "wires/gold"));
+    private static final Tag<Item> DIRT = new ItemTags.Wrapper(new ResourceLocation("forge", "dirt"));
+    private static final Tag<Item> LEAVES = new ItemTags.Wrapper(new ResourceLocation("minecraft", "leaves"));
+    private static final Tag<Item> SAPLINGS = new ItemTags.Wrapper(new ResourceLocation("minecraft", "saplings"));
 
     public RecipeGenerator(DataGenerator generatorIn) {
         super(generatorIn);
@@ -330,6 +333,16 @@ public class RecipeGenerator extends RecipeProvider {
             .addCriterion("item", hasItem(Items.SPIDER_EYE))
             .build(pWriter);
 
+        shaped(ItemReg.CLUMP_SALTPETER.get(), 4)
+            .patternLine("DPD")
+            .patternLine("PWP")
+            .patternLine("DPD")
+            .key('D', itemOrTag(DIRT, Items.DIRT))
+            .key('P', Ingredient.merge(Arrays.asList(Ingredient.fromTag(LEAVES), Ingredient.fromTag(SAPLINGS))))
+            .key('W', Items.WATER_BUCKET)
+            .addCriterion("item", hasItem(Items.WATER_BUCKET))
+            .build(pWriter);
+
         shaped(ItemReg.ANTIDOTE_PILL.get(), 6)
             .patternLine("sss")
             .patternLine("sss")
@@ -440,6 +453,10 @@ public class RecipeGenerator extends RecipeProvider {
         CookingRecipeBuilder.smeltingRecipe(Ingredient.fromItems(ItemReg.PLATE_IRON.get()), Items.IRON_INGOT, 0.0F, 200)
             .addCriterion("item", hasItem(ItemReg.PLATE_IRON.get()))
             .build(pWriter, new ResourceLocation(ICBMConstants.DOMAIN, "iron_ingot_from_plate"));
+
+        CookingRecipeBuilder.smeltingRecipe(Ingredient.fromItems(ItemReg.CLUMP_SALTPETER.get()), ItemReg.DUST_SALTPETER.get(), 0.1F, 200)
+            .addCriterion("item", hasItem(ItemReg.CLUMP_SALTPETER.get()))
+            .build(pWriter, new ResourceLocation(ICBMConstants.DOMAIN, "saltpeter_dust_from_clump"));
         // ================================
 
         // ======== BUILDING MATERIALS ========

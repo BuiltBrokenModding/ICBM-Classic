@@ -81,6 +81,26 @@ public class RecipeGeneratorTest {
     }
 
     @Test
+    public void generatesLegacySaltpeterAcquisitionRecipes() throws Exception {
+        JsonObject saltpeterClump = getRecipe("clump_saltpeter");
+        assertRecipeOutput(saltpeterClump, "icbm:clump_saltpeter", 4);
+        assertPattern(saltpeterClump, "DPD", "PWP", "DPD");
+        JsonObject clumpKeys = saltpeterClump.getAsJsonObject("key");
+        assertIngredientAlternative(clumpKeys, "D", "tag", "forge:dirt");
+        assertIngredientAlternative(clumpKeys, "D", "item", "minecraft:dirt");
+        assertIngredientAlternative(clumpKeys, "P", "tag", "minecraft:leaves");
+        assertIngredientAlternative(clumpKeys, "P", "tag", "minecraft:saplings");
+        assertIngredientAlternative(clumpKeys, "W", "item", "minecraft:water_bucket");
+
+        JsonObject saltpeterDust = getRecipe("saltpeter_dust_from_clump");
+        Assertions.assertEquals("minecraft:smelting", saltpeterDust.get("type").getAsString());
+        Assertions.assertEquals("icbm:clump_saltpeter", saltpeterDust.getAsJsonObject("ingredient").get("item").getAsString());
+        Assertions.assertEquals("icbm:dust_saltpeter", saltpeterDust.get("result").getAsString());
+        Assertions.assertEquals(0.1, saltpeterDust.get("experience").getAsDouble(), 0.0001);
+        Assertions.assertEquals(200, saltpeterDust.get("cookingtime").getAsInt());
+    }
+
+    @Test
     public void generatesRecipesForConcreteAndReinforcedGlass() throws Exception {
         JsonObject normalConcrete = getRecipe("concrete_normal");
         assertRecipeOutput(normalConcrete, "icbm:concrete_normal", 8);
