@@ -84,10 +84,10 @@ class ResourceConfigListTest {
         return Stream.of(
             Arguments.of("minecraft", new ResourceLocation("minecraft", "stone"), true),
             Arguments.of("minecraft", new ResourceLocation("minecraft", "tree"), true),
-            Arguments.of("minecraft", new ResourceLocation("Minecraft", "tree"), true),
-            Arguments.of("minecraft", new ResourceLocation("MiNecRaft", "tree"), true),
-            Arguments.of("minecraft", new ResourceLocation("minecraf", "tree"), false),
-            Arguments.of("minecraft", new ResourceLocation("inecraft", "tree"), false)
+            Arguments.of("Minecraft", new ResourceLocation("minecraft", "tree"), true),
+            Arguments.of("MiNecRaft", new ResourceLocation("minecraft", "tree"), true),
+            Arguments.of("minecraf", new ResourceLocation("minecraft", "tree"), false),
+            Arguments.of("inecraft", new ResourceLocation("minecraft", "tree"), false)
         );
     }
 
