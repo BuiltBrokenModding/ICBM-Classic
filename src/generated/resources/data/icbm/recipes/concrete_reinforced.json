@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "coc",
+    "oco",
+    "coc"
+  ],
+  "key": {
+    "c": {
+      "item": "icbm:concrete_compact"
+    },
+    "o": [
+      {
+        "tag": "forge:ingots/iron"
+      },
+      {
+        "item": "minecraft:iron_ingot"
+      }
+    ]
+  },
+  "result": {
+    "item": "icbm:concrete_reinforced",
+    "count": 8
+  }
+}

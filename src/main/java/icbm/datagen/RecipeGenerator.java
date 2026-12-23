@@ -438,6 +438,48 @@ public class RecipeGenerator extends RecipeProvider {
             .build(pWriter, new ResourceLocation(ICBMConstants.DOMAIN, "iron_ingot_from_plate"));
         // ================================
 
+        // ======== BUILDING MATERIALS ========
+        shaped(ItemReg.CONCRETE_NORMAL.get(), 8)
+            .patternLine("sgs")
+            .patternLine("gwg")
+            .patternLine("sgs")
+            .key('s', Items.SAND)
+            .key('g', Items.GRAVEL)
+            .key('w', Items.WATER_BUCKET)
+            .addCriterion("item", hasItem(Items.SAND))
+            .build(pWriter);
+
+        shaped(ItemReg.CONCRETE_COMPACT.get(), 8)
+            .patternLine("coc")
+            .patternLine("oco")
+            .patternLine("coc")
+            .key('c', ItemReg.CONCRETE_NORMAL.get())
+            .key('o', Items.OBSIDIAN)
+            .addCriterion("item", hasItem(ItemReg.CONCRETE_NORMAL.get()))
+            .build(pWriter);
+
+        shaped(ItemReg.CONCRETE_REINFORCED.get(), 8)
+            .patternLine("coc")
+            .patternLine("oco")
+            .patternLine("coc")
+            .key('c', ItemReg.CONCRETE_COMPACT.get())
+            .key('o', itemOrTag(INGOT_IRON, Items.IRON_INGOT))
+            .addCriterion("iron", hasItem(INGOT_IRON))
+            .addCriterion("vanilla_iron", hasItem(Items.IRON_INGOT))
+            .build(pWriter);
+
+        shaped(ItemReg.GLASS_REINFORCED.get(), 8)
+            .patternLine("igi")
+            .patternLine("gig")
+            .patternLine("igi")
+            .key('g', Blocks.GLASS)
+            .key('i', itemOrTag(INGOT_IRON, Items.IRON_INGOT))
+            .addCriterion("glass", hasItem(Blocks.GLASS))
+            .addCriterion("iron", hasItem(INGOT_IRON))
+            .addCriterion("vanilla_iron", hasItem(Items.IRON_INGOT))
+            .build(pWriter);
+        // ====================================
+
         // ======== TOOLS ========
         shaped(ItemReg.TOOL_DEACTIVATION_KIT.get())
             .patternLine("w w")

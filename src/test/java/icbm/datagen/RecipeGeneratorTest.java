@@ -80,6 +80,50 @@ public class RecipeGeneratorTest {
         Assertions.assertEquals(18, getRecipe("wire_gold").getAsJsonObject("result").get("count").getAsInt());
     }
 
+    @Test
+    public void generatesRecipesForConcreteAndReinforcedGlass() throws Exception {
+        JsonObject normalConcrete = getRecipe("concrete_normal");
+        assertRecipeOutput(normalConcrete, "icbm:concrete_normal", 8);
+        assertPattern(normalConcrete, "sgs", "gwg", "sgs");
+        assertIngredientAlternative(normalConcrete.getAsJsonObject("key"), "s", "item", "minecraft:sand");
+        assertIngredientAlternative(normalConcrete.getAsJsonObject("key"), "g", "item", "minecraft:gravel");
+        assertIngredientAlternative(normalConcrete.getAsJsonObject("key"), "w", "item", "minecraft:water_bucket");
+
+        JsonObject compactConcrete = getRecipe("concrete_compact");
+        assertRecipeOutput(compactConcrete, "icbm:concrete_compact", 8);
+        assertPattern(compactConcrete, "coc", "oco", "coc");
+        assertIngredientAlternative(compactConcrete.getAsJsonObject("key"), "c", "item", "icbm:concrete_normal");
+        assertIngredientAlternative(compactConcrete.getAsJsonObject("key"), "o", "item", "minecraft:obsidian");
+
+        JsonObject reinforcedConcrete = getRecipe("concrete_reinforced");
+        assertRecipeOutput(reinforcedConcrete, "icbm:concrete_reinforced", 8);
+        assertPattern(reinforcedConcrete, "coc", "oco", "coc");
+        assertIngredientAlternative(reinforcedConcrete.getAsJsonObject("key"), "c", "item", "icbm:concrete_compact");
+        assertIngredientAlternative(reinforcedConcrete.getAsJsonObject("key"), "o", "tag", "forge:ingots/iron");
+        assertIngredientAlternative(reinforcedConcrete.getAsJsonObject("key"), "o", "item", "minecraft:iron_ingot");
+
+        JsonObject reinforcedGlass = getRecipe("glass_reinforced");
+        assertRecipeOutput(reinforcedGlass, "icbm:glass_reinforced", 8);
+        assertPattern(reinforcedGlass, "igi", "gig", "igi");
+        assertIngredientAlternative(reinforcedGlass.getAsJsonObject("key"), "g", "item", "minecraft:glass");
+        assertIngredientAlternative(reinforcedGlass.getAsJsonObject("key"), "i", "tag", "forge:ingots/iron");
+        assertIngredientAlternative(reinforcedGlass.getAsJsonObject("key"), "i", "item", "minecraft:iron_ingot");
+    }
+
+    private void assertRecipeOutput(JsonObject recipe, String itemId, int count) {
+        JsonObject result = recipe.getAsJsonObject("result");
+        Assertions.assertEquals(itemId, result.get("item").getAsString());
+        Assertions.assertEquals(count, result.get("count").getAsInt());
+    }
+
+    private void assertPattern(JsonObject recipe, String... expectedLines) {
+        JsonArray pattern = recipe.getAsJsonArray("pattern");
+        Assertions.assertEquals(expectedLines.length, pattern.size());
+        for (int i = 0; i < expectedLines.length; i++) {
+            Assertions.assertEquals(expectedLines[i], pattern.get(i).getAsString());
+        }
+    }
+
     private void assertRecipeItem(String recipeId, String itemId) throws Exception {
         JsonElement result = getRecipe(recipeId).get("result");
         String actual = result.isJsonObject() ? result.getAsJsonObject().get("item").getAsString() : result.getAsString();
