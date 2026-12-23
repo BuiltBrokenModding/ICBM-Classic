@@ -42,14 +42,13 @@ public class NbtSaveHandleTest
         }
 
         @Test
-        @DisplayName("Validate handles root with no nodes")
-        void onlySingleRootWithNoNodes() {
+        @DisplayName("Validate does not save root with no nodes")
+        void doesNotSaveRootWithNoNodes() {
             //Setup
             final NbtSaveHandler<RandomSaveThing> saveHandler = new NbtSaveHandler<RandomSaveThing>()
                 .addRoot("dave")
                 .base();
             final CompoundNBT expectedSave = new CompoundNBT();
-            expectedSave.put("dave", new CompoundNBT());
 
             //Invoke
             final CompoundNBT save = saveHandler.save(new RandomSaveThing(), new CompoundNBT());
