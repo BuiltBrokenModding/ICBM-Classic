@@ -39,10 +39,11 @@ public class ForgeRegistryHelpersTests {
             return entry;
         });
 
-        final ResourceLocation targetKey = new ResourceLocation(input);
+        final int separator = input.indexOf(':');
+        final ResourceLocationPattern targetPattern = ResourceLocationPattern.parse(input.substring(0, separator), input.substring(separator + 1));
 
         // Act
-        final boolean result = ForgeRegistryHelpers.contains(forgeRegistry, targetKey);
+        final boolean result = ForgeRegistryHelpers.contains(forgeRegistry, targetPattern);
 
         // Assert
         Assertions.assertEquals(expected, result);

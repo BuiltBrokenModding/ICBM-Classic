@@ -1,8 +1,10 @@
 package icbm.classic.config.util;
 
 import icbm.classic.ICBMClassic;
+import icbm.classic.lib.ResourceLocationPattern;
 import lombok.Getter;
 import net.minecraft.util.ResourceLocation;
+import net.minecraft.util.ResourceLocationException;
 import net.minecraftforge.fml.ModList;
 import org.apache.commons.lang3.tuple.Pair;
 
@@ -51,6 +53,7 @@ public abstract class ResourceConfigList<CONFIG extends ResourceConfigList, CONT
     // Block lists
     protected final Map<ResourceLocation, List<ResourceConfigEntry<CONTENT, VALUE>>> contentMatchers = new HashMap();
     protected final Map<ResourceLocation, List<ResourceConfigEntry<CONTENT, VALUE>>> defaultMatchers = new HashMap();
+    protected final List<ResourceConfigEntry<CONTENT, VALUE>> fuzzyMatchers = new ArrayList<>();
     protected final List<ResourceConfigEntry<CONTENT, VALUE>> generalMatchers = new ArrayList<>();
 
     /** Issues with parsing data is stored as source -> entries -> issues as string & is-error  */
@@ -78,6 +81,7 @@ public abstract class ResourceConfigList<CONFIG extends ResourceConfigList, CONT
         this.reloadCallback.accept((CONFIG) this);
         this.processData();
         // Sort functions
+        sort(fuzzyMatchers);
         sort(generalMatchers);
         contentMatchers.values().forEach(this::sort);
         defaultMatchers.values().forEach(this::sort);
@@ -147,6 +151,7 @@ public abstract class ResourceConfigList<CONFIG extends ResourceConfigList, CONT
 
     private void reset() {
         contentMatchers.clear();
+        fuzzyMatchers.clear();
         generalMatchers.clear();
         parsingIssues.clear();
     }
@@ -169,6 +174,9 @@ public abstract class ResourceConfigList<CONFIG extends ResourceConfigList, CONT
 
         final VALUE contentValue = getValue(state, contentMatchers.get(key));
         if (contentValue != null) return contentValue;
+
+        final VALUE fuzzyValue = getValue(state, fuzzyMatchers);
+        if (fuzzyValue != null) return fuzzyValue;
 
         for (Function<CONTENT, VALUE> matcher : generalMatchers) {
             final VALUE result = matcher.apply(state);
@@ -252,7 +260,9 @@ public abstract class ResourceConfigList<CONFIG extends ResourceConfigList, CONT
             if(regexMatcher.matches()) {
                 final ResourceConfigEntry<CONTENT, VALUE> resourceConfigEntry = handlerEntry.getValue().handle(regexMatcher, source, entry, index);
                 if (resourceConfigEntry != null) {
-                    if (resourceConfigEntry.getKey() == null) {
+                    if ("resource_fuzzy".equals(resourceConfigEntry.getType())) {
+                        this.fuzzyMatchers.add(resourceConfigEntry);
+                    } else if (resourceConfigEntry.getKey() == null) {
                         this.generalMatchers.add(resourceConfigEntry);
                     } else {
                         this.contentMatchers
@@ -297,14 +307,21 @@ public abstract class ResourceConfigList<CONFIG extends ResourceConfigList, CONT
     protected ResourceConfigEntry<CONTENT, VALUE> handleSimple(Matcher regexMatcher, String source, String entry, Integer index) {
         final String domain = regexMatcher.group(1);
         final String resource = regexMatcher.group(2);
-        final ResourceLocation key = normalizeResourceLocation(source, entry, domain, resource);
-
-        if(!isDomainValid(key.getNamespace())) {
-            error(source, entry, "No matching mod domain found for '" + key + "'");
+        final ResourceLocationPattern targetPattern;
+        try {
+            targetPattern = normalizeResourceLocationPattern(source, entry, domain, resource);
+        }
+        catch (ResourceLocationException e) {
+            error(source, entry, "Invalid resource identifier '" + domain + ":" + resource + "': " + e.getMessage());
             return null;
         }
-        else if(!isValidKey(key)) {
-            error(source, entry, "No matching content found for '" + key + "'");
+
+        if(!isDomainValid(targetPattern.getNamespace())) {
+            error(source, entry, "No matching mod domain found for '" + targetPattern.getNamespace() + "'");
+            return null;
+        }
+        else if(!isValidKey(targetPattern)) {
+            error(source, entry, "No matching content found for '" + domain + ":" + resource + "'");
             return null;
         }
 
@@ -316,11 +333,18 @@ public abstract class ResourceConfigList<CONFIG extends ResourceConfigList, CONT
                 return null;
             }
         }
-        final Function<CONTENT, VALUE> matcher = getSimpleValue(key, value);
+        final Function<CONTENT, VALUE> matcher = targetPattern.isFuzzy()
+            ? getFuzzyValue(targetPattern, value)
+            : getSimpleValue(targetPattern.getExactKey(), value);
         if(matcher == null) {
             return null;
         }
-        return new ResourceConfigEntry<>("resource_simple", index, matcher).setKey(key);
+        final String type = targetPattern.isFuzzy() ? "resource_fuzzy" : "resource_simple";
+        final ResourceConfigEntry<CONTENT, VALUE> configEntry = new ResourceConfigEntry<>(type, index, matcher);
+        if (!targetPattern.isFuzzy()) {
+            configEntry.setKey(targetPattern.getExactKey());
+        }
+        return configEntry;
     }
 
     protected String normalizeDomain(String source, String entry, String domain) {
@@ -340,6 +364,15 @@ public abstract class ResourceConfigList<CONFIG extends ResourceConfigList, CONT
         return new ResourceLocation(normalizedDomain, normalizedResource);
     }
 
+    protected ResourceLocationPattern normalizeResourceLocationPattern(String source, String entry, String domain, String resource) {
+        final String normalizedDomain = domain.toLowerCase(Locale.ROOT);
+        final String normalizedResource = resource.toLowerCase(Locale.ROOT);
+        if (!domain.equals(normalizedDomain) || !resource.equals(normalizedResource)) {
+            warn(source, entry, "Resource identifier '" + domain + ":" + resource + "' normalized to '" + normalizedDomain + ":" + normalizedResource + "'");
+        }
+        return ResourceLocationPattern.parse(normalizedDomain, normalizedResource);
+    }
+
     protected Function<CONTENT, VALUE> getDomainValue(String domain, @Nullable VALUE value) {
         return (content) -> domain.equalsIgnoreCase(getContentKey(content).getNamespace()) ? value : null;
     }
@@ -347,42 +380,11 @@ public abstract class ResourceConfigList<CONFIG extends ResourceConfigList, CONT
     protected Function<CONTENT, VALUE> getSimpleValue(ResourceLocation targetKey, @Nullable VALUE value) {
         // TODO consider caching for faster matching.
         //      As string compare will be slower than object.is(object) for Items and Blocks
-        // Contains: ~stone~ ->  dark_stone_deep
-        if(targetKey.getPath().startsWith("~") && targetKey.getPath().endsWith("~")) {
-            final String checkStr = targetKey.getPath().substring(1, targetKey.getPath().length() - 1);
-            return (content) -> {
-                final ResourceLocation contentKey = getContentKey(content);
-                if(!targetKey.getNamespace().equalsIgnoreCase(contentKey.getNamespace())) {
-                    return null;
-                }
-                return  targetKey.getPath().contains(checkStr) ? value : null;
-            };
-        }
-        // Starts: ~stone -> dark_stone
-        else if(targetKey.getPath().startsWith("~")) {
-            final String checkStr = targetKey.getPath().substring(1);
-            return (content) -> {
-                final ResourceLocation contentKey = getContentKey(content);
-                if(!targetKey.getNamespace().equalsIgnoreCase(contentKey.getNamespace())) {
-                    return null;
-                }
-                return  targetKey.getPath().endsWith(checkStr) ? value : null;
-            };
-        }
-        // Ends: stone~ -> stone_dark
-        else if(targetKey.getPath().endsWith("~")) {
-            final String checkStr = targetKey.getPath().substring(0, targetKey.getPath().length() - 1);
-            return (content) -> {
-                final ResourceLocation contentKey = getContentKey(content);
-                if(!targetKey.getNamespace().equalsIgnoreCase(contentKey.getNamespace())) {
-                    return null;
-                }
-                return  targetKey.getPath().startsWith(checkStr) ? value : null;
-            };
-        }
-
-        // equals: a is a
         return (content) -> targetKey.equals(getContentKey(content)) ? value : null;
+    }
+
+    protected Function<CONTENT, VALUE> getFuzzyValue(ResourceLocationPattern targetPattern, @Nullable VALUE value) {
+        return (content) -> targetPattern.matches(getContentKey(content)) ? value : null;
     }
 
     protected abstract VALUE parseValue(String source, String entry, String value);
@@ -396,6 +398,10 @@ public abstract class ResourceConfigList<CONFIG extends ResourceConfigList, CONT
      */
     protected boolean isValidKey(ResourceLocation key) {
         return true;
+    }
+
+    protected boolean isValidKey(ResourceLocationPattern targetPattern) {
+        return targetPattern.isFuzzy() || isValidKey(targetPattern.getExactKey());
     }
 
     protected boolean isDomainValid(String domain) {

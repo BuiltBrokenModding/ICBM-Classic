@@ -2,6 +2,7 @@ package icbm.classic.config.util;
 
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import icbm.classic.lib.ForgeRegistryHelpers;
+import icbm.classic.lib.ResourceLocationPattern;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.nbt.JsonToNBT;
@@ -90,6 +91,11 @@ public abstract class BlockStateConfigList<VALUE> extends ResourceConfigList<Blo
     @Override
     protected boolean isValidKey(ResourceLocation targetKey) {
         return ForgeRegistryHelpers.contains(ForgeRegistries.BLOCKS, targetKey);
+    }
+
+    @Override
+    protected boolean isValidKey(ResourceLocationPattern targetPattern) {
+        return ForgeRegistryHelpers.contains(ForgeRegistries.BLOCKS, targetPattern);
     }
 
     protected Map<IProperty, Function<Comparable, Boolean>> collectBlockProps(String source, String entry, Block block, String[] props) {
@@ -189,6 +195,14 @@ public abstract class BlockStateConfigList<VALUE> extends ResourceConfigList<Blo
                 return null;
             }
             return super.getSimpleValue(targetKey, true);
+        }
+
+        @Override
+        protected Function<BlockState, Boolean> getFuzzyValue(ResourceLocationPattern targetPattern, Boolean disable) {
+            if(Boolean.TRUE.equals(disable)) {
+                return null;
+            }
+            return super.getFuzzyValue(targetPattern, true);
         }
 
         @Override

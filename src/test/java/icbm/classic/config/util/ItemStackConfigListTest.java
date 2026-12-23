@@ -45,6 +45,16 @@ class ItemStackConfigListTest {
             configList.setDefault(new ResourceLocation("minecraft:dirt"), 1, 0);
             Assertions.assertNull(configList.getValue(new ItemStack(Blocks.STONE)));
         }
+
+        @Test
+        void fuzzyContainsEntryMatchesRegisteredItems() {
+            final ItemStackConfigList.ContainsCheck configList = new ItemStackConfigList.ContainsCheck("fuzzyTest", (config) -> {});
+            configList.load("test", "minecraft:~stone~");
+
+            Assertions.assertTrue(configList.isContained(new ItemStack(Blocks.STONE)));
+            Assertions.assertTrue(configList.isContained(new ItemStack(Blocks.COBBLESTONE)));
+            Assertions.assertFalse(configList.isContained(new ItemStack(Blocks.DIRT)));
+        }
     }
 
 

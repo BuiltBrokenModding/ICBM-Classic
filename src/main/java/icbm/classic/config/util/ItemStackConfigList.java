@@ -2,6 +2,7 @@ package icbm.classic.config.util;
 
 
 import icbm.classic.lib.ForgeRegistryHelpers;
+import icbm.classic.lib.ResourceLocationPattern;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -44,6 +45,11 @@ public abstract class ItemStackConfigList<VALUE> extends ResourceConfigList<Item
     }
 
     @Override
+    protected boolean isValidKey(ResourceLocationPattern targetPattern) {
+        return ForgeRegistryHelpers.contains(ForgeRegistries.ITEMS, targetPattern);
+    }
+
+    @Override
     protected ResourceLocation getContentKey(ItemStack itemStack) {
         return itemStack.getItem().getRegistryName();
     }
@@ -77,6 +83,14 @@ public abstract class ItemStackConfigList<VALUE> extends ResourceConfigList<Item
                 return null;
             }
             return super.getSimpleValue(targetKey, true);
+        }
+
+        @Override
+        protected Function<ItemStack, Boolean> getFuzzyValue(ResourceLocationPattern targetPattern, Boolean disable) {
+            if(Boolean.TRUE.equals(disable)) {
+                return null;
+            }
+            return super.getFuzzyValue(targetPattern, true);
         }
 
         @Override

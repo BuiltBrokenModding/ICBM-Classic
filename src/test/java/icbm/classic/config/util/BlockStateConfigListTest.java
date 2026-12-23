@@ -37,6 +37,16 @@ class BlockStateConfigListTest {
         Assertions.assertEquals(Collections.singletonList("Resource identifier 'MINECRAFT:STONE' normalized to 'minecraft:stone'"), configList.warnings);
     }
 
+    @Test
+    void fuzzyContainsEntryMatchesRegisteredBlocks() {
+        final TestContainsCheck configList = new TestContainsCheck("test", (config) -> {});
+
+        Assertions.assertTrue(configList.handleEntry("test", "minecraft:~log~", 0));
+
+        Assertions.assertEquals(Boolean.TRUE, configList.getValue(Blocks.OAK_LOG.getDefaultState()));
+        Assertions.assertNull(configList.getValue(Blocks.STONE.getDefaultState()));
+    }
+
     private static class TestContainsCheck extends BlockStateConfigList.ContainsCheck {
         private final List<String> warnings = new ArrayList<>();
 

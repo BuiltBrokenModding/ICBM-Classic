@@ -120,6 +120,19 @@ class ResourceConfigListTest {
         );
     }
 
+    private static Stream<Arguments> fuzzyMatcherData() {
+        return Stream.of(
+            Arguments.of("stone~", new ResourceLocation("minecraft", "stone_tube"), true),
+            Arguments.of("stone~", new ResourceLocation("minecraft", "dark_stone"), false),
+            Arguments.of("~stone", new ResourceLocation("minecraft", "dark_stone"), true),
+            Arguments.of("~stone", new ResourceLocation("minecraft", "stone_tube"), false),
+            Arguments.of("~stone~", new ResourceLocation("minecraft", "dark_stone"), true),
+            Arguments.of("~stone~", new ResourceLocation("minecraft", "stone_tube"), true),
+            Arguments.of("~stone~", new ResourceLocation("minecraft", "log"), false),
+            Arguments.of("~stone~", new ResourceLocation("other", "dark_stone"), false)
+        );
+    }
+
     @Nested
     class HandleEntryTests {
         @Test
@@ -179,6 +192,105 @@ class ResourceConfigListTest {
             final Map<ResourceLocation, List<ResourceConfigEntry>> expected = new HashMap();
             expected.put(key, Collections.singletonList(new ResourceConfigEntry("resource_simple",0, fun).setKey(key)));
             Assertions.assertEquals(expected, configList.contentMatchers);
+        }
+
+        @ParameterizedTest
+        @MethodSource("icbm.classic.config.util.ResourceConfigListTest#fuzzyMatcherData")
+        void fuzzyEntryMatchesExpectedPath(String pathPattern, ResourceLocation contentKey, boolean expected) {
+            final ResourceConfigList configList = new StubbedList("stub", (c) -> {}) {
+                @Override
+                protected ResourceLocation getContentKey(Object content) {
+                    return (ResourceLocation) content;
+                }
+
+                @Override
+                protected Object parseValue(String source, String entry, String value) {
+                    return value;
+                }
+            };
+
+            Assertions.assertTrue(configList.handleEntry("test", "minecraft:" + pathPattern + "=matched", 0));
+
+            Assertions.assertTrue(configList.contentMatchers.isEmpty());
+            Assertions.assertEquals(1, configList.fuzzyMatchers.size());
+            Assertions.assertTrue(configList.generalMatchers.isEmpty());
+            Assertions.assertEquals(expected ? "matched" : null, configList.getValue(contentKey));
+        }
+
+        @Test
+        void exactEntryTakesPrecedenceOverFuzzyEntry() {
+            final ResourceConfigList configList = new StubbedList("stub", (c) -> {}) {
+                @Override
+                protected ResourceLocation getContentKey(Object content) {
+                    return (ResourceLocation) content;
+                }
+
+                @Override
+                protected Object parseValue(String source, String entry, String value) {
+                    return value;
+                }
+            };
+
+            Assertions.assertTrue(configList.handleEntry("test", "minecraft:~stone~=fuzzy", 0));
+            Assertions.assertTrue(configList.handleEntry("test", "minecraft:stone=exact", 0));
+
+            Assertions.assertEquals("exact", configList.getValue(new ResourceLocation("minecraft", "stone")));
+            Assertions.assertEquals("fuzzy", configList.getValue(new ResourceLocation("minecraft", "dark_stone")));
+        }
+
+        @Test
+        void malformedFuzzyEntryIsReportedAndSkipped() {
+            final List<String> errors = new ArrayList<>();
+            final ResourceConfigList configList = new StubbedList("stub", (c) -> {}) {
+                @Override
+                protected void issue(String source, String entry, String message, boolean isError) {
+                    Assertions.assertTrue(isError);
+                    errors.add(message);
+                }
+
+                @Override
+                protected Object parseValue(String source, String entry, String value) {
+                    return value;
+                }
+            };
+
+            for (String pattern : Arrays.asList("~", "~~", "~~~")) {
+                Assertions.assertTrue(configList.handleEntry("test", "minecraft:" + pattern + "=matched", 0));
+            }
+
+            Assertions.assertEquals(3, errors.size());
+            Assertions.assertTrue(errors.get(0).contains("minecraft:~"));
+            Assertions.assertTrue(errors.get(1).contains("minecraft:~~"));
+            Assertions.assertTrue(errors.get(2).contains("minecraft:~~~"));
+            Assertions.assertTrue(configList.contentMatchers.isEmpty());
+            Assertions.assertTrue(configList.generalMatchers.isEmpty());
+        }
+
+        @Test
+        void uppercaseFuzzyEntryIsNormalizedAndWarned() {
+            final List<String> warnings = new ArrayList<>();
+            final ResourceConfigList configList = new StubbedList("stub", (c) -> {}) {
+                @Override
+                protected void issue(String source, String entry, String message, boolean isError) {
+                    Assertions.assertFalse(isError);
+                    warnings.add(message);
+                }
+
+                @Override
+                protected ResourceLocation getContentKey(Object content) {
+                    return (ResourceLocation) content;
+                }
+
+                @Override
+                protected Object parseValue(String source, String entry, String value) {
+                    return value;
+                }
+            };
+
+            Assertions.assertTrue(configList.handleEntry("test", "MiNeCrAfT:~StOnE~=matched", 0));
+
+            Assertions.assertEquals(Collections.singletonList("Resource identifier 'MiNeCrAfT:~StOnE~' normalized to 'minecraft:~stone~'"), warnings);
+            Assertions.assertEquals("matched", configList.getValue(new ResourceLocation("minecraft", "dark_stone")));
         }
 
         @Test
