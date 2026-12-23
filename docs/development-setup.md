@@ -54,6 +54,10 @@ The first run downloads the configured Gradle distribution and project dependenc
 
 When the build completes, Gradle reports `BUILD SUCCESSFUL`. The build runs tests; if any fail, review the report at `build/reports/tests/test/index.html` and the console output.
 
+## Commit messages
+
+The repository installs `scripts/commit-msg` to check commit message format. Follow Conventional Commit syntax, with one project-specific type: `migration`. Since commit history is used to prepare user-facing changelogs, use `feat` and `fix` for user-facing changes intended for those changelogs. Use `migration` for compatibility work specific to an unreleased game-version migration, rather than classifying it as a shipped feature or fix. For example: `migration(config): restore legacy resource matching`. Use `refactor` for internal restructuring that is not specifically migration work.
+
 ## Markdown linting
 
 Markdown linting is included in Gradle's `check` task and runs as part of `build`. To run it on its own:
