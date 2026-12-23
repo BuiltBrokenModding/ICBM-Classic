@@ -48,11 +48,17 @@ java {
     }
 }
 
+def ideaJdkName = JavaVersion.toVersion(java.toolchain.languageVersion.get().asInt()).toString()
+
 version = "${version_major}.${version_minor}.${version_revise}"
 archivesBaseName = "ICBM-${version_mc}"
 
 idea {
+    project {
+        jdkName = ideaJdkName
+    }
     module {
+        jdkName = ideaJdkName
         outputDir = compileJava.destinationDir
         testOutputDir = compileTestJava.destinationDir
         inheritOutputDirs = true
