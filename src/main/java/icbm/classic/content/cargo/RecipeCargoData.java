@@ -1,110 +1,83 @@
 package icbm.classic.content.cargo;
 
-/**
- * Recipe for adding cargo to cargo projectile item
- */
-//@EqualsAndHashCode(callSuper = true)
-//AllArgsConstructor
-//@Data
-public class RecipeCargoData { //implements ICraftingRecipe, net.minecraftforge.registries.IForgeRegistryEntry<IRecipe> {
+import icbm.classic.api.ICBMClassicAPI;
+import icbm.classic.api.missiles.projectile.IProjectileData;
+import icbm.classic.api.missiles.projectile.IProjectileStack;
+import icbm.classic.content.cargo.balloon.BalloonProjectileData;
+import icbm.classic.content.cargo.parachute.ParachuteProjectileData;
+import icbm.classic.content.reg.EntityReg;
+import icbm.classic.content.reg.ItemReg;
+import icbm.classic.content.reg.RecipeReg;
+import icbm.classic.lib.projectile.ProjectileStack;
+import net.minecraft.inventory.CraftingInventory;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
+import net.minecraft.item.crafting.SpecialRecipe;
+import net.minecraft.util.NonNullList;
+import net.minecraft.util.ResourceLocation;
+import net.minecraft.world.World;
 
-    //private final ItemStack recipeOutput;
-    //private final Supplier<CargoProjectileData> dataBuilder;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Predicate;
 
-    /*@Override
-    public boolean isDynamic()
-    {
-        return true;
+public class RecipeCargoData extends SpecialRecipe {
+
+    public static final String PARACHUTE_RECIPE_ID = "parachute_cargo";
+    public static final String BALLOON_RECIPE_ID = "balloon_cargo";
+
+    public RecipeCargoData(ResourceLocation id) {
+        super(id);
     }
 
     @Override
-    public NonNullList<ItemStack> getRemainingItems(CraftingInventory inv)
-    {
-        // Don't leave container items, since we store the entire item
-        return NonNullList.withSize(inv.getSizeInventory(), ItemStack.EMPTY);
+    public boolean matches(CraftingInventory inventory, World world) {
+        Item carrierItem = getCarrierItem();
+        if (carrierItem == null) {
+            return false;
+        }
+
+        List<ItemStack> stacks = new ArrayList<ItemStack>(inventory.getSizeInventory());
+        for (int slot = 0; slot < inventory.getSizeInventory(); slot++) {
+            stacks.add(inventory.getStackInSlot(slot));
+        }
+        return findInput(stacks, carrierItem, this::isValidProjectileStack, this::isAllowedCargo) != null;
     }
 
     @Override
-    public boolean matches(CraftingInventory inv, World worldIn) {
-        int itemCount = 0;
-        boolean hasCargoItem = false;
-        for(int slot = 0; slot < inv.getSizeInventory(); slot++) {
-            final ItemStack slotStack = inv.getStackInSlot(slot);
-            if(!slotStack.isEmpty()) {
-                itemCount++;
-
-
-                if(ItemStack.areItemsEqual(slotStack, recipeOutput)) {
-                    hasCargoItem = isValidProjectileStack(getProjectileStack(slotStack));
-                }
-                // Cluster takes priority as it is before parachute/balloon
-                else if((slotStack.getItem() == ItemReg.itemClusterMissile
-                    || slotStack.getItem() == ItemReg.heldItemMissile) && !hasCargoItem) {
-                    return false;
-                }
-                else if(!CargoHolderHandler.isAllowed(slotStack)) {
-                    return false;
-                }
-            }
-        }
-        return itemCount == 2 && hasCargoItem;
-    }
-
-    private ProjectileStack getProjectileStack(ItemStack stack) {
-
-        if (!stack.hasCapability(ICBMClassicAPI.PROJECTILE_STACK_CAPABILITY, null)) {
-            return null;
-        }
-        final IProjectileStack iProjectileStack = stack.getCapability(ICBMClassicAPI.PROJECTILE_STACK_CAPABILITY, null);
-        if(iProjectileStack instanceof ProjectileStack) {
-            return (ProjectileStack) iProjectileStack;
-        }
-        return null;
-    }
-
-    private boolean isValidProjectileStack(IProjectileStack projectileStack) {
-        return projectileStack != null && (projectileStack.getProjectileData() == null || projectileStack.getProjectileData() instanceof CargoProjectileData);
-    }
-
-    @Override
-    public ItemStack getCraftingResult(CraftingInventory inv) {
-        ItemStack cargoHolder = null;
-        ItemStack cargo = null;
-        for(int slot = 0; slot < inv.getSizeInventory() && (cargo == null || cargoHolder == null); slot++) {
-            final ItemStack slotStack = inv.getStackInSlot(slot);
-            if (!slotStack.isEmpty()) {
-                if (ItemStack.areItemsEqual(slotStack, recipeOutput)) {
-                    final IProjectileStack projectileStack = getProjectileStack(slotStack);
-                    if (cargoHolder == null && isValidProjectileStack(projectileStack)) {
-                        cargoHolder = slotStack;
-                    } else {
-                        cargo = slotStack;
-                    }
-                } else {
-                    cargo = slotStack;
-                }
-            }
+    public ItemStack getCraftingResult(CraftingInventory inventory) {
+        Item carrierItem = getCarrierItem();
+        if (carrierItem == null) {
+            return ItemStack.EMPTY;
         }
 
-        // Should not happen but IDE is annoying
-        if(cargoHolder == null || cargo == null) {
-            return null;
+        List<ItemStack> stacks = new ArrayList<ItemStack>(inventory.getSizeInventory());
+        for (int slot = 0; slot < inventory.getSizeInventory(); slot++) {
+            stacks.add(inventory.getStackInSlot(slot));
         }
 
-        final ItemStack output = cargoHolder.copy();
+        RecipeInput input = findInput(stacks, carrierItem, this::isValidProjectileStack, this::isAllowedCargo);
+        if (input == null) {
+            return ItemStack.EMPTY;
+        }
+
+        ItemStack output = input.carrier.copy();
         output.setCount(1);
+        ProjectileStack projectileStack = getProjectileStack(output);
+        if (projectileStack == null) {
+            return ItemStack.EMPTY;
+        }
 
-        final ProjectileStack projectileStack = getProjectileStack(output);
-
-        final CargoProjectileData projectileData = projectileStack.getProjectileData() instanceof CargoProjectileData ? (CargoProjectileData) projectileStack.getProjectileData() : dataBuilder.get();
-
-        final ItemStack insert = cargo.copy();
-        insert.setCount(1);
-        projectileData.setHeldItem(insert);
-
-        projectileStack.setProjectileData(projectileData);
-
+        CargoProjectileData<?, ?> cargoData = attachCargo(projectileStack, input.cargo, createCargoData(carrierItem));
+        if (cargoData == null) {
+            return ItemStack.EMPTY;
+        }
         return output;
+    }
+
+    @Override
+    public NonNullList<ItemStack> getRemainingItems(CraftingInventory inventory) {
+        return NonNullList.withSize(inventory.getSizeInventory(), ItemStack.EMPTY);
     }
 
     @Override
@@ -113,18 +86,95 @@ public class RecipeCargoData { //implements ICraftingRecipe, net.minecraftforge.
     }
 
     @Override
-    public IRecipe setRegistryName(ResourceLocation name) {
+    public net.minecraft.item.crafting.IRecipeSerializer<?> getSerializer() {
+        return RecipeReg.CARGO_HOLDER.get();
+    }
+
+    static RecipeInput findInput(Iterable<ItemStack> stacks, Item carrierItem, Predicate<ItemStack> validCarrier, Predicate<ItemStack> allowedCargo) {
+        ItemStack carrier = null;
+        ItemStack cargo = null;
+        for (ItemStack stack : stacks) {
+            if (stack == null || stack.isEmpty()) {
+                continue;
+            }
+            if (stack.getItem() == carrierItem) {
+                if (carrier != null || !validCarrier.test(stack)) {
+                    return null;
+                }
+                carrier = stack;
+            } else {
+                if (cargo != null || !allowedCargo.test(stack)) {
+                    return null;
+                }
+                cargo = stack;
+            }
+        }
+        return carrier != null && cargo != null ? new RecipeInput(carrier, cargo) : null;
+    }
+
+    static CargoProjectileData<?, ?> attachCargo(ProjectileStack projectileStack, ItemStack cargo, CargoProjectileData<?, ?> defaultData) {
+        IProjectileData<?> data = projectileStack.getProjectileData();
+        CargoProjectileData<?, ?> cargoData = data instanceof CargoProjectileData
+            ? (CargoProjectileData<?, ?>) data
+            : defaultData;
+        if (cargoData == null) {
+            return null;
+        }
+
+        ItemStack cargoCopy = cargo.copy();
+        cargoCopy.setCount(1);
+        cargoData.setHeldItem(cargoCopy);
+        projectileStack.setProjectileData(cargoData);
+        return cargoData;
+    }
+
+    private Item getCarrierItem() {
+        if (PARACHUTE_RECIPE_ID.equals(getId().getPath())) {
+            return ItemReg.PARACHUTE.get();
+        }
+        if (BALLOON_RECIPE_ID.equals(getId().getPath())) {
+            return ItemReg.BALLON.get();
+        }
         return null;
     }
 
-    @Nullable
-    @Override
-    public ResourceLocation getRegistryName() {
+    private ProjectileStack getProjectileStack(ItemStack stack) {
+        IProjectileStack<?> capability = stack.getCapability(ICBMClassicAPI.PROJECTILE_STACK_CAPABILITY).orElse(null);
+        return capability instanceof ProjectileStack ? (ProjectileStack) capability : null;
+    }
+
+    private boolean isValidProjectileStack(ItemStack stack) {
+        ProjectileStack projectileStack = getProjectileStack(stack);
+        if (projectileStack == null) {
+            return false;
+        }
+        IProjectileData<?> data = projectileStack.getProjectileData();
+        return data == null || data instanceof CargoProjectileData;
+    }
+
+    private boolean isAllowedCargo(ItemStack stack) {
+        return stack.getItem() != ItemReg.MISSILE_CLUSTER.get()
+            && stack.getItem() != ItemReg.MISSILE_HELD_ITEM.get()
+            && CargoHolderHandler.isAllowed(stack);
+    }
+
+    private CargoProjectileData<?, ?> createCargoData(Item carrierItem) {
+        if (carrierItem == ItemReg.PARACHUTE.get()) {
+            return new ParachuteProjectileData(EntityReg.CARGO_PARACHUTE_SIZE_1::get);
+        }
+        if (carrierItem == ItemReg.BALLON.get()) {
+            return new BalloonProjectileData(EntityReg.CARGO_BALLOON::get);
+        }
         return null;
     }
 
-    @Override
-    public Class<IRecipe> getRegistryType() {
-        return null;
-    }*/
+    static final class RecipeInput {
+        final ItemStack carrier;
+        final ItemStack cargo;
+
+        RecipeInput(ItemStack carrier, ItemStack cargo) {
+            this.carrier = carrier;
+            this.cargo = cargo;
+        }
+    }
 }

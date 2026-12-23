@@ -1,0 +1,19 @@
+package icbm.classic.content.reg;
+
+import icbm.classic.ICBMConstants;
+import icbm.classic.content.cargo.RecipeCargoData;
+import net.minecraft.item.crafting.IRecipeSerializer;
+import net.minecraft.item.crafting.SpecialRecipeSerializer;
+import net.minecraftforge.fml.RegistryObject;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
+
+public final class RecipeReg {
+
+    public static final DeferredRegister<IRecipeSerializer<?>> SERIALIZERS = new DeferredRegister<IRecipeSerializer<?>>(ForgeRegistries.RECIPE_SERIALIZERS, ICBMConstants.DOMAIN);
+
+    public static final RegistryObject<SpecialRecipeSerializer<RecipeCargoData>> CARGO_HOLDER = SERIALIZERS.register("cargo_holder", () -> new SpecialRecipeSerializer<RecipeCargoData>(RecipeCargoData::new));
+
+    private RecipeReg() {
+    }
+}

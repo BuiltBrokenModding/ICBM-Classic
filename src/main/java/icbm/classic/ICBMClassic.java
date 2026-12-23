@@ -125,6 +125,7 @@ public class ICBMClassic
 		TileReg.TILES.register(modBus);
 		EntityReg.ENTITIES.register(modBus);
 		ContainerReg.CONTAINER_TYPES.register(modBus);
+		RecipeReg.SERIALIZERS.register(modBus);
 
 		final IEventBus forgeBus = MinecraftForge.EVENT_BUS;
 		forgeBus.addListener(this::serverStarting);
@@ -166,14 +167,6 @@ public class ICBMClassic
 
         GameRegistry.addSmelting(new ItemStack(ItemReg.itemSaltpeterBall, 1, 0), new ItemStack(ItemReg.itemSaltpeterDust, 1, 0), 0.1f);
 
-        // Dynamic item recipes
-        event.getRegistry().register(new RecipeCargoData(new ItemStack(ItemReg.itemBalloon), BalloonProjectileData::new).setRegistryName(new ResourceLocation(ICBMConstants.DOMAIN, "balloon_cargo")));
-        event.getRegistry().register(new RecipeCargoDataDecraft(ItemReg.itemBalloon).setRegistryName(new ResourceLocation(ICBMConstants.DOMAIN, "balloon_cargo_decraft")));
-
-        event.getRegistry().register(new RecipeCargoData(new ItemStack(ItemReg.itemParachute), ParachuteProjectileData::new).setRegistryName(new ResourceLocation(ICBMConstants.DOMAIN, "parachute_cargo")));
-        event.getRegistry().register(new RecipeCargoDataDecraft(ItemReg.itemParachute).setRegistryName(new ResourceLocation(ICBMConstants.DOMAIN, "parachute_cargo_decraft")));
-
-        event.getRegistry().register(new RecipeCluster(new ItemStack(ItemReg.itemClusterMissile)).setRegistryName(new ResourceLocation(ICBMConstants.DOMAIN, "cluster_missile")));
     }*/
 
    /* @SubscribeEvent TODO this may be done by JSON now?

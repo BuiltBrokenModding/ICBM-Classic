@@ -127,6 +127,15 @@ public class RecipeGeneratorTest {
         assertIngredientAlternative(balloon.getAsJsonObject("key"), "S", "item", "minecraft:string");
     }
 
+    @Test
+    public void generatesDynamicCargoRecipes() throws Exception {
+        JsonObject parachuteCargo = getRecipe("parachute_cargo");
+        Assertions.assertEquals("icbm:cargo_holder", parachuteCargo.get("type").getAsString());
+
+        JsonObject balloonCargo = getRecipe("balloon_cargo");
+        Assertions.assertEquals("icbm:cargo_holder", balloonCargo.get("type").getAsString());
+    }
+
     private void assertRecipeOutput(JsonObject recipe, String itemId, int count) {
         JsonObject result = recipe.getAsJsonObject("result");
         Assertions.assertEquals(itemId, result.get("item").getAsString());

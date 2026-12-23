@@ -1,9 +1,12 @@
 package icbm.datagen;
 
+import com.google.gson.JsonObject;
 import icbm.classic.ICBMConstants;
 import icbm.classic.content.blocks.explosive.BlockExplosive;
+import icbm.classic.content.cargo.RecipeCargoData;
 import icbm.classic.content.reg.BlockReg;
 import icbm.classic.content.reg.ItemReg;
+import icbm.classic.content.reg.RecipeReg;
 import net.minecraft.block.Block;
 import net.minecraft.block.Blocks;
 import net.minecraft.data.CookingRecipeBuilder;
@@ -14,6 +17,7 @@ import net.minecraft.data.ShapedRecipeBuilder;
 import net.minecraft.item.Item;
 import net.minecraft.item.Items;
 import net.minecraft.item.crafting.Ingredient;
+import net.minecraft.item.crafting.IRecipeSerializer;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.Tag;
 import net.minecraft.util.ResourceLocation;
@@ -500,6 +504,9 @@ public class RecipeGenerator extends RecipeProvider {
             .key('S', Items.STRING)
             .addCriterion("item", hasItem(Items.WHITE_CARPET))
             .build(pWriter);
+
+        new DynamicCargoRecipe(RecipeCargoData.PARACHUTE_RECIPE_ID).build(pWriter);
+        new DynamicCargoRecipe(RecipeCargoData.BALLOON_RECIPE_ID).build(pWriter);
         // ================================
 
         // ======== TOOLS ========
@@ -577,6 +584,43 @@ public class RecipeGenerator extends RecipeProvider {
 
     private Ingredient itemOrTag(Tag<Item> tag, Item item) {
         return Ingredient.merge(Arrays.asList(Ingredient.fromTag(tag), Ingredient.fromItems(item)));
+    }
+
+    private static class DynamicCargoRecipe implements IFinishedRecipe {
+        private final ResourceLocation id;
+
+        private DynamicCargoRecipe(String path) {
+            this.id = new ResourceLocation(ICBMConstants.DOMAIN, path);
+        }
+
+        private void build(Consumer<IFinishedRecipe> writer) {
+            writer.accept(this);
+        }
+
+        @Override
+        public void serialize(JsonObject json) {
+            json.addProperty("type", RecipeReg.CARGO_HOLDER.getId().toString());
+        }
+
+        @Override
+        public ResourceLocation getID() {
+            return id;
+        }
+
+        @Override
+        public IRecipeSerializer<?> getSerializer() {
+            return RecipeReg.CARGO_HOLDER.get();
+        }
+
+        @Override
+        public JsonObject getAdvancementJson() {
+            return null;
+        }
+
+        @Override
+        public ResourceLocation getAdvancementID() {
+            return null;
+        }
     }
 
     private ShapedRecipeBuilder shaped(Item item, int count) {
