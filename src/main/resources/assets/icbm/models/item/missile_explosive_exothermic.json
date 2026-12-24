@@ -4,7 +4,7 @@
 	"textures": {
 		"0": "icbm:items/missiles/tier3",
 		"2": "icbm:items/missiles/exothermic",
-		"3": "blocks/lava_flow",
+		"3": "minecraft:block/lava_flow",
 		"particle": "icbm:items/missiles/tier3"
 	},
 	"elements": [

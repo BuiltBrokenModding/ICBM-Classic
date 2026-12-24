@@ -2,7 +2,7 @@
 	"credit": "QueenOfMissiles",
 	"textures": {
 		"0": "icbm:items/missiles/tier1",
-		"3": "minecraft:blocks/anvil_base",
+		"3": "minecraft:block/anvil",
 		"particle": "icbm:items/missiles/tier1"
 	},
 	"elements": [

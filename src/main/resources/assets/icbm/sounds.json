@@ -176,7 +176,7 @@
     "subtitle": "subtitle.icbmclassic:meep",
     "sounds": [
       {
-        "name": "icbmclassic:meep",
+        "name": "icbm:meep",
         "sream": false
       }
     ]
@@ -186,7 +186,7 @@
     "subtitle": "subtitle.icbmclassic:radioactive_tick",
     "sounds": [
       {
-        "name": "icbmclassic:radioactive_tick",
+        "name": "icbm:radioactive_tick",
         "sream": false
       }
     ]
