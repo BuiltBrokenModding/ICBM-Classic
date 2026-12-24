@@ -41,6 +41,8 @@ public class SlotEnergyBar extends Widget implements ITickingWidget {
 
     private int prevEnergy = 0;
     private int prevMaxEnergy = 0;
+    private int prevTickingCost = 0;
+    private int prevActionCost = 0;
     private boolean prevShift = false;
 
     private ITextComponent tooltip;
@@ -77,9 +79,11 @@ public class SlotEnergyBar extends Widget implements ITickingWidget {
         final int actionCost = Optional.ofNullable(actionCostGetter).map(Supplier::get).orElse(0);
         final boolean shift = Screen.hasShiftDown();
 
-        if(energy != prevEnergy || maxEnergy != prevMaxEnergy || shift != prevShift) {
+        if(energy != prevEnergy || maxEnergy != prevMaxEnergy || tickingCost != prevTickingCost || actionCost != prevActionCost || shift != prevShift) {
             prevEnergy = energy;
             prevMaxEnergy = maxEnergy;
+            prevTickingCost = tickingCost;
+            prevActionCost = actionCost;
             prevShift = shift;
 
             energyPercent = energy / (float) maxEnergy;

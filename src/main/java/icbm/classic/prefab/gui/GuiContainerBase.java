@@ -20,6 +20,10 @@ public abstract class GuiContainerBase<T extends Container> extends ContainerScr
     @Override
     public void tick() {
         super.tick();
+        updateWidgets();
+    }
+
+    void updateWidgets() {
         this.children.forEach(component -> {
             if(component instanceof ITickingWidget) {
                 ((ITickingWidget) component).update();

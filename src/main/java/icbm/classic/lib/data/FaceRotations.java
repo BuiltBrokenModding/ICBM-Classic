@@ -65,10 +65,10 @@ public class FaceRotations {
     /** Rotates around the face clockwise */
     public static final Direction[][] CW_FACE = new Direction[][] {
 
-        // UP
-        CW_UP_AXIS,
         // DOWN
         CW_DOWN_AXIS,
+        // UP
+        CW_UP_AXIS,
         // North
         CW_NORTH_AXIS,
         // South

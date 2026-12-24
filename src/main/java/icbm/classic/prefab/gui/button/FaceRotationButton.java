@@ -2,7 +2,7 @@ package icbm.classic.prefab.gui.button;
 
 import icbm.classic.lib.data.FaceRotations;
 import icbm.classic.prefab.gui.ITickingWidget;
-import net.minecraft.client.gui.screen.inventory.ContainerScreen;
+import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.util.Direction;
 import net.minecraft.util.text.ITextComponent;
 import net.minecraft.util.text.TranslationTextComponent;
@@ -36,7 +36,7 @@ public class FaceRotationButton extends GuiButtonBase<FaceRotationButton> implem
     protected Direction rotate() {
         final Direction currentRotation = currentRotationGetter.get();
         final Direction blockFace = blockFaceGetter.get();
-        if(ContainerScreen.hasShiftDown()) {
+        if(Screen.hasShiftDown()) {
             return FaceRotations.rotateLeft(blockFace, currentRotation);
         }
         return FaceRotations.rotateRight(blockFace, currentRotation);
