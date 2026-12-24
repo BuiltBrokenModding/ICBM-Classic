@@ -4,6 +4,7 @@ import com.google.gson.JsonObject;
 import icbm.classic.ICBMConstants;
 import icbm.classic.content.blocks.explosive.BlockExplosive;
 import icbm.classic.content.cargo.RecipeCargoData;
+import icbm.classic.content.cluster.bomblet.RecipeBomblet;
 import icbm.classic.content.cluster.missile.RecipeCluster;
 import icbm.classic.content.reg.BlockReg;
 import icbm.classic.content.reg.ItemReg;
@@ -707,6 +708,7 @@ public class RecipeGenerator extends RecipeProvider {
         new DynamicRecipe(RecipeCargoData.PARACHUTE_RECIPE_ID, RecipeReg.CARGO_HOLDER.getId(), RecipeReg.CARGO_HOLDER.get()).build(pWriter);
         new DynamicRecipe(RecipeCargoData.BALLOON_RECIPE_ID, RecipeReg.CARGO_HOLDER.getId(), RecipeReg.CARGO_HOLDER.get()).build(pWriter);
         new DynamicRecipe(RecipeCluster.RECIPE_ID, RecipeReg.CLUSTER_MISSILE.getId(), RecipeReg.CLUSTER_MISSILE.get()).build(pWriter);
+        new DynamicRecipe(RecipeBomblet.RECIPE_ID, RecipeReg.BOMBLET.getId(), RecipeReg.BOMBLET.get()).build(pWriter);
         // ================================
 
         // ======== TOOLS ========

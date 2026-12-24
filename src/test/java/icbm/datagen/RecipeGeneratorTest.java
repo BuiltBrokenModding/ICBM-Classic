@@ -376,6 +376,12 @@ public class RecipeGeneratorTest {
     }
 
     @Test
+    public void generatesDynamicBombletRecipe() throws Exception {
+        JsonObject bomblet = getRecipe("bomblet_condensed");
+        Assertions.assertEquals("icbm:bomblet", bomblet.get("type").getAsString());
+    }
+
+    @Test
     public void remoteDetonatorUsesLegacyButtonAndSteelUnlockCriteria() throws Exception {
         JsonObject remoteDetonator = getRecipe("tool_detonator_remote");
         assertIngredientAlternative(remoteDetonator.getAsJsonObject("key"), "b", "item", "minecraft:oak_button");
