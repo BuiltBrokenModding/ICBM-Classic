@@ -46,10 +46,35 @@ public class BlockLaunchFrame extends Block {
 
     @Override
     public BlockState getExtendedState(BlockState state, IBlockReader worldIn, BlockPos pos) {
+        return stateForNeighbors(state, worldIn, pos);
+    }
+
+    @Override
+    public void onBlockAdded(BlockState state, World worldIn, BlockPos pos, BlockState oldState, boolean isMoving) {
+        super.onBlockAdded(state, worldIn, pos, oldState, isMoving);
+        updateSection(state, worldIn, pos);
+    }
+
+    @Override
+    public void neighborChanged(BlockState state, World worldIn, BlockPos pos, Block blockIn, BlockPos fromPos, boolean isMoving) {
+        super.neighborChanged(state, worldIn, pos, blockIn, fromPos, isMoving);
+        updateSection(state, worldIn, pos);
+    }
+
+    private BlockState stateForNeighbors(BlockState state, IBlockReader worldIn, BlockPos pos) {
         final boolean hasFrameAbove = worldIn.getBlockState(pos.up()).getBlock() instanceof BlockLaunchFrame;
         final boolean hasFrameBelow = worldIn.getBlockState(pos.down()).getBlock() instanceof BlockLaunchFrame;
         final FrameSection section = !hasFrameBelow ? FrameSection.BASE : hasFrameAbove ? FrameSection.MIDDLE : FrameSection.TOP;
         return state.with(SECTION, section);
+    }
+
+    private void updateSection(BlockState state, World worldIn, BlockPos pos) {
+        if (!worldIn.isRemote) {
+            final BlockState sectionState = stateForNeighbors(state, worldIn, pos);
+            if (!state.equals(sectionState)) {
+                worldIn.setBlockState(pos, sectionState, 3);
+            }
+        }
     }
 
     @Override
