@@ -1,16 +1,13 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "mx"
-  ],
-  "key": {
-    "m": {
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
       "item": "icbm:missile_module"
     },
-    "x": {
+    {
       "item": "icbm:explosive_exothermic"
     }
-  },
+  ],
   "result": {
     "item": "icbm:missile_explosive_exothermic"
   }

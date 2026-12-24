@@ -41,11 +41,11 @@ public class RecipeGeneratorTest {
         for (String suffix : EXPLOSIVE_SUFFIXES) {
             JsonObject recipe = getRecipe("missile_explosive_" + suffix);
             Assertions.assertEquals("icbm:missile_explosive_" + suffix, recipe.getAsJsonObject("result").get("item").getAsString());
-            assertPattern(recipe, "mx");
-            JsonObject keys = recipe.getAsJsonObject("key");
-            Assertions.assertEquals(2, keys.size());
-            assertIngredientAlternative(keys, "m", "item", "icbm:missile_module");
-            assertIngredientAlternative(keys, "x", "item", "icbm:explosive_" + suffix);
+            Assertions.assertEquals("minecraft:crafting_shapeless", recipe.get("type").getAsString());
+            JsonArray ingredients = recipe.getAsJsonArray("ingredients");
+            Assertions.assertEquals(2, ingredients.size());
+            assertIngredient(ingredients, "icbm:missile_module");
+            assertIngredient(ingredients, "icbm:explosive_" + suffix);
         }
     }
 
@@ -384,6 +384,18 @@ public class RecipeGeneratorTest {
             }
         }
         Assertions.assertTrue(found, "Missing " + field + " ingredient " + expected + " for key " + key);
+    }
+
+    private void assertIngredient(JsonArray ingredients, String expectedItem) {
+        boolean found = false;
+        for (JsonElement entry : ingredients) {
+            JsonObject ingredient = entry.getAsJsonObject();
+            if (ingredient.has("item") && expectedItem.equals(ingredient.get("item").getAsString())) {
+                found = true;
+                break;
+            }
+        }
+        Assertions.assertTrue(found, "Missing item ingredient " + expectedItem);
     }
 
     private JsonObject assertRecipe(String outputId, String baseKey, String baseItemId, String explosiveSuffix) throws Exception {

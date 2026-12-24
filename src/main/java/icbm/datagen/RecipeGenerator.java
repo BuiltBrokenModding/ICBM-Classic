@@ -15,6 +15,7 @@ import net.minecraft.data.DataGenerator;
 import net.minecraft.data.IFinishedRecipe;
 import net.minecraft.data.RecipeProvider;
 import net.minecraft.data.ShapedRecipeBuilder;
+import net.minecraft.data.ShapelessRecipeBuilder;
 import net.minecraft.item.Item;
 import net.minecraft.item.Items;
 import net.minecraft.item.crafting.Ingredient;
@@ -770,10 +771,9 @@ public class RecipeGenerator extends RecipeProvider {
     }
 
     private void addMissileRecipe(Consumer<IFinishedRecipe> writer, Item missile, Block explosive) {
-        shaped(missile)
-            .patternLine("mx")
-            .key('m', ItemReg.MISSILE_MODULE.get())
-            .key('x', explosive)
+        shapeless(missile)
+            .addIngredient(ItemReg.MISSILE_MODULE.get())
+            .addIngredient(explosive.asItem())
             .addCriterion("module", hasItem(ItemReg.MISSILE_MODULE.get()))
             .addCriterion("explosive", hasItem(explosive))
             .build(writer);
@@ -830,6 +830,10 @@ public class RecipeGenerator extends RecipeProvider {
 
     private ShapedRecipeBuilder shaped(Item item) {
         return shaped(item, 1);
+    }
+
+    private ShapelessRecipeBuilder shapeless(Item item) {
+        return ShapelessRecipeBuilder.shapelessRecipe(item);
     }
 
     private ShapedRecipeBuilder shaped(Block block) {
