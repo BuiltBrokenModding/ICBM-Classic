@@ -56,6 +56,14 @@ public class RecipeBombletTest {
         Assertions.assertNull(RecipeBomblet.findInput(slots, 3, 3, Items.CARROT, Items.APPLE));
     }
 
+    @Test
+    public void createsFourBombletsPerExplosiveBlock() {
+        ItemStack result = RecipeBomblet.createOutputStack(Items.APPLE);
+
+        Assertions.assertSame(Items.APPLE, result.getItem());
+        Assertions.assertEquals(4, result.getCount());
+    }
+
     private List<ItemStack> emptyGrid() {
         return new ArrayList<ItemStack>(Collections.nCopies(9, ItemStack.EMPTY));
     }

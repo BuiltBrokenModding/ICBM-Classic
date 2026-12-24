@@ -18,6 +18,7 @@ import java.util.List;
 public class RecipeBomblet extends SpecialRecipe {
 
     public static final String RECIPE_ID = "bomblet_condensed";
+    static final int OUTPUT_COUNT = 4;
 
     public RecipeBomblet(ResourceLocation id) {
         super(id);
@@ -30,7 +31,11 @@ public class RecipeBomblet extends SpecialRecipe {
 
     @Override
     public ItemStack getCraftingResult(CraftingInventory inventory) {
-        return findInput(inventory) == null ? ItemStack.EMPTY : new ItemStack(ItemReg.BOMBLET_CONDENSED.get());
+        return findInput(inventory) == null ? ItemStack.EMPTY : createOutputStack(ItemReg.BOMBLET_CONDENSED.get());
+    }
+
+    static ItemStack createOutputStack(Item item) {
+        return new ItemStack(item, OUTPUT_COUNT);
     }
 
     @Override
