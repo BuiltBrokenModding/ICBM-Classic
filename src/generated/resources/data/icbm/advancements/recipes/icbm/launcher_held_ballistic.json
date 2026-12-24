@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "rewards": {
+    "recipes": [
+      "icbm:launcher_held_ballistic"
+    ]
+  },
+  "criteria": {
+    "launcher": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "icbm:launcher_held_direct"
+          }
+        ]
+      }
+    },
+    "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "icbm:launcher_held_ballistic"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "launcher",
+      "has_the_recipe"
+    ]
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "icbm:launcher_held_direct"
+    },
+    {
+      "item": "icbm:launcher_screen"
+    }
+  ],
+  "result": {
+    "item": "icbm:launcher_held_ballistic"
+  }
+}

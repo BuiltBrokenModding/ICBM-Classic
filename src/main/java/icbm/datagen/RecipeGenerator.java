@@ -735,6 +735,25 @@ public class RecipeGenerator extends RecipeProvider {
             .addCriterion("icbm_steel", hasItem(ItemReg.INGOT_STEEL.get()))
             .build(pWriter);
 
+        shaped(ItemReg.LAUNCHER_HELD_DIRECT.get())
+            .patternLine("sss")
+            .patternLine("rcg")
+            .patternLine("w w")
+            .key('s', itemOrTag(INGOT_STEEL, ItemReg.INGOT_STEEL.get()))
+            .key('r', ItemReg.TOOL_POSITION_LASER.get())
+            .key('c', itemOrTag(CIRCUIT_BASIC, ItemReg.CIRCUIT_BASIC.get()))
+            .key('g', itemOrTag(WIRE_COPPER, ItemReg.WIRE_COPPER.get()))
+            .key('w', PLANKS)
+            .addCriterion("steel", hasItem(INGOT_STEEL))
+            .addCriterion("icbm_steel", hasItem(ItemReg.INGOT_STEEL.get()))
+            .build(pWriter);
+
+        shapeless(ItemReg.LAUNCHER_HELD_BALLISTIC.get())
+            .addIngredient(ItemReg.LAUNCHER_HELD_DIRECT.get())
+            .addIngredient(ItemReg.LAUNCHER_SCREEN.get())
+            .addCriterion("launcher", hasItem(ItemReg.LAUNCHER_HELD_DIRECT.get()))
+            .build(pWriter);
+
         shaped(ItemReg.TOOL_DETONATOR_REMOTE.get())
             .patternLine("iri")
             .patternLine("ici")

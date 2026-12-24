@@ -63,6 +63,36 @@ public class RecipeGeneratorTest {
     }
 
     @Test
+    public void generatesLegacyHandheldLauncherRecipes() throws Exception {
+        JsonObject directLauncher = getRecipe("launcher_held_direct");
+        Assertions.assertEquals("icbm:launcher_held_direct", directLauncher.getAsJsonObject("result").get("item").getAsString());
+        Assertions.assertEquals("minecraft:crafting_shaped", directLauncher.get("type").getAsString());
+        assertPattern(directLauncher, "sss", "rcg", "w w");
+        JsonObject directKeys = directLauncher.getAsJsonObject("key");
+        assertIngredientAlternative(directKeys, "s", "tag", "forge:ingots/steel");
+        assertIngredientAlternative(directKeys, "s", "item", "icbm:ingot_steel");
+        assertIngredientAlternative(directKeys, "r", "item", "icbm:tool_position_laser");
+        assertIngredientAlternative(directKeys, "c", "tag", "forge:circuits/basic");
+        assertIngredientAlternative(directKeys, "c", "item", "icbm:circuit_basic");
+        assertIngredientAlternative(directKeys, "g", "tag", "forge:wires/copper");
+        assertIngredientAlternative(directKeys, "g", "item", "icbm:wire_copper");
+        assertIngredientAlternative(directKeys, "w", "tag", "minecraft:planks");
+
+        JsonObject directCriteria = getAdvancement("launcher_held_direct").getAsJsonObject("criteria");
+        Assertions.assertTrue(directCriteria.has("steel"));
+        Assertions.assertTrue(directCriteria.has("icbm_steel"));
+
+        JsonObject ballisticLauncher = getRecipe("launcher_held_ballistic");
+        Assertions.assertEquals("icbm:launcher_held_ballistic", ballisticLauncher.getAsJsonObject("result").get("item").getAsString());
+        Assertions.assertEquals("minecraft:crafting_shapeless", ballisticLauncher.get("type").getAsString());
+        JsonArray ballisticIngredients = ballisticLauncher.getAsJsonArray("ingredients");
+        Assertions.assertEquals(2, ballisticIngredients.size());
+        assertIngredient(ballisticIngredients, "icbm:launcher_held_direct");
+        assertIngredient(ballisticIngredients, "icbm:launcher_screen");
+        Assertions.assertTrue(getAdvancement("launcher_held_ballistic").getAsJsonObject("criteria").has("launcher"));
+    }
+
+    @Test
     public void generatesRecipesForLegacyCraftingMaterials() throws Exception {
         assertRecipeItem("battery", "icbm:battery");
         assertRecipeItem("circuit_basic", "icbm:circuit_basic");

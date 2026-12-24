@@ -1,0 +1,43 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "sss",
+    "rcg",
+    "w w"
+  ],
+  "key": {
+    "s": [
+      {
+        "tag": "forge:ingots/steel"
+      },
+      {
+        "item": "icbm:ingot_steel"
+      }
+    ],
+    "r": {
+      "item": "icbm:tool_position_laser"
+    },
+    "c": [
+      {
+        "tag": "forge:circuits/basic"
+      },
+      {
+        "item": "icbm:circuit_basic"
+      }
+    ],
+    "g": [
+      {
+        "tag": "forge:wires/copper"
+      },
+      {
+        "item": "icbm:wire_copper"
+      }
+    ],
+    "w": {
+      "tag": "minecraft:planks"
+    }
+  },
+  "result": {
+    "item": "icbm:launcher_held_direct"
+  }
+}
