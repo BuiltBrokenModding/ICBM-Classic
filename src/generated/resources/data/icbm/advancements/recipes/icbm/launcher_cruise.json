@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "rewards": {
+    "recipes": [
+      "icbm:launcher_cruise"
+    ]
+  },
+  "criteria": {
+    "launcher": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "icbm:launcher_base"
+          }
+        ]
+      }
+    },
+    "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "icbm:launcher_cruise"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "launcher",
+      "has_the_recipe"
+    ]
+  ]
+}

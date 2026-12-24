@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CLP",
+    "SBS"
+  ],
+  "key": {
+    "C": [
+      {
+        "tag": "forge:circuits/advanced"
+      },
+      {
+        "item": "icbm:circuit_advanced"
+      }
+    ],
+    "L": {
+      "item": "icbm:launcher_base"
+    },
+    "P": {
+      "item": "icbm:plate_steel"
+    },
+    "S": [
+      {
+        "tag": "forge:ingots/steel"
+      },
+      {
+        "item": "icbm:ingot_steel"
+      }
+    ],
+    "B": {
+      "item": "icbm:launcher_screen"
+    }
+  },
+  "result": {
+    "item": "icbm:launcher_cruise"
+  }
+}

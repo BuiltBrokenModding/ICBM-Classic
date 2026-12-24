@@ -19,7 +19,7 @@
     ],
     "c": [
       {
-        "tag": "forge:circuit_basic"
+        "tag": "forge:circuits/basic"
       },
       {
         "item": "icbm:circuit_basic"

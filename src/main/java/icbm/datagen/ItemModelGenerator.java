@@ -70,6 +70,7 @@ public class ItemModelGenerator extends ItemModelProvider {
 
         this.withExistingParent(name(ItemReg.BOMBLET_EMPTY), "icbm:item/base/bomblet");
         this.withExistingParent(name(ItemReg.BOMBLET_CONDENSED), "icbm:item/base/bomblet");
+        this.withExistingParent(name(ItemReg.MISSILE_MODULE), "icbm:item/base/missile");
 
         singleLayerItem(ItemReg.PARACHUTE);
         singleLayerItem(ItemReg.BALLON);

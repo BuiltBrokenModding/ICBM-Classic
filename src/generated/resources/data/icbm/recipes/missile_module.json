@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " i ",
+    "ici",
+    "ifi"
+  ],
+  "key": {
+    "i": [
+      {
+        "tag": "forge:ingots/steel"
+      },
+      {
+        "item": "icbm:ingot_steel"
+      }
+    ],
+    "c": [
+      {
+        "tag": "forge:circuits/basic"
+      },
+      {
+        "item": "icbm:circuit_basic"
+      }
+    ],
+    "f": {
+      "item": "minecraft:flint_and_steel"
+    }
+  },
+  "result": {
+    "item": "icbm:missile_module"
+  }
+}

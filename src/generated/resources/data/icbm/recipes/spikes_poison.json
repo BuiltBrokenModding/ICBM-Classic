@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "c",
+    "i"
+  ],
+  "key": {
+    "c": {
+      "item": "icbm:dust_poison"
+    },
+    "i": {
+      "item": "icbm:spikes_normal"
+    }
+  },
+  "result": {
+    "item": "icbm:spikes_poison"
+  }
+}

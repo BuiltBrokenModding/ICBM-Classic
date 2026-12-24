@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "r  ",
+    " c ",
+    "  h"
+  ],
+  "key": {
+    "r": {
+      "item": "icbm:tool_position_laser"
+    },
+    "c": [
+      {
+        "tag": "forge:circuits/elite"
+      },
+      {
+        "item": "icbm:circuit_elite"
+      }
+    ],
+    "h": {
+      "item": "icbm:tool_detonator_remote"
+    }
+  },
+  "result": {
+    "item": "icbm:tool_detonator_laser"
+  }
+}

@@ -6,14 +6,9 @@
     "DPD"
   ],
   "key": {
-    "D": [
-      {
-        "tag": "forge:dirt"
-      },
-      {
-        "item": "minecraft:dirt"
-      }
-    ],
+    "D": {
+      "item": "minecraft:dirt"
+    },
     "P": [
       {
         "tag": "minecraft:leaves"

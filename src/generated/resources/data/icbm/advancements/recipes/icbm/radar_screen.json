@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "rewards": {
+    "recipes": [
+      "icbm:radar_screen"
+    ]
+  },
+  "criteria": {
+    "screen": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "icbm:launcher_screen"
+          }
+        ]
+      }
+    },
+    "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "icbm:radar_screen"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "screen",
+      "has_the_recipe"
+    ]
+  ]
+}

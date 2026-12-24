@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "c",
+    "e",
+    "m"
+  ],
+  "key": {
+    "c": [
+      {
+        "tag": "forge:circuits/basic"
+      },
+      {
+        "item": "icbm:circuit_basic"
+      }
+    ],
+    "e": {
+      "item": "minecraft:dispenser"
+    },
+    "m": {
+      "item": "icbm:missile_module"
+    }
+  },
+  "result": {
+    "item": "icbm:missile_cluster"
+  }
+}

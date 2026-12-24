@@ -1,0 +1,34 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "gcs",
+    "pcp"
+  ],
+  "key": {
+    "g": [
+      {
+        "tag": "forge:ingots/gold"
+      },
+      {
+        "item": "minecraft:gold_ingot"
+      }
+    ],
+    "c": [
+      {
+        "tag": "forge:circuits/advanced"
+      },
+      {
+        "item": "icbm:circuit_advanced"
+      }
+    ],
+    "s": {
+      "item": "icbm:launcher_screen"
+    },
+    "p": {
+      "item": "icbm:plate_steel"
+    }
+  },
+  "result": {
+    "item": "icbm:radar_screen"
+  }
+}

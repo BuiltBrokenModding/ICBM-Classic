@@ -1,0 +1,38 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "pwp",
+    "ece",
+    "prp"
+  ],
+  "key": {
+    "p": {
+      "item": "icbm:plate_steel"
+    },
+    "w": [
+      {
+        "tag": "forge:wires/gold"
+      },
+      {
+        "item": "icbm:wire_gold"
+      }
+    ],
+    "e": {
+      "item": "icbm:battery"
+    },
+    "c": [
+      {
+        "tag": "forge:circuits/elite"
+      },
+      {
+        "item": "icbm:circuit_elite"
+      }
+    ],
+    "r": {
+      "item": "minecraft:redstone"
+    }
+  },
+  "result": {
+    "item": "icbm:emp_tower_base"
+  }
+}

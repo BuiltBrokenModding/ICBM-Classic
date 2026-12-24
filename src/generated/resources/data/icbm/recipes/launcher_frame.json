@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ibi",
+    "ibi"
+  ],
+  "key": {
+    "i": [
+      {
+        "tag": "forge:ingots/iron"
+      },
+      {
+        "item": "minecraft:iron_ingot"
+      }
+    ],
+    "b": {
+      "item": "minecraft:iron_bars"
+    }
+  },
+  "result": {
+    "item": "icbm:launcher_frame"
+  }
+}

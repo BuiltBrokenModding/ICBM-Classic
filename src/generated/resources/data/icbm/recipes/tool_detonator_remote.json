@@ -22,7 +22,7 @@
     ],
     "c": [
       {
-        "tag": "forge:circuit_advanced"
+        "tag": "forge:circuits/advanced"
       },
       {
         "item": "icbm:circuit_advanced"

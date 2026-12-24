@@ -264,6 +264,7 @@
   "item.icbm.launcher_held_direct.error.targeting": "Fire Safety: No Target",
   "item.icbm.launcher_held_direct.info": "Fires missiles in a direct line",
   "item.icbm.launcher_held_direct.info.creative": "Creative: Bypasses tier restriction",
+  "item.icbm.missile_module": "Missile Module",
   "item.icbm.missile_cluster": "Cluster Missile",
   "item.icbm.missile_cluster.contents": "Contents: %1$s",
   "item.icbm.missile_cluster.info": "Deploys a spread of projectiles in proximity to target. Lacks impact sensor.",

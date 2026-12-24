@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "prp",
+    "ewe",
+    "prp"
+  ],
+  "key": {
+    "p": {
+      "item": "icbm:plate_steel"
+    },
+    "r": {
+      "item": "minecraft:redstone"
+    },
+    "e": {
+      "item": "icbm:battery"
+    },
+    "w": [
+      {
+        "tag": "forge:wires/gold"
+      },
+      {
+        "item": "icbm:wire_gold"
+      }
+    ]
+  },
+  "result": {
+    "item": "icbm:emp_tower_coil"
+  }
+}

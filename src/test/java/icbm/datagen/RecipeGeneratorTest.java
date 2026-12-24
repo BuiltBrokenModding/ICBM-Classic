@@ -43,7 +43,7 @@ public class RecipeGeneratorTest {
             JsonObject keys = recipe.getAsJsonObject("key");
             assertIngredientAlternative(keys, "i", "tag", "forge:ingots/steel");
             assertIngredientAlternative(keys, "i", "item", "icbm:ingot_steel");
-            assertIngredientAlternative(keys, "c", "tag", "forge:circuit_basic");
+            assertIngredientAlternative(keys, "c", "tag", "forge:circuits/basic");
             assertIngredientAlternative(keys, "c", "item", "icbm:circuit_basic");
         }
     }
@@ -68,10 +68,10 @@ public class RecipeGeneratorTest {
         assertIngredientAlternative(batteryKeys, "I", "item", "minecraft:iron_ingot");
         assertIngredientAlternative(getRecipe("wire_gold").getAsJsonObject("key"), "g", "item", "minecraft:gold_ingot");
         JsonObject advancedCircuitKeys = getRecipe("circuit_advanced").getAsJsonObject("key");
-        assertIngredientAlternative(advancedCircuitKeys, "b", "tag", "forge:circuit_basic");
+        assertIngredientAlternative(advancedCircuitKeys, "b", "tag", "forge:circuits/basic");
         assertIngredientAlternative(advancedCircuitKeys, "b", "item", "icbm:circuit_basic");
         JsonObject eliteCircuitKeys = getRecipe("circuit_elite").getAsJsonObject("key");
-        assertIngredientAlternative(eliteCircuitKeys, "b", "tag", "forge:circuit_basic");
+        assertIngredientAlternative(eliteCircuitKeys, "b", "tag", "forge:circuits/basic");
         assertIngredientAlternative(eliteCircuitKeys, "b", "item", "icbm:circuit_basic");
         assertIngredientAlternative(eliteCircuitKeys, "i", "item", "minecraft:gold_ingot");
 
@@ -86,7 +86,6 @@ public class RecipeGeneratorTest {
         assertRecipeOutput(saltpeterClump, "icbm:clump_saltpeter", 4);
         assertPattern(saltpeterClump, "DPD", "PWP", "DPD");
         JsonObject clumpKeys = saltpeterClump.getAsJsonObject("key");
-        assertIngredientAlternative(clumpKeys, "D", "tag", "forge:dirt");
         assertIngredientAlternative(clumpKeys, "D", "item", "minecraft:dirt");
         assertIngredientAlternative(clumpKeys, "P", "tag", "minecraft:leaves");
         assertIngredientAlternative(clumpKeys, "P", "tag", "minecraft:saplings");
@@ -98,6 +97,176 @@ public class RecipeGeneratorTest {
         Assertions.assertEquals("icbm:dust_saltpeter", saltpeterDust.get("result").getAsString());
         Assertions.assertEquals(0.1, saltpeterDust.get("experience").getAsDouble(), 0.0001);
         Assertions.assertEquals(200, saltpeterDust.get("cookingtime").getAsInt());
+    }
+
+    @Test
+    public void declaresTagsForLegacyOreDictionaryMaterials() throws Exception {
+        assertTagContains("ingots/steel", "icbm:ingot_steel");
+        assertTagContains("ingots/copper", "icbm:ingot_copper");
+        assertTagContains("dusts/sulfur", "icbm:dust_sulfur");
+        assertTagContains("dusts/saltpeter", "icbm:dust_saltpeter");
+        assertTagContains("wires/copper", "icbm:wire_copper");
+        assertTagContains("wires/gold", "icbm:wire_gold");
+        assertTagContains("circuits/basic", "icbm:circuit_basic");
+        assertTagContains("circuits/advanced", "icbm:circuit_advanced");
+        Assertions.assertEquals(0, getItemTag("ingots/uranium").getAsJsonArray("values").size());
+
+        JsonObject basicCircuit = getRecipe("circuit_basic");
+        assertIngredientAlternative(basicCircuit.getAsJsonObject("key"), "b", "tag", "minecraft:planks");
+
+        JsonObject advancedCircuit = getRecipe("circuit_advanced");
+        assertIngredientAlternative(advancedCircuit.getAsJsonObject("key"), "b", "tag", "forge:circuits/basic");
+
+        JsonObject copperWire = getRecipe("wire_copper");
+        assertIngredientAlternative(copperWire.getAsJsonObject("key"), "w", "tag", "minecraft:planks");
+        JsonObject goldWire = getRecipe("wire_gold");
+        assertIngredientAlternative(goldWire.getAsJsonObject("key"), "w", "tag", "minecraft:planks");
+        JsonObject deactivationKit = getRecipe("tool_deactivation_kit");
+        assertIngredientAlternative(deactivationKit.getAsJsonObject("key"), "w", "tag", "minecraft:planks");
+        JsonObject positionLaser = getRecipe("tool_position_laser");
+        assertIngredientAlternative(positionLaser.getAsJsonObject("key"), "w", "tag", "minecraft:planks");
+    }
+
+    @Test
+    public void declaresEliteCircuitTagForLegacyRecipes() throws Exception {
+        assertTagContains("circuits/elite", "icbm:circuit_elite");
+    }
+
+    @Test
+    public void generatesRestoredLegacyMissileAndBombletRecipes() throws Exception {
+        JsonObject ironPlate = getRecipe("plate_iron");
+        assertRecipeOutput(ironPlate, "icbm:plate_iron", 4);
+        assertPattern(ironPlate, "ii", "ii");
+        assertIngredientAlternative(ironPlate.getAsJsonObject("key"), "i", "tag", "forge:ingots/iron");
+        assertIngredientAlternative(ironPlate.getAsJsonObject("key"), "i", "item", "minecraft:iron_ingot");
+
+        JsonObject missileModule = getRecipe("missile_module");
+        assertRecipeItem("missile_module", "icbm:missile_module");
+        assertPattern(missileModule, " i ", "ici", "ifi");
+        assertIngredientAlternative(missileModule.getAsJsonObject("key"), "i", "tag", "forge:ingots/steel");
+        assertIngredientAlternative(missileModule.getAsJsonObject("key"), "i", "item", "icbm:ingot_steel");
+        assertIngredientAlternative(missileModule.getAsJsonObject("key"), "c", "tag", "forge:circuits/basic");
+        assertIngredientAlternative(missileModule.getAsJsonObject("key"), "c", "item", "icbm:circuit_basic");
+        assertIngredientAlternative(missileModule.getAsJsonObject("key"), "f", "item", "minecraft:flint_and_steel");
+
+        JsonObject clusterMissile = getRecipe("missile_cluster");
+        assertRecipeItem("missile_cluster", "icbm:missile_cluster");
+        assertPattern(clusterMissile, "c", "e", "m");
+        assertIngredientAlternative(clusterMissile.getAsJsonObject("key"), "c", "tag", "forge:circuits/basic");
+        assertIngredientAlternative(clusterMissile.getAsJsonObject("key"), "e", "item", "minecraft:dispenser");
+        assertIngredientAlternative(clusterMissile.getAsJsonObject("key"), "m", "item", "icbm:missile_module");
+
+        JsonObject samMissile = getRecipe("missile_surface_to_air");
+        assertRecipeItem("missile_surface_to_air", "icbm:missile_surface_to_air");
+        assertPattern(samMissile, "c", "e", "m");
+        assertIngredientAlternative(samMissile.getAsJsonObject("key"), "c", "tag", "forge:circuits/basic");
+        assertIngredientAlternative(samMissile.getAsJsonObject("key"), "c", "item", "icbm:circuit_basic");
+        assertIngredientAlternative(samMissile.getAsJsonObject("key"), "e", "item", "icbm:explosive_condensed");
+        assertIngredientAlternative(samMissile.getAsJsonObject("key"), "m", "item", "icbm:missile_module");
+
+        JsonObject emptyBomblet = getRecipe("bomblet_empty");
+        assertRecipeOutput(emptyBomblet, "icbm:bomblet_empty", 16);
+        assertPattern(emptyBomblet, " i ", "ici", "ipi");
+        assertIngredientAlternative(emptyBomblet.getAsJsonObject("key"), "i", "tag", "forge:ingots/steel");
+        assertIngredientAlternative(emptyBomblet.getAsJsonObject("key"), "c", "tag", "forge:circuits/basic");
+        assertIngredientAlternative(emptyBomblet.getAsJsonObject("key"), "p", "item", "minecraft:oak_button");
+    }
+
+    @Test
+    public void generatesRecipesForAllLegacySpikeVariants() throws Exception {
+        JsonObject normalSpike = getRecipe("spikes_normal");
+        assertRecipeOutput(normalSpike, "icbm:spikes_normal", 6);
+        assertPattern(normalSpike, "ccc", "iii");
+        assertIngredientAlternative(normalSpike.getAsJsonObject("key"), "c", "item", "minecraft:cactus");
+        assertIngredientAlternative(normalSpike.getAsJsonObject("key"), "i", "tag", "forge:ingots/iron");
+        assertIngredientAlternative(normalSpike.getAsJsonObject("key"), "i", "item", "minecraft:iron_ingot");
+
+        JsonObject poisonSpike = getRecipe("spikes_poison");
+        assertRecipeItem("spikes_poison", "icbm:spikes_poison");
+        assertPattern(poisonSpike, "c", "i");
+        assertIngredientAlternative(poisonSpike.getAsJsonObject("key"), "c", "item", "icbm:dust_poison");
+        assertIngredientAlternative(poisonSpike.getAsJsonObject("key"), "i", "item", "icbm:spikes_normal");
+
+        JsonObject fireSpike = getRecipe("spikes_fire");
+        assertRecipeItem("spikes_fire", "icbm:spikes_fire");
+        assertPattern(fireSpike, "c", "i");
+        assertIngredientAlternative(fireSpike.getAsJsonObject("key"), "c", "tag", "forge:dusts/sulfur");
+        assertIngredientAlternative(fireSpike.getAsJsonObject("key"), "c", "item", "icbm:dust_sulfur");
+        assertIngredientAlternative(fireSpike.getAsJsonObject("key"), "i", "item", "icbm:spikes_normal");
+    }
+
+    @Test
+    public void generatesRecipesForLegacyMachinesAndLaserDetonator() throws Exception {
+        JsonObject launcherFrame = getRecipe("launcher_frame");
+        assertRecipeItem("launcher_frame", "icbm:launcher_frame");
+        assertPattern(launcherFrame, "ibi", "ibi");
+        assertIngredientAlternative(launcherFrame.getAsJsonObject("key"), "i", "tag", "forge:ingots/iron");
+        assertIngredientAlternative(launcherFrame.getAsJsonObject("key"), "i", "item", "minecraft:iron_ingot");
+        assertIngredientAlternative(launcherFrame.getAsJsonObject("key"), "b", "item", "minecraft:iron_bars");
+
+        JsonObject launcherBase = getRecipe("launcher_base");
+        assertRecipeItem("launcher_base", "icbm:launcher_base");
+        assertPattern(launcherBase, "ici", "ppp");
+        assertIngredientAlternative(launcherBase.getAsJsonObject("key"), "c", "tag", "forge:circuits/basic");
+        assertIngredientAlternative(launcherBase.getAsJsonObject("key"), "i", "tag", "forge:ingots/steel");
+        assertIngredientAlternative(launcherBase.getAsJsonObject("key"), "p", "item", "icbm:plate_steel");
+
+        JsonObject launcherConnector = getRecipe("launcher_connector");
+        assertRecipeOutput(launcherConnector, "icbm:launcher_connector", 4);
+        assertPattern(launcherConnector, "iwi", "whw", "iwi");
+        assertIngredientAlternative(launcherConnector.getAsJsonObject("key"), "i", "tag", "forge:ingots/steel");
+        assertIngredientAlternative(launcherConnector.getAsJsonObject("key"), "w", "tag", "forge:wires/copper");
+        assertIngredientAlternative(launcherConnector.getAsJsonObject("key"), "h", "item", "minecraft:hopper");
+
+        JsonObject launcherScreen = getRecipe("launcher_screen");
+        assertRecipeItem("launcher_screen", "icbm:launcher_screen");
+        assertPattern(launcherScreen, "cg", "sw");
+        assertIngredientAlternative(launcherScreen.getAsJsonObject("key"), "c", "tag", "forge:circuits/basic");
+        assertIngredientAlternative(launcherScreen.getAsJsonObject("key"), "g", "item", "minecraft:glass");
+        assertIngredientAlternative(launcherScreen.getAsJsonObject("key"), "s", "tag", "forge:ingots/steel");
+        assertIngredientAlternative(launcherScreen.getAsJsonObject("key"), "w", "tag", "forge:wires/copper");
+
+        JsonObject cruiseLauncher = getRecipe("launcher_cruise");
+        assertRecipeItem("launcher_cruise", "icbm:launcher_cruise");
+        assertPattern(cruiseLauncher, "CLP", "SBS");
+        assertIngredientAlternative(cruiseLauncher.getAsJsonObject("key"), "L", "item", "icbm:launcher_base");
+        assertIngredientAlternative(cruiseLauncher.getAsJsonObject("key"), "B", "item", "icbm:launcher_screen");
+        assertIngredientAlternative(cruiseLauncher.getAsJsonObject("key"), "C", "tag", "forge:circuits/advanced");
+        assertIngredientAlternative(cruiseLauncher.getAsJsonObject("key"), "P", "item", "icbm:plate_steel");
+        assertIngredientAlternative(cruiseLauncher.getAsJsonObject("key"), "S", "tag", "forge:ingots/steel");
+
+        JsonObject empTower = getRecipe("emp_tower_base");
+        assertRecipeItem("emp_tower_base", "icbm:emp_tower_base");
+        assertPattern(empTower, "pwp", "ece", "prp");
+        assertIngredientAlternative(empTower.getAsJsonObject("key"), "p", "item", "icbm:plate_steel");
+        assertIngredientAlternative(empTower.getAsJsonObject("key"), "w", "tag", "forge:wires/gold");
+        assertIngredientAlternative(empTower.getAsJsonObject("key"), "c", "tag", "forge:circuits/elite");
+        assertIngredientAlternative(empTower.getAsJsonObject("key"), "e", "item", "icbm:battery");
+        assertIngredientAlternative(empTower.getAsJsonObject("key"), "r", "item", "minecraft:redstone");
+
+        JsonObject empTowerCoil = getRecipe("emp_tower_coil");
+        assertRecipeItem("emp_tower_coil", "icbm:emp_tower_coil");
+        assertPattern(empTowerCoil, "prp", "ewe", "prp");
+        assertIngredientAlternative(empTowerCoil.getAsJsonObject("key"), "p", "item", "icbm:plate_steel");
+        assertIngredientAlternative(empTowerCoil.getAsJsonObject("key"), "w", "tag", "forge:wires/gold");
+        assertIngredientAlternative(empTowerCoil.getAsJsonObject("key"), "e", "item", "icbm:battery");
+        assertIngredientAlternative(empTowerCoil.getAsJsonObject("key"), "r", "item", "minecraft:redstone");
+
+        JsonObject radar = getRecipe("radar_screen");
+        assertRecipeItem("radar_screen", "icbm:radar_screen");
+        assertPattern(radar, "gcs", "pcp");
+        assertIngredientAlternative(radar.getAsJsonObject("key"), "g", "tag", "forge:ingots/gold");
+        assertIngredientAlternative(radar.getAsJsonObject("key"), "c", "tag", "forge:circuits/advanced");
+        assertIngredientAlternative(radar.getAsJsonObject("key"), "s", "item", "icbm:launcher_screen");
+        assertIngredientAlternative(radar.getAsJsonObject("key"), "p", "item", "icbm:plate_steel");
+
+        JsonObject laserDetonator = getRecipe("tool_detonator_laser");
+        assertRecipeItem("tool_detonator_laser", "icbm:tool_detonator_laser");
+        assertPattern(laserDetonator, "r  ", " c ", "  h");
+        assertIngredientAlternative(laserDetonator.getAsJsonObject("key"), "r", "item", "icbm:tool_position_laser");
+        assertIngredientAlternative(laserDetonator.getAsJsonObject("key"), "c", "tag", "forge:circuits/elite");
+        assertIngredientAlternative(laserDetonator.getAsJsonObject("key"), "c", "item", "icbm:circuit_elite");
+        assertIngredientAlternative(laserDetonator.getAsJsonObject("key"), "h", "item", "icbm:tool_detonator_remote");
     }
 
     @Test
@@ -166,6 +335,7 @@ public class RecipeGeneratorTest {
     public void remoteDetonatorUsesLegacyButtonAndSteelUnlockCriteria() throws Exception {
         JsonObject remoteDetonator = getRecipe("tool_detonator_remote");
         assertIngredientAlternative(remoteDetonator.getAsJsonObject("key"), "b", "item", "minecraft:oak_button");
+        assertIngredientAlternative(remoteDetonator.getAsJsonObject("key"), "c", "tag", "forge:circuits/advanced");
 
         JsonObject criteria = getAdvancement("tool_detonator_remote").getAsJsonObject("criteria");
         Assertions.assertTrue(criteria.has("steel"));
@@ -243,5 +413,27 @@ public class RecipeGeneratorTest {
         try (InputStreamReader reader = new InputStreamReader(resource.openStream(), StandardCharsets.UTF_8)) {
             return new JsonParser().parse(reader).getAsJsonObject();
         }
+    }
+
+    private JsonObject getItemTag(String tagPath) throws Exception {
+        String resourcePath = "data/forge/tags/items/" + tagPath + ".json";
+        URL resource = getClass().getClassLoader().getResource(resourcePath);
+        Assertions.assertNotNull(resource, "Missing compatibility item tag: " + resourcePath);
+
+        try (InputStreamReader reader = new InputStreamReader(resource.openStream(), StandardCharsets.UTF_8)) {
+            return new JsonParser().parse(reader).getAsJsonObject();
+        }
+    }
+
+    private void assertTagContains(String tagPath, String itemId) throws Exception {
+        JsonArray values = getItemTag(tagPath).getAsJsonArray("values");
+        boolean found = false;
+        for (JsonElement value : values) {
+            if (itemId.equals(value.getAsString())) {
+                found = true;
+                break;
+            }
+        }
+        Assertions.assertTrue(found, "Missing " + itemId + " from forge:" + tagPath);
     }
 }

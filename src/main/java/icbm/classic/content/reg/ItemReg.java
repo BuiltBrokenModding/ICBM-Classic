@@ -233,6 +233,7 @@ public class ItemReg {
     // </editor-fold>
 
     // <editor-fold desc="entity-spawner-missiles">
+    public static final RegistryObject<Item> MISSILE_MODULE = ITEMS.register("missile_module", () -> new Item(new Item.Properties().maxStackSize(1).group(ICBMClassic.CREATIVE_TAB)));
     public static final RegistryObject<Item> MISSILE_SURFACE_TO_AIR = ITEMS.register("missile_surface_to_air", () -> new ItemSurfaceToAirMissile(new Item.Properties().maxStackSize(1).group(ICBMClassic.CREATIVE_TAB)));
     public static final RegistryObject<Item> MISSILE_CLUSTER = ITEMS.register("missile_cluster", () -> new ItemClusterMissile(new Item.Properties().maxStackSize(1).group(ICBMClassic.CREATIVE_TAB)));
     public static final RegistryObject<Item> MISSILE_HELD_ITEM = ITEMS.register("missile_held_item", () -> new ItemHeldItemMissile(new Item.Properties().maxStackSize(1).group(ICBMClassic.CREATIVE_TAB)));

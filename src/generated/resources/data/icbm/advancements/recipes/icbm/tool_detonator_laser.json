@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "rewards": {
+    "recipes": [
+      "icbm:tool_detonator_laser"
+    ]
+  },
+  "criteria": {
+    "radar": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "icbm:tool_position_laser"
+          }
+        ]
+      }
+    },
+    "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "icbm:tool_detonator_laser"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "radar",
+      "has_the_recipe"
+    ]
+  ]
+}

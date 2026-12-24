@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ici",
+    "ppp"
+  ],
+  "key": {
+    "i": [
+      {
+        "tag": "forge:ingots/steel"
+      },
+      {
+        "item": "icbm:ingot_steel"
+      }
+    ],
+    "c": [
+      {
+        "tag": "forge:circuits/basic"
+      },
+      {
+        "item": "icbm:circuit_basic"
+      }
+    ],
+    "p": {
+      "item": "icbm:plate_steel"
+    }
+  },
+  "result": {
+    "item": "icbm:launcher_base"
+  }
+}

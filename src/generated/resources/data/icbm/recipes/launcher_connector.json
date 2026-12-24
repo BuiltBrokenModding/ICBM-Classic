@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "iwi",
+    "whw",
+    "iwi"
+  ],
+  "key": {
+    "i": [
+      {
+        "tag": "forge:ingots/steel"
+      },
+      {
+        "item": "icbm:ingot_steel"
+      }
+    ],
+    "w": [
+      {
+        "tag": "forge:wires/copper"
+      },
+      {
+        "item": "icbm:wire_copper"
+      }
+    ],
+    "h": {
+      "item": "minecraft:hopper"
+    }
+  },
+  "result": {
+    "item": "icbm:launcher_connector",
+    "count": 4
+  }
+}

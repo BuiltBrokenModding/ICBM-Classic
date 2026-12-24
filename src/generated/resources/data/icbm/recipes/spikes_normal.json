@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ccc",
+    "iii"
+  ],
+  "key": {
+    "c": {
+      "item": "minecraft:cactus"
+    },
+    "i": [
+      {
+        "tag": "forge:ingots/iron"
+      },
+      {
+        "item": "minecraft:iron_ingot"
+      }
+    ]
+  },
+  "result": {
+    "item": "icbm:spikes_normal",
+    "count": 6
+  }
+}

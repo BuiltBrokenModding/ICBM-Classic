@@ -1,0 +1,39 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "cg",
+    "sw"
+  ],
+  "key": {
+    "c": [
+      {
+        "tag": "forge:circuits/basic"
+      },
+      {
+        "item": "icbm:circuit_basic"
+      }
+    ],
+    "g": {
+      "item": "minecraft:glass"
+    },
+    "s": [
+      {
+        "tag": "forge:ingots/steel"
+      },
+      {
+        "item": "icbm:ingot_steel"
+      }
+    ],
+    "w": [
+      {
+        "tag": "forge:wires/copper"
+      },
+      {
+        "item": "icbm:wire_copper"
+      }
+    ]
+  },
+  "result": {
+    "item": "icbm:launcher_screen"
+  }
+}

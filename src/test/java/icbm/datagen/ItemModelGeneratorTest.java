@@ -35,4 +35,18 @@ public class ItemModelGeneratorTest {
             Assertions.assertNotNull(getClass().getClassLoader().getResource(texturePath), "Missing legacy crafting texture: " + texturePath);
         }
     }
+
+    @Test
+    public void missileModuleUsesTheLegacyMissileModel() throws Exception {
+        String modelPath = "assets/icbm/models/item/missile_module.json";
+        URL model = getClass().getClassLoader().getResource(modelPath);
+        Assertions.assertNotNull(model, "Missing generated missile module model: " + modelPath);
+
+        try (InputStreamReader reader = new InputStreamReader(model.openStream(), StandardCharsets.UTF_8)) {
+            JsonObject modelJson = new JsonParser().parse(reader).getAsJsonObject();
+            Assertions.assertEquals("icbm:item/base/missile", modelJson.get("parent").getAsString());
+        }
+
+        Assertions.assertNotNull(getClass().getClassLoader().getResource("assets/icbm/models/item/base/missile.json"));
+    }
 }

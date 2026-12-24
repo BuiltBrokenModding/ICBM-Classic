@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " i ",
+    "ici",
+    "ipi"
+  ],
+  "key": {
+    "i": [
+      {
+        "tag": "forge:ingots/steel"
+      },
+      {
+        "item": "icbm:ingot_steel"
+      }
+    ],
+    "c": [
+      {
+        "tag": "forge:circuits/basic"
+      },
+      {
+        "item": "icbm:circuit_basic"
+      }
+    ],
+    "p": {
+      "item": "minecraft:oak_button"
+    }
+  },
+  "result": {
+    "item": "icbm:bomblet_empty",
+    "count": 16
+  }
+}

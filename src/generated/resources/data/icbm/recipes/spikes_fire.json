@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "c",
+    "i"
+  ],
+  "key": {
+    "c": [
+      {
+        "tag": "forge:dusts/sulfur"
+      },
+      {
+        "item": "icbm:dust_sulfur"
+      }
+    ],
+    "i": {
+      "item": "icbm:spikes_normal"
+    }
+  },
+  "result": {
+    "item": "icbm:spikes_fire"
+  }
+}
