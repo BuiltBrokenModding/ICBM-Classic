@@ -31,8 +31,8 @@ public class GuiCruiseLauncher extends GuiContainerBase<ContainerCruiseLauncher>
     {
         super(container, inventory, title);
         this.tileEntity = container.getHost();
-        this.height = 166;
-        this.width = 175;
+        this.ySize = 166;
+        this.xSize = 175;
     }
 
     @Override
@@ -48,9 +48,9 @@ public class GuiCruiseLauncher extends GuiContainerBase<ContainerCruiseLauncher>
         int componentID = 0;
 
         // Target field
-        addButton(TextInput.vec3dField(font, 18, 17, 100, 12,
+        addButton(TextInput.vec3dField(font, guiLeft + 18, guiTop + 17, 100, 12,
             tileEntity::getTarget, tileEntity::setTarget, (o) -> TileCruiseLauncher.PACKET_TARGET.sendToServer(tileEntity)));
-        addButton(TextInput.textField(font, 135, 17, 34, 12,
+        addButton(TextInput.textField(font, guiLeft + 135, guiTop + 17, 34, 12,
             tileEntity.radio::getChannel, tileEntity.radio::setChannel, (o) -> TileCruiseLauncher.PACKET_RADIO_HZ.sendToServer(tileEntity)));
 
         // Launch button
@@ -61,7 +61,7 @@ public class GuiCruiseLauncher extends GuiContainerBase<ContainerCruiseLauncher>
             .setEnabledCheck(() -> !tileEntity.getLauncher().preCheckLaunch(new BasicTargetData(tileEntity.getTarget()), null).isBlocking())
         );
 
-        addButton(new SlotEnergyBar(141, 66,
+        addButton(new SlotEnergyBar(guiLeft + 141, guiTop + 66,
             tileEntity.energyStorage::getEnergyStored,
             tileEntity.energyStorage::getMaxEnergyStored,
             TEXTURE)

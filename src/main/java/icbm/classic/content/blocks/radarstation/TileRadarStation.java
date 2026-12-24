@@ -73,11 +73,11 @@ public class TileRadarStation extends TileMachine implements IMachineInfo, IGuiT
     public static final String NBT_RADIO = "radio";
 
     /** Range to detect any radar contracts */
-    @Getter @Setter
+    @Getter
     private int detectionRange = 100;
 
     /** Range to trigger if a threat will land in the area */
-    @Getter @Setter
+    @Getter
     private int triggerRange = 50;
 
     /** True if we should output redstone */
@@ -113,6 +113,15 @@ public class TileRadarStation extends TileMachine implements IMachineInfo, IGuiT
     private final List<PlayerEntity> playersUsing = new LinkedList<>();
 
     private int firingCooldown = 0;
+
+    public void setDetectionRange(int detectionRange) {
+        this.detectionRange = Math.max(3, Math.min(detectionRange, Math.max(3, ConfigRadar.MAX_RANGE)));
+        this.triggerRange = Math.min(this.triggerRange, this.detectionRange);
+    }
+
+    public void setTriggerRange(int triggerRange) {
+        this.triggerRange = Math.max(0, Math.min(triggerRange, this.detectionRange));
+    }
 
     public TileRadarStation() {
         super(TileReg.RADAR_SCREEN.get());

@@ -39,15 +39,15 @@ public class GuiRadarStation extends GuiContainerBase<ContainerRadarStation>
         int componentID = 0;
 
         // Hz
-        addButton(TextInput.textField(font, 135, 17, 34, 12,
+        addButton(TextInput.textField(font, guiLeft + 135, guiTop + 17, 34, 12,
             tileEntity.getRadio()::getChannel, tileEntity.getRadio()::setChannel, (o) -> TileRadarStation.PACKET_RADIO_HZ.sendToServer(tileEntity)));
 
         // trigger
-        addButton(TextInput.intField(font, 18, 77, 29, 12,
+        addButton(TextInput.intField(font, guiLeft + 18, guiTop + 77, 29, 12,
             tileEntity::getTriggerRange, tileEntity::setTriggerRange, (o) -> TileRadarStation.PACKET_TRIGGER_RANGE.sendToServer(tileEntity)));
 
         // detection
-        addButton(TextInput.intField(font, 49, 77, 29, 12,
+        addButton(TextInput.intField(font, guiLeft + 49, guiTop + 77, 29, 12,
             tileEntity::getDetectionRange, tileEntity::setDetectionRange, (o) -> TileRadarStation.PACKET_DETECTION_RANGE.sendToServer(tileEntity)));
 
         addButton(
@@ -61,7 +61,7 @@ public class GuiRadarStation extends GuiContainerBase<ContainerRadarStation>
                 })
         );
 
-        addButton(new SlotEnergyBar(141, 66,
+        addButton(new SlotEnergyBar(guiLeft + 141, guiTop + 66,
             tileEntity.energyStorage::getEnergyStored,
             tileEntity.energyStorage::getMaxEnergyStored,
             TEXTURE)

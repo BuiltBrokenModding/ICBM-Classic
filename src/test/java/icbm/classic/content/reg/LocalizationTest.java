@@ -92,6 +92,17 @@ public class LocalizationTest {
         }
     }
 
+    @Test
+    public void empTowerRangeTooltipHasAnEnglishTranslation() throws Exception {
+        JsonObject translations;
+        try (InputStream input = getClass().getResourceAsStream("/assets/icbm/lang/en_us.json")) {
+            Assertions.assertNotNull(input, "English localization file should be on the test classpath");
+            translations = new JsonParser().parse(new InputStreamReader(input, StandardCharsets.UTF_8)).getAsJsonObject();
+        }
+
+        Assertions.assertTrue(translations.has("block.icbm.emp_tower_base.gui.range"));
+    }
+
     private static Set<String> getBaseKeys(JsonObject translations, String prefix) {
         return translations.entrySet().stream()
             .map(Map.Entry::getKey)

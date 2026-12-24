@@ -32,7 +32,7 @@ public abstract class TooltipBase<GUI extends GuiContainerBase> extends Widget {
     protected final GUI host;
 
     public TooltipBase(GUI host, int x, int y, int width, int height) {
-        super(x, y, width, height, "");
+        super(host.getGuiLeft() + x, host.getGuiTop() + y, width, height, "");
         this.host = host;
     }
 

@@ -294,7 +294,7 @@ public class TileEMPTower extends TileMachine implements IGuiTile, IMachineInfo,
     }
 
     public void setRange(int range) {
-        this.range = Math.min(range, getMaxRange());
+        this.range = Math.max(1, Math.min(range, getMaxRange()));
     }
 
     public boolean fire(IActionCause cause)

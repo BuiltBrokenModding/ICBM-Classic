@@ -42,9 +42,9 @@ public class RadarComponent extends Widget implements ITickingWidget {
 
         final List<RadarRenderDot> dots = this.host.getContainer().getHost().getRadarRenderData().getDots();
 
-        drawString(this.host.getMinecraft().fontRenderer, String.format("%dm", meterSpacing), x + 56, y + 46, MARKER_COLOR);
-        drawString(this.host.getMinecraft().fontRenderer, String.format("%d", dots.stream().filter(d -> d.getType() == RadarDotType.HOSTILE).count()), x + 56, y + 2, HOSTILE_COLOR);
-        drawString(this.host.getMinecraft().fontRenderer, String.format("%d", dots.stream().filter(d -> d.getType() == RadarDotType.INCOMING).count()), x + 56, y + 14, INCOMING_COLOR);
+        drawString(this.host.getMinecraft().fontRenderer, String.format("%dm", meterSpacing), host.getGuiLeft() + x + 56, host.getGuiTop() + y + 46, MARKER_COLOR);
+        drawString(this.host.getMinecraft().fontRenderer, String.format("%d", dots.stream().filter(d -> d.getType() == RadarDotType.HOSTILE).count()), host.getGuiLeft() + x + 56, host.getGuiTop() + y + 2, HOSTILE_COLOR);
+        drawString(this.host.getMinecraft().fontRenderer, String.format("%d", dots.stream().filter(d -> d.getType() == RadarDotType.INCOMING).count()), host.getGuiLeft() + x + 56, host.getGuiTop() + y + 14, INCOMING_COLOR);
     }
 
     public void drawBackgroundLayer(float f, int mouseX, int mouseY) {

@@ -30,6 +30,7 @@ public class GuiLauncherBase extends GuiContainerBase<ContainerLaunchBase>
     {
         super(container, inventory, title);
         this.tileEntity = container.getHost();
+        xSize = 175;
         ySize = 166;
     }
 
@@ -47,19 +48,19 @@ public class GuiLauncherBase extends GuiContainerBase<ContainerLaunchBase>
         int componentID = 0;
 
         // Target field
-        addButton(TextInput.intField(this.font, 17, 17, 30, 12,
+        addButton(TextInput.intField(this.font, guiLeft + 17, guiTop + 17, 30, 12,
             tileEntity::getLockHeight, tileEntity::setLockHeight, (o) -> TileLauncherBase.PACKET_LOCK_HEIGHT.sendToServer(tileEntity)));
-        addButton(TextInput.intField(this.font, 82, 17, 30, 12,
+        addButton(TextInput.intField(this.font, guiLeft + 82, guiTop + 17, 30, 12,
             tileEntity::getGroupId, tileEntity::setGroupId, (o) -> TileLauncherBase.PACKET_GROUP_ID.sendToServer(tileEntity)));
-        addButton(TextInput.intField(this.font, 127, 17, 30, 12,
+        addButton(TextInput.intField(this.font, guiLeft + 127, guiTop + 17, 30, 12,
             tileEntity::getGroupIndex, tileEntity::setGroupIndex, (o) -> TileLauncherBase.PACKET_GROUP_INDEX.sendToServer(tileEntity)));
-        addButton(TextInput.intField(this.font, 17, 17 + 16, 30, 12,
+        addButton(TextInput.intField(this.font, guiLeft + 17, guiTop + 17 + 16, 30, 12,
             tileEntity::getFiringDelay, tileEntity::setFiringDelay, (o) -> TileLauncherBase.PACKET_FIRING_DELAY.sendToServer(tileEntity)));
 
         addButton(new FaceRotationButton(guiLeft + 157, guiTop + 3,  tileEntity::getLaunchDirection, tileEntity::getSeatSide, tileEntity::setSeatSide,
             () -> TileLauncherBase.PACKET_SEAT_ROTATION.sendToServer(tileEntity)));
 
-        addButton(new SlotEnergyBar(141, 66,
+        addButton(new SlotEnergyBar(guiLeft + 141, guiTop + 66,
             tileEntity.energyStorage::getEnergyStored,
             tileEntity.energyStorage::getMaxEnergyStored,
             TEXTURE

@@ -107,9 +107,10 @@ public class TextInput<Output> extends TextFieldWidget implements ITickingWidget
 
     @Override
     public void setFocused(boolean isFocusedIn) {
+        final boolean wasFocused = isFocused();
         super.setFocused(isFocusedIn);
 
-        if(isFocusedIn == this.isFocused()) {
+        if(isFocusedIn == wasFocused) {
             return;
         }
 
