@@ -1,14 +1,12 @@
 package icbm.classic.content.blocks.radarstation.gui;
 
 import icbm.classic.content.blocks.radarstation.TileRadarStation;
+import icbm.classic.content.reg.ContainerReg;
 import icbm.classic.prefab.gui.ContainerBase;
 import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.inventory.container.ContainerType;
 import net.minecraft.inventory.container.Slot;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.items.SlotItemHandler;
-
-import javax.annotation.Nullable;
 
 /**
  *
@@ -16,9 +14,9 @@ import javax.annotation.Nullable;
  */
 public class ContainerRadarStation extends ContainerBase<TileRadarStation>
 {
-    public ContainerRadarStation(@Nullable ContainerType<?> type, int id, PlayerEntity player, TileRadarStation node)
+    public ContainerRadarStation(int id, PlayerEntity player, TileRadarStation node)
     {
-        super(type, id, player, node);
+        super(ContainerReg.RADAR_STATION.get(), id, player, node);
 
         // Battery Slot
         this.addSlot(new SlotItemHandler(node.getInventory(), 0, 141, 47));

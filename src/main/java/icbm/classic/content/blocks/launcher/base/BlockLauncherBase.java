@@ -2,6 +2,7 @@ package icbm.classic.content.blocks.launcher.base;
 
 import icbm.classic.content.blocks.launcher.network.LauncherNetwork;
 import icbm.classic.content.reg.TileReg;
+import icbm.classic.lib.BlockUtils;
 import icbm.classic.lib.InventoryUtility;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockRenderType;
@@ -74,7 +75,7 @@ public class BlockLauncherBase extends ContainerBlock
                 return true;
             }
             if(!((TileLauncherBase) tile).tryInsertMissile(playerIn, hand, playerIn.getHeldItem(hand))) {
-                //playerIn.openGui(ICBMClassic.INSTANCE, 0, worldIn, pos.getX(), pos.getY(), pos.getZ()); TODO
+                BlockUtils.openGUI(worldIn, pos, playerIn);
             }
             return true;
         }

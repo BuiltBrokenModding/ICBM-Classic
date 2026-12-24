@@ -1,14 +1,12 @@
 package icbm.classic.content.blocks.launcher.base.gui;
 
 import icbm.classic.content.blocks.launcher.base.TileLauncherBase;
+import icbm.classic.content.reg.ContainerReg;
 import icbm.classic.prefab.gui.ContainerBase;
 import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.inventory.container.ContainerType;
 import net.minecraft.inventory.container.Slot;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.items.SlotItemHandler;
-
-import javax.annotation.Nullable;
 
 /**
  *
@@ -16,9 +14,9 @@ import javax.annotation.Nullable;
  */
 public class ContainerLaunchBase extends ContainerBase<TileLauncherBase>
 {
-    public ContainerLaunchBase(@Nullable ContainerType<?> type, int id, PlayerEntity player, TileLauncherBase tileEntity)
+    public ContainerLaunchBase(int id, PlayerEntity player, TileLauncherBase tileEntity)
     {
-        super(type, id, player, tileEntity);
+        super(ContainerReg.LAUNCHER_BASE.get(), id, player, tileEntity);
 
         // Missile Slot
         this.addSlot(new SlotItemHandler(tileEntity.inventory, 0, 88, 47));

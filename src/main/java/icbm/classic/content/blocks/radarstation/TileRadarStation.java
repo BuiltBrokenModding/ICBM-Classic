@@ -337,7 +337,7 @@ public class TileRadarStation extends TileMachine implements IMachineInfo, IGuiT
         return incomingThreats.size() > 0;
     }
 
-    //@Override
+    @Override
     public ITextComponent getDisplayName()
     {
         return TRANSLATION_GUI_NAME;
@@ -383,8 +383,7 @@ public class TileRadarStation extends TileMachine implements IMachineInfo, IGuiT
     @Nullable
     @Override
     public Container createMenu(int id, PlayerInventory inventory, PlayerEntity player) {
-        //return new ContainerRadarStation(player, this);
-        return null;
+        return new ContainerRadarStation(id, player, this);
     }
 
     private static final NbtSaveHandler<TileRadarStation> SAVE_LOGIC = new NbtSaveHandler<TileRadarStation>()

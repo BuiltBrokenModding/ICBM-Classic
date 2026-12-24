@@ -33,13 +33,18 @@ import lombok.Setter;
 import net.minecraft.block.BlockState;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.entity.player.PlayerInventory;
 import net.minecraft.inventory.EquipmentSlotType;
+import net.minecraft.inventory.container.Container;
+import net.minecraft.inventory.container.INamedContainerProvider;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.CompoundNBT;
 import net.minecraft.util.Direction;
 import net.minecraft.util.Hand;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.AxisAlignedBB;
+import net.minecraft.util.text.ITextComponent;
+import net.minecraft.util.text.TranslationTextComponent;
 import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.common.util.LazyOptional;
 import net.minecraftforge.energy.CapabilityEnergy;
@@ -58,7 +63,7 @@ import java.util.function.BiConsumer;
  *
  * @author Calclavia, DarkGuardsman
  */
-public class TileLauncherBase extends TileMachine implements ILauncherComponent, IMachineInfo, IGuiTile, IPlayerUsing
+public class TileLauncherBase extends TileMachine implements ILauncherComponent, IMachineInfo, IGuiTile, IPlayerUsing, INamedContainerProvider
 {
     @Deprecated //TODO pull from block registry name
     public static final ResourceLocation REGISTRY_NAME = new ResourceLocation(ICBMConstants.DOMAIN, "launcher_base");
@@ -307,11 +312,11 @@ public class TileLauncherBase extends TileMachine implements ILauncherComponent,
         return hasMissileCollision;
     }
 
-    /*@Override
+    @Override
     public ITextComponent getDisplayName()
     {
-        return new TranslationTextComponent("gui.icbmclassic:launcherbase.name");
-    }*/
+        return new TranslationTextComponent("gui.icbm.launcherbase");
+    }
 
     public ItemStack getMissileStack()
     {
@@ -371,6 +376,12 @@ public class TileLauncherBase extends TileMachine implements ILauncherComponent,
     {
         //return new GuiLauncherBase(player, this);
         return null;
+    }
+
+    @Nullable
+    @Override
+    public Container createMenu(int windowId, PlayerInventory inventory, PlayerEntity player) {
+        return new ContainerLaunchBase(windowId, player, this);
     }
 
     @Override

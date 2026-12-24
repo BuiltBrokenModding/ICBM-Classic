@@ -8,8 +8,9 @@ import icbm.classic.prefab.gui.TextInput;
 import icbm.classic.prefab.gui.button.RedstoneButton;
 import icbm.classic.prefab.gui.components.SlotEnergyBar;
 import icbm.classic.prefab.gui.tooltip.TooltipTranslations;
-import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.entity.player.PlayerInventory;
 import net.minecraft.util.ResourceLocation;
+import net.minecraft.util.text.ITextComponent;
 
 public class GuiRadarStation extends GuiContainerBase<ContainerRadarStation>
 {
@@ -17,10 +18,10 @@ public class GuiRadarStation extends GuiContainerBase<ContainerRadarStation>
 
     private final TileRadarStation tileEntity;
 
-    public GuiRadarStation(ContainerRadarStation container, PlayerEntity player, TileRadarStation tileEntity)
+    public GuiRadarStation(ContainerRadarStation container, PlayerInventory inventory, ITextComponent title)
     {
-        super(container, player.inventory, null);
-        this.tileEntity = tileEntity;
+        super(container, inventory, title);
+        this.tileEntity = container.getHost();
         this.ySize = 184;
         this.xSize = 175;
     }

@@ -4,6 +4,7 @@ import icbm.classic.api.ICBMClassicAPI;
 import icbm.classic.api.caps.IGPSData;
 import icbm.classic.content.blocks.launcher.network.ILauncherComponent;
 import icbm.classic.content.reg.TileReg;
+import icbm.classic.lib.BlockUtils;
 import icbm.classic.lib.capability.gps.GPSDataHelpers;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockRenderType;
@@ -90,10 +91,11 @@ public class BlockCruiseLauncher extends Block {
                 final ItemStack stack = player.getHeldItem(hand);
                 if (stack.getCapability(ICBMClassicAPI.GPS_CAPABILITY).isPresent()) {
                     final IGPSData gpsData = stack.getCapability(ICBMClassicAPI.GPS_CAPABILITY).orElseThrow(IllegalStateException::new);
-                    if (!GPSDataHelpers.handlePlayerInteraction(gpsData, player, launcher::setTarget)) {
-                        // TODO player.openGui(ICBMClassic.INSTANCE, 0, world, pos.getX(), pos.getY(), pos.getZ());
+                    if (GPSDataHelpers.handlePlayerInteraction(gpsData, player, launcher::setTarget)) {
+                        return true;
                     }
                 }
+                BlockUtils.openGUI(world, pos, player);
             }
         }
         return true;

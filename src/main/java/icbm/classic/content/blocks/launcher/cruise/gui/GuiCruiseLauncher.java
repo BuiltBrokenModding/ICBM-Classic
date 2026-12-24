@@ -11,14 +11,15 @@ import icbm.classic.prefab.gui.button.DisableButton;
 import icbm.classic.prefab.gui.components.SlotEnergyBar;
 import icbm.classic.prefab.gui.tooltip.TooltipTranslations;
 import net.minecraft.client.resources.I18n;
-import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.entity.player.PlayerInventory;
 import net.minecraft.util.ResourceLocation;
+import net.minecraft.util.text.ITextComponent;
 
 public class GuiCruiseLauncher extends GuiContainerBase<ContainerCruiseLauncher>
 {
     // Localizations
     private static final String LANG_KEY = "gui.launcher.cruise";
-    private static final String GUI_NAME = LANG_KEY + ".name";
+    private static final String GUI_NAME = LANG_KEY;
 
     // Texture
     public static final ResourceLocation TEXTURE = new ResourceLocation(ICBMConstants.DOMAIN, ICBMConstants.GUI_DIRECTORY + "gui_cruise_launcher.png");
@@ -26,10 +27,10 @@ public class GuiCruiseLauncher extends GuiContainerBase<ContainerCruiseLauncher>
     // Launcher
     private final TileCruiseLauncher tileEntity;
 
-    public GuiCruiseLauncher(ContainerCruiseLauncher container, PlayerEntity player, TileCruiseLauncher tileEntity)
+    public GuiCruiseLauncher(ContainerCruiseLauncher container, PlayerInventory inventory, ITextComponent title)
     {
-        super(container, player.inventory, null);
-        this.tileEntity = tileEntity;
+        super(container, inventory, title);
+        this.tileEntity = container.getHost();
         this.height = 166;
         this.width = 175;
     }

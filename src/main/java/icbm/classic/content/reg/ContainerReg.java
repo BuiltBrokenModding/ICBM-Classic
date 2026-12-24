@@ -2,7 +2,10 @@ package icbm.classic.content.reg;
 
 import icbm.classic.ICBMConstants;
 import icbm.classic.content.blocks.emptower.gui.ContainerEMPTower;
+import icbm.classic.content.blocks.launcher.base.gui.ContainerLaunchBase;
+import icbm.classic.content.blocks.launcher.cruise.gui.ContainerCruiseLauncher;
 import icbm.classic.content.blocks.launcher.screen.gui.ContainerLaunchScreen;
+import icbm.classic.content.blocks.radarstation.gui.ContainerRadarStation;
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
 import net.minecraft.entity.player.PlayerEntity;
@@ -26,9 +29,21 @@ public final class ContainerReg {
         TileReg.EMP_TOWER_BASE,
         ContainerEMPTower::new
     );
+    public static final RegistryObject<ContainerType<ContainerRadarStation>> RADAR_STATION = registerTileContainer(
+        TileReg.RADAR_SCREEN,
+        ContainerRadarStation::new
+    );
+    public static final RegistryObject<ContainerType<ContainerLaunchBase>> LAUNCHER_BASE = registerTileContainer(
+        TileReg.LAUNCHER_BASE,
+        ContainerLaunchBase::new
+    );
     public static final RegistryObject<ContainerType<ContainerLaunchScreen>> LAUNCHER_SCREEN = registerTileContainer(
         TileReg.LAUNCHER_SCREEN,
         ContainerLaunchScreen::new
+    );
+    public static final RegistryObject<ContainerType<ContainerCruiseLauncher>> LAUNCHER_CRUISE = registerTileContainer(
+        TileReg.LAUNCHER_CRUISE,
+        ContainerCruiseLauncher::new
     );
 
     private static <CONTAINER extends Container, TILE extends TileEntity> RegistryObject<ContainerType<CONTAINER>>

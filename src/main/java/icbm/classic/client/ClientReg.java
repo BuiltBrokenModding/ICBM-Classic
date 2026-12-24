@@ -12,9 +12,12 @@ import icbm.classic.content.blocks.emptower.TileEmpTowerFake;
 import icbm.classic.content.blocks.emptower.gui.GuiEMPTower;
 import icbm.classic.content.blocks.launcher.base.TESRLauncherBase;
 import icbm.classic.content.blocks.launcher.base.TileLauncherBase;
+import icbm.classic.content.blocks.launcher.base.gui.GuiLauncherBase;
 import icbm.classic.content.blocks.launcher.cruise.TESRCruiseLauncher;
 import icbm.classic.content.blocks.launcher.cruise.TileCruiseLauncher;
+import icbm.classic.content.blocks.launcher.cruise.gui.GuiCruiseLauncher;
 import icbm.classic.content.blocks.launcher.screen.gui.GuiLauncherScreen;
+import icbm.classic.content.blocks.radarstation.gui.GuiRadarStation;
 import icbm.classic.content.cargo.balloon.EntityBalloon;
 import icbm.classic.content.cargo.parachute.EntityParachute;
 import icbm.classic.content.cargo.parachute.RenderParachute;
@@ -120,6 +123,9 @@ public class ClientReg {
 
     public static void registerScreens() {
         ScreenManager.registerFactory(ContainerReg.EMP_TOWER_BASE.get(), GuiEMPTower::new);
+        ScreenManager.registerFactory(ContainerReg.RADAR_STATION.get(), GuiRadarStation::new);
+        ScreenManager.registerFactory(ContainerReg.LAUNCHER_BASE.get(), GuiLauncherBase::new);
         ScreenManager.registerFactory(ContainerReg.LAUNCHER_SCREEN.get(), GuiLauncherScreen::new);
+        ScreenManager.registerFactory(ContainerReg.LAUNCHER_CRUISE.get(), GuiCruiseLauncher::new);
     }
 }
