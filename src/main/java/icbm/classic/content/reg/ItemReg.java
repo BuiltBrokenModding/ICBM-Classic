@@ -9,6 +9,7 @@ import icbm.classic.content.cluster.missile.ItemClusterMissile;
 import icbm.classic.content.items.*;
 import icbm.classic.content.missile.entity.anti.item.ItemSurfaceToAirMissile;
 import icbm.classic.content.missile.entity.itemstack.item.ItemHeldItemMissile;
+import icbm.classic.prefab.item.ItemBase;
 import net.minecraft.item.BlockItem;
 import net.minecraft.item.Item;
 import net.minecraftforge.fml.RegistryObject;
@@ -22,10 +23,10 @@ public class ItemReg {
     public static final DeferredRegister<Item> ITEMS = new DeferredRegister<Item>(ForgeRegistries.ITEMS, ICBMConstants.DOMAIN);
 
     // <editor-fold desc="simple-resources">
-    public static final RegistryObject<Item> DUST_POISON = ITEMS.register("dust_poison", () -> new Item(new Item.Properties().group(ICBMClassic.CREATIVE_TAB)));
-    public static final RegistryObject<Item> DUST_SULFUR = ITEMS.register("dust_sulfur", () -> new Item(new Item.Properties().group(ICBMClassic.CREATIVE_TAB)));
-    public static final RegistryObject<Item> DUST_SALTPETER = ITEMS.register("dust_saltpeter", () -> new Item(new Item.Properties().group(ICBMClassic.CREATIVE_TAB)));
-    public static final RegistryObject<Item> CLUMP_SALTPETER = ITEMS.register("clump_saltpeter", () -> new Item(new Item.Properties().group(ICBMClassic.CREATIVE_TAB)));
+    public static final RegistryObject<Item> DUST_POISON = ITEMS.register("dust_poison", () -> new ItemBase(new Item.Properties().group(ICBMClassic.CREATIVE_TAB)));
+    public static final RegistryObject<Item> DUST_SULFUR = ITEMS.register("dust_sulfur", () -> new ItemBase(new Item.Properties().group(ICBMClassic.CREATIVE_TAB)));
+    public static final RegistryObject<Item> DUST_SALTPETER = ITEMS.register("dust_saltpeter", () -> new ItemBase(new Item.Properties().group(ICBMClassic.CREATIVE_TAB)));
+    public static final RegistryObject<Item> CLUMP_SALTPETER = ITEMS.register("clump_saltpeter", () -> new ItemBase(new Item.Properties().group(ICBMClassic.CREATIVE_TAB)));
 
     public static final RegistryObject<ItemCrafting> INGOT_STEEL = craftingItem("ingot_steel");
     public static final RegistryObject<ItemCrafting> INGOT_COPPER = craftingItem("ingot_copper");

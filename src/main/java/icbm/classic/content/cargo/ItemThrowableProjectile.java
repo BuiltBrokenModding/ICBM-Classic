@@ -148,10 +148,6 @@ public class ItemThrowableProjectile extends ItemBase {
 
     @Override
     public void addInformation(ItemStack stack, World world, List<ITextComponent> list, ITooltipFlag flag) {
-        if(true) {
-            return; //TODO remove after we fix regs
-        }
-
         final LazyOptional<IProjectileStack> projectileStack = stack.getCapability(ICBMClassicAPI.PROJECTILE_STACK_CAPABILITY);
 
         // Only show basic info if we have no projectile data

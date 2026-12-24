@@ -1,17 +1,18 @@
 package icbm.classic.prefab.item;
 
 import icbm.classic.lib.LanguageUtility;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.util.ITooltipFlag;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.text.ITextComponent;
+import net.minecraft.util.text.StringTextComponent;
 import net.minecraft.world.World;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
 import javax.annotation.Nullable;
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -31,27 +32,11 @@ public class ItemBase extends Item
     @OnlyIn(Dist.CLIENT)
     public void addInformation(ItemStack stack, @Nullable World worldIn, List<ITextComponent> list, ITooltipFlag flagIn)
     {
-        PlayerEntity player = Minecraft.getInstance().player;
-
-        //Generic info, shared by item group
-        /*splitAdd(this.getTranslationKey(stack) + ".info", list, false, true);
-
-        if (hasDetailedInfo(stack, player))
-        {
-            getDetailedInfo(stack, player, list);
+        List<String> info = new ArrayList<>();
+        splitAdd(this.getTranslationKey(stack) + ".info", info, false, true);
+        for (String line : info) {
+            list.add(new StringTextComponent(line));
         }
-
-        if (hasShiftInfo(stack, player))
-        {
-            if (!Keyboard.isKeyDown(Keyboard.KEY_LSHIFT))
-            {
-                list.add(LanguageUtility.getLocal("info.voltzengine:tooltip.noShift").replace("#0", "\u00a7b").replace("#1", "\u00a77"));
-            }
-            else
-            {
-                getShiftDetailedInfo(stack, player, list);
-            }
-        }*/
     }
 
     /**

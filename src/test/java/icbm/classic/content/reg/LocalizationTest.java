@@ -57,6 +57,41 @@ public class LocalizationTest {
         }
     }
 
+    @Test
+    public void itemTooltipTranslationsUseTheKeysConsumedByTheirItems() throws Exception {
+        JsonObject translations;
+        try (InputStream input = getClass().getResourceAsStream("/assets/icbm/lang/en_us.json")) {
+            Assertions.assertNotNull(input, "English localization file should be on the test classpath");
+            translations = new JsonParser().parse(new InputStreamReader(input, StandardCharsets.UTF_8)).getAsJsonObject();
+        }
+
+        Assertions.assertTrue(translations.has("item.icbm.tool_detonator_laser.info"));
+        Assertions.assertFalse(translations.has("item.icbm.tool_detonator_laser.info.info"));
+        Assertions.assertTrue(translations.has("item.icbm.missile_cluster.info"));
+
+        for (String key : new String[] {"item.icbm.balloon.info", "item.icbm.parachute.info"}) {
+            String description = translations.get(key).getAsString();
+            Assertions.assertTrue(description.contains("%1$s"), "Tooltip should include air resistance: " + key);
+            Assertions.assertTrue(description.contains("%2$s"), "Tooltip should include gravity: " + key);
+        }
+
+        for (String key : new String[] {
+            "item.icbm.missile_held_item.info",
+            "item.icbm.missile_held_item.sword",
+            "item.icbm.missile_held_item.held_item.primary",
+            "item.icbm.missile_held_item.held_item.secondary",
+            "item.icbm.missile_held_item.held_item.primary_first",
+            "item.icbm.missile_held_item.held_item.secondary_first",
+            "projectile.icbmclassic:holder.held",
+            "projectile.icbmclassic:holder.empty",
+            "projectile.icbmclassic:holder.held.multiple",
+            "projectile.icbmclassic:holder.disabled.config",
+            "projectile.icbmclassic:holder.disabled.prefix"
+        }) {
+            Assertions.assertTrue(translations.has(key), "Missing item tooltip translation: " + key);
+        }
+    }
+
     private static Set<String> getBaseKeys(JsonObject translations, String prefix) {
         return translations.entrySet().stream()
             .map(Map.Entry::getKey)

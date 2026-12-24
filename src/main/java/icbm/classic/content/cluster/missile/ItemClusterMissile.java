@@ -10,8 +10,6 @@ import icbm.classic.lib.projectile.ProjectileStack;
 import icbm.classic.prefab.item.ItemBase;
 import icbm.classic.prefab.item.ItemStackCapProvider;
 import net.minecraft.client.util.ITooltipFlag;
-import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.item.Item;
 import net.minecraft.item.ItemGroup;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
@@ -29,7 +27,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class ItemClusterMissile extends Item {
+public class ItemClusterMissile extends ItemBase {
 
     public ItemClusterMissile(Properties p_i48487_1_) {
         super(p_i48487_1_);
@@ -80,11 +78,9 @@ public class ItemClusterMissile extends Item {
     @Override
     @OnlyIn(Dist.CLIENT)
     public void addInformation(ItemStack stack, @Nullable World worldIn, List<ITextComponent> list, ITooltipFlag flagIn) {
-        if(true) {
-            return; //TODO remove after we fix regs
-        }
+        super.addInformation(stack, worldIn, list, flagIn);
 
-        CapabilityClusterMissileStack cap = (CapabilityClusterMissileStack) stack.getCapability(ICBMClassicAPI.MISSILE_STACK_CAPABILITY).orElseThrow(IllegalStateException::new);;
+        CapabilityClusterMissileStack cap = (CapabilityClusterMissileStack) stack.getCapability(ICBMClassicAPI.MISSILE_STACK_CAPABILITY).orElseThrow(IllegalStateException::new);
 
         if (!cap.getActionDataCluster().getClusterSpawnEntries().isEmpty()) {
             LanguageUtility.outputComponents(new TranslationTextComponent("projectile.icbmclassic:holder.held.multiple"), list::add);

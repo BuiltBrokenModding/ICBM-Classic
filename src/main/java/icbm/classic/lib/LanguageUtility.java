@@ -256,7 +256,7 @@ public class LanguageUtility
     @Deprecated
     public static void outputComponents(ITextComponent textComponent, Consumer<ITextComponent> lines) {
         final String formatted = buildToolTipString(textComponent);
-        splitByLine(formatted, toolTipLineLength, StringTextComponent::new);
+        splitByLine(formatted, toolTipLineLength, line -> lines.accept(new StringTextComponent(line)));
     }
 
     public static String buildToolTipString(ITextComponent textComponent) {
