@@ -41,15 +41,23 @@ public class RecipeCluster extends SpecialRecipe {
             return ItemStack.EMPTY;
         }
 
-        ItemStack output = input.cluster.copy();
+        return createCraftingResult(input.cluster, input.payloads);
+    }
+
+    public static ItemStack createCraftingResult(ItemStack cluster, Iterable<ItemStack> payloads) {
+        if (cluster == null || cluster.isEmpty() || cluster.getItem() != ItemReg.MISSILE_CLUSTER.get()) {
+            return ItemStack.EMPTY;
+        }
+
+        ItemStack output = cluster.copy();
         output.setCount(1);
-        CapabilityClusterMissileStack sourceCapability = getCapability(input.cluster);
+        CapabilityClusterMissileStack sourceCapability = getCapability(cluster);
         CapabilityClusterMissileStack outputCapability = getCapability(output);
         if (sourceCapability == null || outputCapability == null) {
             return ItemStack.EMPTY;
         }
         copyClusterContents(sourceCapability.getActionDataCluster(), outputCapability.getActionDataCluster());
-        outputCapability.getActionDataCluster().getClusterSpawnEntries().addAll(copyPayloads(input.payloads));
+        outputCapability.getActionDataCluster().getClusterSpawnEntries().addAll(copyPayloads(payloads));
         return output;
     }
 
@@ -136,7 +144,7 @@ public class RecipeCluster extends SpecialRecipe {
         return getCapability(stack) != null;
     }
 
-    private CapabilityClusterMissileStack getCapability(ItemStack stack) {
+    private static CapabilityClusterMissileStack getCapability(ItemStack stack) {
         ICapabilityMissileStack capability = stack.getCapability(ICBMClassicAPI.MISSILE_STACK_CAPABILITY).orElse(null);
         return capability instanceof CapabilityClusterMissileStack ? (CapabilityClusterMissileStack) capability : null;
     }

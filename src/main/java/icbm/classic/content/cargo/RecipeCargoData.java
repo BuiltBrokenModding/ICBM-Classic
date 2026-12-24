@@ -61,14 +61,23 @@ public class RecipeCargoData extends SpecialRecipe {
             return ItemStack.EMPTY;
         }
 
-        ItemStack output = input.carrier.copy();
+        return createCraftingResult(input.carrier, input.cargo);
+    }
+
+    public static ItemStack createCraftingResult(ItemStack carrier, ItemStack cargo) {
+        Item carrierItem = carrier.getItem();
+        if (carrierItem != ItemReg.PARACHUTE.get() && carrierItem != ItemReg.BALLON.get()) {
+            return ItemStack.EMPTY;
+        }
+
+        ItemStack output = carrier.copy();
         output.setCount(1);
         ProjectileStack projectileStack = getProjectileStack(output);
         if (projectileStack == null) {
             return ItemStack.EMPTY;
         }
 
-        CargoProjectileData<?, ?> cargoData = attachCargo(projectileStack, input.cargo, createCargoData(carrierItem));
+        CargoProjectileData<?, ?> cargoData = attachCargo(projectileStack, cargo, createCargoData(carrierItem));
         if (cargoData == null) {
             return ItemStack.EMPTY;
         }
@@ -138,7 +147,7 @@ public class RecipeCargoData extends SpecialRecipe {
         return null;
     }
 
-    private ProjectileStack getProjectileStack(ItemStack stack) {
+    private static ProjectileStack getProjectileStack(ItemStack stack) {
         IProjectileStack<?> capability = stack.getCapability(ICBMClassicAPI.PROJECTILE_STACK_CAPABILITY).orElse(null);
         return capability instanceof ProjectileStack ? (ProjectileStack) capability : null;
     }
@@ -158,7 +167,7 @@ public class RecipeCargoData extends SpecialRecipe {
             && CargoHolderHandler.isAllowed(stack);
     }
 
-    private CargoProjectileData<?, ?> createCargoData(Item carrierItem) {
+    private static CargoProjectileData<?, ?> createCargoData(Item carrierItem) {
         if (carrierItem == ItemReg.PARACHUTE.get()) {
             return new ParachuteProjectileData(EntityReg.CARGO_PARACHUTE_SIZE_1::get);
         }
