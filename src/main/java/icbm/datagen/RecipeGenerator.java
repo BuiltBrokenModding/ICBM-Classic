@@ -203,6 +203,15 @@ public class RecipeGenerator extends RecipeProvider {
             .addCriterion("item", hasItem(explosiveCondensed))
             .build(pWriter);
 
+        shaped(BlockReg.EXPLOSIVE_ANVIL.get(), 10)
+            .patternLine("aaa")
+            .patternLine("ara")
+            .patternLine("aaa")
+            .key('a', Items.ANVIL)
+            .key('r', BlockReg.EXPLOSIVE_REPULSIVE.get())
+            .addCriterion("item", hasItem(BlockReg.EXPLOSIVE_REPULSIVE.get()))
+            .build(pWriter);
+
         shaped(BlockReg.EXPLOSIVE_SHRAPNEL.get())
             .patternLine("aaa")
             .patternLine("aca")

@@ -50,6 +50,19 @@ public class RecipeGeneratorTest {
     }
 
     @Test
+    public void generatesLegacyAnvilExplosiveRecipe() throws Exception {
+        JsonObject anvilExplosive = getRecipe("explosive_anvil");
+        assertRecipeOutput(anvilExplosive, "icbm:explosive_anvil", 10);
+        assertPattern(anvilExplosive, "aaa", "ara", "aaa");
+        assertIngredientAlternative(anvilExplosive.getAsJsonObject("key"), "a", "item", "minecraft:anvil");
+        assertIngredientAlternative(anvilExplosive.getAsJsonObject("key"), "r", "item", "icbm:explosive_repulsive");
+
+        JsonObject criteria = getAdvancement("explosive_anvil").getAsJsonObject("criteria");
+        Assertions.assertEquals("icbm:explosive_repulsive", criteria.getAsJsonObject("item")
+            .getAsJsonObject("conditions").getAsJsonArray("items").get(0).getAsJsonObject().get("item").getAsString());
+    }
+
+    @Test
     public void generatesRecipesForLegacyCraftingMaterials() throws Exception {
         assertRecipeItem("battery", "icbm:battery");
         assertRecipeItem("circuit_basic", "icbm:circuit_basic");

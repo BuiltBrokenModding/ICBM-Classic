@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "aaa",
+    "ara",
+    "aaa"
+  ],
+  "key": {
+    "a": {
+      "item": "minecraft:anvil"
+    },
+    "r": {
+      "item": "icbm:explosive_repulsive"
+    }
+  },
+  "result": {
+    "item": "icbm:explosive_anvil",
+    "count": 10
+  }
+}
