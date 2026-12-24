@@ -25,6 +25,10 @@ import icbm.classic.content.cargo.parachute.ParachuteProjectileData;
 import icbm.classic.content.cluster.bomblet.BombletProjectileData;
 import icbm.classic.content.cluster.missile.ClusterMissileHandler;
 import icbm.classic.content.entity.flyingblock.FlyingBlock;
+import icbm.classic.content.items.ItemBombCart;
+import icbm.classic.content.items.ItemGrenade;
+import icbm.classic.content.items.behavior.BombCartDispenseBehavior;
+import icbm.classic.content.items.behavior.GrenadeDispenseBehavior;
 import icbm.classic.content.missile.entity.CapabilityMissile;
 import icbm.classic.content.missile.entity.anti.SAMTargetData;
 import icbm.classic.content.missile.logic.flight.*;
@@ -61,8 +65,10 @@ import icbm.datagen.BlockStateGenerator;
 import icbm.datagen.ItemModelGenerator;
 import icbm.datagen.LootTableGenerator;
 import icbm.datagen.RecipeGenerator;
+import net.minecraft.block.DispenserBlock;
 import net.minecraft.command.CommandSource;
 import net.minecraft.data.DataGenerator;
+import net.minecraft.item.Item;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.common.MinecraftForge;
@@ -189,6 +195,7 @@ public class ICBMClassic
 
     public void commonSetup(FMLCommonSetupEvent event)
     {
+        registerDispenserBehaviors();
         PacketManager.register();
         EnergySystem.register(new EnergySystemFE());
 
@@ -216,16 +223,12 @@ public class ICBMClassic
 		ProjectileBlockInteraction.register();
 		ClusterMissileHandler.setup();
 		CargoHolderHandler.setup();
-		RadioactiveHandler.setup();
+  RadioactiveHandler.setup();
 
 		// Needs to lock late as we need content to register some types
 		((ProjectileDataRegistry) ICBMClassicAPI.PROJECTILE_DATA_REGISTRY).registerVanillaDefaults();
 		MinecraftForge.EVENT_BUS.post(new ProjectileDataRegistryEvent(ICBMClassicAPI.PROJECTILE_DATA_REGISTRY));
 		((ProjectileDataRegistry) ICBMClassicAPI.PROJECTILE_DATA_REGISTRY).lock();
-
-
-		// DispenserBlock.registerDispenseBehavior(ItemReg.GRENADE_ANVIL::get, new GrenadeDispenseBehavior()); TODO
-		// DispenserBlock.registerDispenseBehavior(ItemReg.itemBombCart, new BombCartDispenseBehavior()); TODO
 
 		// Generate defaults
 		FlyingBlock.loadFromConfig();
@@ -243,6 +246,17 @@ public class ICBMClassic
 		CapabilityRadio.register();
 		CapSpaceChicken.register();
         CapabilityGPSData.register();
+    }
+
+    private void registerDispenserBehaviors() {
+        ItemReg.ITEMS.getEntries().forEach(itemEntry -> {
+            final Item item = itemEntry.get();
+            if (item instanceof ItemGrenade) {
+                DispenserBlock.registerDispenseBehavior(item, new GrenadeDispenseBehavior());
+            } else if (item instanceof ItemBombCart) {
+                DispenserBlock.registerDispenseBehavior(item, new BombCartDispenseBehavior());
+            }
+        });
     }
 
     void handleMissileTargetRegistry()

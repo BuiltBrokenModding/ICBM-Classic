@@ -23,6 +23,10 @@ public class ItemBombCart extends ItemBase
         this.entityType = entityType;
     }
 
+    public EntityBombCart createBombCartEntity(World world) {
+        return entityType.get().create(world);
+    }
+
     @Override
     public ActionResultType onItemUse(ItemUseContext context) {
         World world = context.getWorld();
@@ -39,7 +43,7 @@ public class ItemBombCart extends ItemBase
                     d0 = 0.5D;
                 }
 
-                final EntityBombCart cart = this.entityType.get().create(world);
+                final EntityBombCart cart = this.createBombCartEntity(world);
                 cart.setPosition((double)blockpos.getX() + 0.5D, (double)blockpos.getY() + 0.0625D + d0, (double)blockpos.getZ() + 0.5D);
 
                 if (itemstack.hasDisplayName()) {

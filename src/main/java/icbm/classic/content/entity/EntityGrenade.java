@@ -25,7 +25,7 @@ public class EntityGrenade extends EntityProjectile<EntityGrenade> {
     // TODO public final CapabilityExplosiveEntity explosive = new CapabilityExplosiveEntity(this);
 
     private final PotentialAction explodeAction = new PotentialAction();
-    private final LazyOptional<ItemStack> itemstack;
+    private LazyOptional<ItemStack> itemstack;
 
 
     public EntityGrenade(EntityType<EntityGrenade> type, World par1World, IActionData actionData, NonNullSupplier<ItemStack> itemstack) {
@@ -36,6 +36,10 @@ public class EntityGrenade extends EntityProjectile<EntityGrenade> {
 
     public ItemStack renderItemStack() {
         return itemstack.orElse(ItemStack.EMPTY);
+    }
+
+    public void setRenderItemStack(ItemStack itemstack) {
+        this.itemstack = LazyOptional.of(() -> itemstack);
     }
 
     @Override

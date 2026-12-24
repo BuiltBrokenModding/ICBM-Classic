@@ -23,6 +23,12 @@ public class ItemGrenade extends ItemBase
         this.entityType = entityType;
     }
 
+    public EntityGrenade createGrenadeEntity(World world, ItemStack itemStack) {
+        final EntityGrenade grenade = entityType.get().create(world);
+        grenade.setRenderItemStack(itemStack);
+        return grenade;
+    }
+
     @Override
     public UseAction getUseAction(ItemStack par1ItemStack)
     {
