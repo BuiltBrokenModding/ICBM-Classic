@@ -63,7 +63,9 @@ public class ItemGrenade extends ItemBase
             final float throwEnergy = (float) (this.getUseDuration(itemStack) - timeLeft) / (float) this.getUseDuration(itemStack);
 
             //Create generate entity
-            final EntityGrenade grenade = entityType.get().create(world);
+            final ItemStack renderStack = itemStack.copy();
+            renderStack.setCount(1);
+            final EntityGrenade grenade = createGrenadeEntity(world, renderStack);
             grenade.initAimingPosition(entityLiving, 1, 1.8F * throwEnergy);
 
             //Consume item
