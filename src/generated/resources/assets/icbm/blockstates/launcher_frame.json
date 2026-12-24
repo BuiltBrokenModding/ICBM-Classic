@@ -1,18 +1,48 @@
 {
   "variants": {
-    "facing=north": {
+    "facing=north,section=base": {
+      "model": "icbm:block/launcher_frame_base"
+    },
+    "facing=south,section=base": {
+      "model": "icbm:block/launcher_frame_base",
+      "y": 180
+    },
+    "facing=west,section=base": {
+      "model": "icbm:block/launcher_frame_base",
+      "y": 270
+    },
+    "facing=east,section=base": {
+      "model": "icbm:block/launcher_frame_base",
+      "y": 90
+    },
+    "facing=north,section=middle": {
       "model": "icbm:block/launcher_frame"
     },
-    "facing=south": {
+    "facing=south,section=middle": {
       "model": "icbm:block/launcher_frame",
       "y": 180
     },
-    "facing=west": {
+    "facing=west,section=middle": {
       "model": "icbm:block/launcher_frame",
       "y": 270
     },
-    "facing=east": {
+    "facing=east,section=middle": {
       "model": "icbm:block/launcher_frame",
+      "y": 90
+    },
+    "facing=north,section=top": {
+      "model": "icbm:block/launcher_frame_top"
+    },
+    "facing=south,section=top": {
+      "model": "icbm:block/launcher_frame_top",
+      "y": 180
+    },
+    "facing=west,section=top": {
+      "model": "icbm:block/launcher_frame_top",
+      "y": 270
+    },
+    "facing=east,section=top": {
+      "model": "icbm:block/launcher_frame_top",
       "y": 90
     }
   }

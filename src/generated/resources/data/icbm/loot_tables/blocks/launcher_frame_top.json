@@ -6,7 +6,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "icbm:launcher_frame_top"
+          "name": "icbm:launcher_frame"
         }
       ],
       "conditions": [

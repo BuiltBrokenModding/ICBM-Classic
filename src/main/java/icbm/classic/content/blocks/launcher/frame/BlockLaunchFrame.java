@@ -2,7 +2,6 @@ package icbm.classic.content.blocks.launcher.frame;
 
 import icbm.classic.content.blocks.launcher.network.ILauncherComponent;
 import icbm.classic.content.blocks.launcher.network.LauncherNetwork;
-import icbm.classic.content.reg.BlockReg;
 import icbm.classic.content.reg.TileReg;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockRenderType;
@@ -29,18 +28,28 @@ import javax.annotation.Nullable;
  * Created by Dark(DarkGuardsman, Robin) on 1/16/2018.
  */
 public class BlockLaunchFrame extends Block {
+    public static final EnumProperty<FrameSection> SECTION = EnumProperty.create("section", FrameSection.class);
+
     public BlockLaunchFrame(Properties properties) {
         super(properties);
     }
 
     @Override
     protected void fillStateContainer(StateContainer.Builder<Block, BlockState> builder) {
-        builder.add(BlockStateProperties.HORIZONTAL_FACING);
+        builder.add(BlockStateProperties.HORIZONTAL_FACING, SECTION);
     }
 
     @Override
     public BlockState getStateForPlacement(BlockItemUseContext context) {
         return this.getDefaultState().with(BlockStateProperties.HORIZONTAL_FACING, context.getPlacementHorizontalFacing());
+    }
+
+    @Override
+    public BlockState getExtendedState(BlockState state, IBlockReader worldIn, BlockPos pos) {
+        final boolean hasFrameAbove = worldIn.getBlockState(pos.up()).getBlock() instanceof BlockLaunchFrame;
+        final boolean hasFrameBelow = worldIn.getBlockState(pos.down()).getBlock() instanceof BlockLaunchFrame;
+        final FrameSection section = !hasFrameBelow ? FrameSection.BASE : hasFrameAbove ? FrameSection.MIDDLE : FrameSection.TOP;
+        return state.with(SECTION, section);
     }
 
     @Override

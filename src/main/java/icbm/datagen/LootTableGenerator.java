@@ -72,8 +72,8 @@ public class LootTableGenerator extends LootTableProvider {
 			registerDropSelf(BlockReg.RADAR_SCREEN.get());
 
 			registerDropSelf(BlockReg.LAUNCHER_FRAME.get());
-			registerDropSelf(BlockReg.LAUNCHER_FRAME_TOP.get());
-			registerDropSelf(BlockReg.LAUNCHER_FRAME_BASE.get());
+			registerLootTable(BlockReg.LAUNCHER_FRAME_TOP.get(), droppingItem(BlockReg.LAUNCHER_FRAME.get()));
+			registerLootTable(BlockReg.LAUNCHER_FRAME_BASE.get(), droppingItem(BlockReg.LAUNCHER_FRAME.get()));
 
 			registerDropSelf(BlockReg.LAUNCHER_CONNECTOR.get());
 			registerDropSelf(BlockReg.LAUNCHER_BASE.get());

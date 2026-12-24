@@ -2,6 +2,8 @@ package icbm.datagen;
 
 import icbm.classic.ICBMConstants;
 import icbm.classic.content.blocks.launcher.connector.BlockLaunchConnector;
+import icbm.classic.content.blocks.launcher.frame.BlockLaunchFrame;
+import icbm.classic.content.blocks.launcher.frame.FrameSection;
 import icbm.classic.content.blocks.radarstation.BlockRadarStation;
 import icbm.classic.content.blocks.radarstation.RadarState;
 import icbm.classic.content.reg.BlockReg;
@@ -63,9 +65,9 @@ public class BlockStateGenerator extends BlockStateProvider {
         noVariantModel(BlockReg.EMP_TOWER_BASE.get());
         noVariantModel(BlockReg.EMP_TOWER_COIL.get());
 
-        horizontalFacingModel(BlockReg.LAUNCHER_FRAME_BASE.get());
-        horizontalFacingModel(BlockReg.LAUNCHER_FRAME_TOP.get());
-        horizontalFacingModel(BlockReg.LAUNCHER_FRAME.get());
+        launcherFrameModel(BlockReg.LAUNCHER_FRAME_BASE.get());
+        launcherFrameModel(BlockReg.LAUNCHER_FRAME_TOP.get());
+        launcherFrameModel(BlockReg.LAUNCHER_FRAME.get());
 
         directionalBlock(BlockReg.LAUNCHER_BASE.get(), new ModelFile.UncheckedModelFile(modelPath(BlockReg.LAUNCHER_BASE.get())));
         directionalBlock(BlockReg.LAUNCHER_SCREEN.get(), new ModelFile.UncheckedModelFile(modelPath(BlockReg.LAUNCHER_SCREEN.get())));
@@ -124,6 +126,18 @@ public class BlockStateGenerator extends BlockStateProvider {
         getVariantBuilder(block).forAllStates(state -> {
             final Direction facing = state.get(BlockStateProperties.HORIZONTAL_FACING);
             return ConfiguredModel.builder().modelFile(new ModelFile.UncheckedModelFile(modelPath(block)))
+                .rotationX(facing.getYOffset() * 180)
+                .rotationY(((int) facing.getHorizontalAngle() + 180) % 360)
+                .build();
+        });
+    }
+
+    private void launcherFrameModel(Block block) {
+        getVariantBuilder(block).forAllStates(state -> {
+            final Direction facing = state.get(BlockStateProperties.HORIZONTAL_FACING);
+            final FrameSection section = state.get(BlockLaunchFrame.SECTION);
+            final ResourceLocation model = new ResourceLocation(ICBMConstants.DOMAIN, "block/" + section.getModelName());
+            return ConfiguredModel.builder().modelFile(new ModelFile.UncheckedModelFile(model))
                 .rotationX(facing.getYOffset() * 180)
                 .rotationY(((int) facing.getHorizontalAngle() + 180) % 360)
                 .build();
