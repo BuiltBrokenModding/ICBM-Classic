@@ -1,6 +1,7 @@
 package icbm.classic.content.blast;
 
 import icbm.classic.lib.NBTConstants;
+import icbm.classic.lib.network.packet.PacketSpawnBlockExplosion;
 import lombok.Setter;
 import lombok.experimental.Accessors;
 import net.minecraft.block.Block;
@@ -200,17 +201,16 @@ public class BlastTNT extends Blast
     {
         if (!getWorld().isRemote)
         {
+            final List<BlockPos> destroyedBlocks = new ArrayList<>();
             for (BlockPos blockDestroyedPos : getAffectedBlockPositions()) //TODO convert block positions to block edits to track prev and current blocks
             {
                 //Get block
                 final BlockState blockState = getWorld().getBlockState(blockDestroyedPos);
 
-                ///Generate effect TODO send a single packet with a list of block pos, this will do a 80% reduction in packet byte data
-                //TODO PacketSpawnBlockExplosion.sendToAllClients(world(), x(), y(), z(), getBlastRadius(), blockDestroyedPos);
-
                 //Only edit block if not air
                 if (blockState.getMaterial() != Material.AIR)
                 {
+                    destroyedBlocks.add(blockDestroyedPos);
                     try
                     {
                         //Do drops
@@ -233,6 +233,9 @@ public class BlastTNT extends Blast
                         e.printStackTrace();
                     }
                 }
+            }
+            if (!destroyedBlocks.isEmpty()) {
+                PacketSpawnBlockExplosion.sendToAllClients(world, x, y, z, getBlastRadius(), destroyedBlocks);
             }
         }
     }

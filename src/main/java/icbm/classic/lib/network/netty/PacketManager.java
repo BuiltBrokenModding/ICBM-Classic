@@ -5,7 +5,9 @@ import icbm.classic.lib.network.lambda.entity.PacketLambdaEntity;
 import icbm.classic.lib.network.lambda.item.PacketLambdaPlayerItem;
 import icbm.classic.lib.network.lambda.tile.PacketLambdaTile;
 import icbm.classic.lib.network.packet.PacketLaserDetonator;
+import icbm.classic.lib.network.packet.PacketRadarGunTrace;
 import icbm.classic.lib.network.packet.PacketSpawnAirParticle;
+import icbm.classic.lib.network.packet.PacketSpawnBlockExplosion;
 import net.minecraft.entity.player.ServerPlayerEntity;
 import net.minecraft.network.PacketBuffer;
 import net.minecraft.tileentity.TileEntity;
@@ -31,7 +33,7 @@ public class PacketManager
 {
     public final String channel;
 
-    private static final String PROTOCOL_VERSION = Integer.toString(1);
+    private static final String PROTOCOL_VERSION = Integer.toString(2);
     private static final SimpleChannel HANDLER = NetworkRegistry.ChannelBuilder
         .named(new ResourceLocation(ICBMConstants.DOMAIN, "main_channel"))
         .clientAcceptedVersions(PROTOCOL_VERSION::equals)
@@ -54,15 +56,14 @@ public class PacketManager
         register(PacketLambdaPlayerItem.class, PacketLambdaPlayerItem::encode, PacketLambdaPlayerItem::decode, PacketLambdaPlayerItem::handle);
         register(PacketLaserDetonator.class, PacketLaserDetonator::encode, PacketLaserDetonator::decode, PacketLaserDetonator::handle);
         register(PacketSpawnAirParticle.class, PacketSpawnAirParticle::encode, PacketSpawnAirParticle::decode, PacketSpawnAirParticle::handle);
-
-        //addPacket(PacketSpawnAirParticle.class);
-        //addPacket(PacketSpawnBlockExplosion.class);
-        //addPacket(PacketEntityPos.class);
+        register(PacketRadarGunTrace.class, PacketRadarGunTrace::encode, PacketRadarGunTrace::decode, PacketRadarGunTrace::handle);
+        register(PacketSpawnBlockExplosion.class, PacketSpawnBlockExplosion::encode, PacketSpawnBlockExplosion::decode, PacketSpawnBlockExplosion::handle);
     }
 
     private static <MSG> void register(Class<MSG> type, BiConsumer<MSG, PacketBuffer> encoder, Function<PacketBuffer, MSG> decoder, BiConsumer<MSG, Supplier<NetworkEvent.Context>> handler) {
         HANDLER.registerMessage(nextID++, type, encoder, decoder, handler);
     }
+
 
     /**
      * @param packet the packet to send to the player

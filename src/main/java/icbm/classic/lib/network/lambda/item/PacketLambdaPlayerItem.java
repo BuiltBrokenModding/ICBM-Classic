@@ -3,6 +3,7 @@ package icbm.classic.lib.network.lambda.item;
 import icbm.classic.ICBMClassic;
 import icbm.classic.lib.network.lambda.PacketCodex;
 import icbm.classic.lib.network.lambda.PacketCodexReg;
+import icbm.classic.lib.network.netty.PacketDispatcher;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import net.minecraft.client.Minecraft;
@@ -15,7 +16,6 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.fml.network.NetworkEvent;
 
 import java.util.List;
-import java.util.Objects;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 
@@ -76,23 +76,7 @@ public class PacketLambdaPlayerItem {
     }
 
     public static void handle(PacketLambdaPlayerItem packet, Supplier<NetworkEvent.Context> contextSupplier) {
-        final NetworkEvent.Context context = contextSupplier.get();
-        switch (context.getDirection()) {
-            case PLAY_TO_CLIENT:
-                context.enqueueWork(packet::handleClientSide);
-                context.setPacketHandled(true);
-                break;
-            case PLAY_TO_SERVER:
-                if (context.getSender() != null) {
-                    context.enqueueWork(() -> packet.handleServerSide(Objects.requireNonNull(contextSupplier.get().getSender())));
-                    context.setPacketHandled(true);
-                } else {
-                    ICBMClassic.logger().error("Received packet with no sender.\n\tContext: {} \n\tPacket: {}", context, packet);
-                }
-                break;
-            default:
-                throw new IllegalStateException("Unexpected value: " + contextSupplier.get().getDirection());
-        }
+        PacketDispatcher.handle(contextSupplier, packet::handleClientSide, packet::handleServerSide);
     }
 
     @OnlyIn(Dist.CLIENT)

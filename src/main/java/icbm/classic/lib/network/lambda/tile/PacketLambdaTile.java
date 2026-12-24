@@ -4,8 +4,8 @@ import icbm.classic.ICBMClassic;
 import icbm.classic.lib.network.PacketEvents;
 import icbm.classic.lib.network.lambda.PacketCodex;
 import icbm.classic.lib.network.lambda.PacketCodexReg;
+import icbm.classic.lib.network.netty.PacketDispatcher;
 import icbm.classic.lib.tracker.EventTrackerHelpers;
-import io.netty.buffer.ByteBuf;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import net.minecraft.client.Minecraft;
@@ -21,7 +21,6 @@ import net.minecraftforge.fml.DeferredWorkQueue;
 import net.minecraftforge.fml.network.NetworkEvent;
 
 import java.util.List;
-import java.util.Objects;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 
@@ -32,7 +31,7 @@ public class PacketLambdaTile<TARGET> {
     private PacketCodex codex;
     private Integer dimensionId;
     private BlockPos pos;
-    private List<Consumer<ByteBuf>> writers;
+    private List<Consumer<PacketBuffer>> writers;
     private List<Consumer<TARGET>> setters;
 
     public PacketLambdaTile(PacketCodexTile codex, TileEntity tile, TARGET target) {
@@ -81,24 +80,7 @@ public class PacketLambdaTile<TARGET> {
     }
 
     public static void handle(PacketLambdaTile packet, Supplier<NetworkEvent.Context> contextSupplier) {
-        final NetworkEvent.Context context = contextSupplier.get();
-        switch (context.getDirection()) {
-            case PLAY_TO_CLIENT:
-                contextSupplier.get().enqueueWork(packet::handleClientSide);
-                context.setPacketHandled(true);
-                break;
-            case PLAY_TO_SERVER:
-                if(context.getSender() != null) {
-                    contextSupplier.get().enqueueWork(() -> packet.handleServerSide(context.getSender()));
-                    context.setPacketHandled(true);
-                }
-                else {
-                    ICBMClassic.logger().error("Received packet with no sender.\n\tContext: {} \n\tPacket: {}", context, packet);
-                }
-                break;
-            default:
-                throw new IllegalStateException("Unexpected value: " + contextSupplier.get().getDirection());
-        }
+        PacketDispatcher.handle(contextSupplier, packet::handleClientSide, packet::handleServerSide);
     }
 
     @OnlyIn(Dist.CLIENT)

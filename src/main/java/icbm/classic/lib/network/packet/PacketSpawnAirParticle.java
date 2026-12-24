@@ -1,6 +1,7 @@
 package icbm.classic.lib.network.packet;
 
 import icbm.classic.ICBMClassic;
+import icbm.classic.lib.network.netty.PacketDispatcher;
 import icbm.classic.lib.network.netty.PacketManager;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -70,16 +71,12 @@ public class PacketSpawnAirParticle {
     }
 
     public void handle(Supplier<NetworkEvent.Context> contextSupplier) {
-        final NetworkEvent.Context context = contextSupplier.get();
-        if (context.getDirection().getReceptionSide().isClient()) {
-            context.setPacketHandled(true);
+        PacketDispatcher.handle(contextSupplier, () -> {
             ICBMClassic.proxy.spawnAirParticle(Minecraft.getInstance().world,
                 this.posX, this.posY, this.posZ, this.v, this.v1, this.v2,
                 this.red, this.green, this.blue, this.scale, this.ticksToLive
             );
-        } else {
-            ICBMClassic.logger().warn(String.format("Received %s packet serverside when we expected it clientside instead", this.getClass()));
-        }
+        }, null);
     }
 
     public static void sendToAllClientsInWorld(World world, double x, double y, double z, double v, double v1, double v2,

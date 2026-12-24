@@ -5,11 +5,10 @@ import icbm.classic.api.caps.IGPSData;
 import icbm.classic.api.events.RadarGunTraceEvent;
 import icbm.classic.lib.LanguageUtility;
 import icbm.classic.lib.capability.gps.CapabilityGPSData;
-import icbm.classic.lib.network.IPacket;
-import icbm.classic.lib.network.IPacketIDReceiver;
+import icbm.classic.lib.network.netty.PacketManager;
+import icbm.classic.lib.network.packet.PacketRadarGunTrace;
 import icbm.classic.prefab.item.ItemBase;
 import icbm.classic.prefab.item.ItemStackCapProvider;
-import io.netty.buffer.ByteBuf;
 import net.minecraft.client.util.ITooltipFlag;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
@@ -27,7 +26,6 @@ import net.minecraft.util.text.ITextComponent;
 import net.minecraft.util.text.TranslationTextComponent;
 import net.minecraft.world.World;
 import net.minecraft.world.dimension.DimensionType;
-import net.minecraft.world.server.ServerWorld;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.common.MinecraftForge;
@@ -40,7 +38,7 @@ import java.util.Optional;
 /**
  * Created by Dark(DarkGuardsman, Robin) on 6/13/2016.
  */
-public class ItemRadarGun extends ItemBase implements IPacketIDReceiver {
+public class ItemRadarGun extends ItemBase {
     public static final double MAX_RANGE = 200; //TODO config
 
     public ItemRadarGun(Properties p_i48487_1_) {
@@ -145,19 +143,7 @@ public class ItemRadarGun extends ItemBase implements IPacketIDReceiver {
     }
 
     public void sendToServer(PlayerEntity player, Hand hand, Vec3d hit) {
-        // TODO ICBMClassic.packetHandler.sendToServer(new PacketPlayerItem(player).addData(hand == Hand.MAIN_HAND).addData(hit));
-    }
-
-    @Override
-    public boolean read(ByteBuf buf, int id, PlayerEntity player, IPacket packet) {
-        final Hand hand = buf.readBoolean() ? Hand.MAIN_HAND : Hand.OFF_HAND;
-        final Vec3d pos = new Vec3d(buf.readDouble(), buf.readDouble(), buf.readDouble());
-        if (player.world instanceof ServerWorld) {
-            ((ServerWorld) player.world).getServer().execute(() -> {
-                onGpsData(pos, player, player.getHeldItem(hand));
-            });
-        }
-        return true;
+        PacketManager.sendToServer(new PacketRadarGunTrace(hand, hit));
     }
 
     public boolean onGpsData(final Vec3d posIn, PlayerEntity player, ItemStack stack) {

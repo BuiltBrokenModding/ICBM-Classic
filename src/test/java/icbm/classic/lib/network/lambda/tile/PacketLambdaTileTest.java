@@ -1,204 +1,77 @@
 package icbm.classic.lib.network.lambda.tile;
 
-/*import com.builtbroken.mc.testing.junit.TestManager;
-import com.builtbroken.mc.testing.junit.world.FakeWorldServer;
-import com.google.common.collect.Lists;
-import icbm.classic.TileEntityFakeData;
 import icbm.classic.lib.network.lambda.PacketCodexReg;
-import io.netty.buffer.ByteBufUtil;
 import io.netty.buffer.Unpooled;
-import io.netty.channel.ChannelHandlerContext;
-import net.minecraft.client.Minecraft;
-import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.network.PacketBuffer;
+import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.BlockPos;
-import org.junit.jupiter.api.*;
-import org.mockito.InOrder;
-import org.mockito.Mockito;*/
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class PacketLambdaTileTest {
 
-   /* static ResourceLocation PARENT = new ResourceLocation("test", "packet");
-
-    static TestManager testManager = new TestManager("packet.tile", Assertions::fail).withWorldWrapper(Mockito::spy);
-
-    final FakeWorldServer world = testManager.getWorld(0);
-    final TileEntityFakeData tile = Mockito.spy(TileEntityFakeData.class);
-
-    public static final PacketCodexTile<TileEntityFakeData, TileEntityFakeData> CODEX =
-        (PacketCodexTile<TileEntityFakeData, TileEntityFakeData>) new PacketCodexTile<TileEntityFakeData, TileEntityFakeData>(PARENT, "target")
-            .fromClient()
-            .nodeInt(TileEntityFakeData::getField1, TileEntityFakeData::setField1)
-            .nodeFloat(TileEntityFakeData::getField2, TileEntityFakeData::setField2)
-            .nodeString(TileEntityFakeData::getField3, TileEntityFakeData::setField3)
-            .onFinished((r, t, p) -> t.wasRead(true));
-    ;
+    private static final PacketCodexTile<TileEntity, Payload> CODEX = createCodex();
 
     @BeforeAll
-    public static void beforeAllTests() {
-        PacketCodexReg.register(new PacketCodexTile<>(PARENT, "fake1"));
-        PacketCodexReg.register(new PacketCodexTile<>(PARENT, "fake2"));
+    static void registerCodex() {
         PacketCodexReg.register(CODEX);
     }
 
-
-    @AfterAll
-    public static void afterAllTests() {
-        testManager.tearDownTest();
-    }
-
-    @BeforeEach
-    public void beforeEachTest() {
-        tile.setPos(new BlockPos(100, 105, 6789));
-        tile.setWorld(world);
-    }
-
-    @AfterEach
-    public void afterEachTest() {
-        testManager.cleanupBetweenTests();
-    }
-
     @Test
-    @DisplayName("Verify we can build a packet and copy data from the target")
-    void buildPacket() {
-        final PacketLambdaTile packet = new PacketLambdaTile(CODEX, tile, tile);
-
-        Assertions.assertEquals(0, packet.getDimensionId());
-        Assertions.assertEquals(100, packet.getPos().getX());
-        Assertions.assertEquals(105, packet.getPos().getY());
-        Assertions.assertEquals(6789, packet.getPos().getZ());
-        Assertions.assertEquals(3, packet.getWriters().size());
-    }
-
-    @Test
-    @DisplayName("Verify we encode data in the correct order and with values")
-    void encode() {
-
-        // Setup tile data
-        tile.setField1(567);
-        tile.setField2(5.61f);
-        tile.setField3("test5");
-
-        //Setup packet
-        final PacketLambdaTile packet = new PacketLambdaTile(CODEX, tile, tile);
-        final ChannelHandlerContext ctx = Mockito.mock(ChannelHandlerContext.class);
-        final PacketBuffer buffer = Mockito.spy(new PacketBuffer(Unpooled.buffer()));
-
-        // run encoding
-        packet.encodeInto(ctx, buffer);
-
-        // Validate order of encoding
-        final InOrder inOrder = Mockito.inOrder(buffer);
-        inOrder.verify(buffer).writeInt(2);
-        inOrder.verify(buffer).writeInt(0);
-        inOrder.verify(buffer).writeInt(100);
-        inOrder.verify(buffer).writeInt(105);
-        inOrder.verify(buffer).writeInt(6789);
-        inOrder.verify(buffer).writeInt(567);
-        inOrder.verify(buffer).writeFloat(5.61f);
-        inOrder.verify(buffer).writeBytes((byte[]) Mockito.any());
-    }
-
-    @Test
-    @DisplayName("Verify we decode data in the correct order and with values")
-    void decode() {
-
-        //Setup packet
-        final PacketLambdaTile packet = new PacketLambdaTile();
-        final ChannelHandlerContext ctx = Mockito.mock(ChannelHandlerContext.class);
-
-        // encode to buffer
-        final PacketBuffer buffer = Mockito.spy(new PacketBuffer(Unpooled.buffer()));
-        buffer.writeInt(2);
-        buffer.writeInt(0);
-        buffer.writeInt(100);
-        buffer.writeInt(105);
-        buffer.writeInt(6789);
-        buffer.writeInt(567);
-        buffer.writeFloat(5.61f);
-        ByteBufUtil.writeUtf8(buffer, "tree");
-
-        // run encoding
-        packet.decodeInto(ctx, Unpooled.wrappedBuffer(buffer.array()));
-
-        // Validate
-        Assertions.assertEquals(2, packet.getCodex().getId());
-        Assertions.assertEquals(0, packet.getDimensionId());
-        Assertions.assertEquals(100, packet.getPos().getX());
-        Assertions.assertEquals(105, packet.getPos().getY());
-        Assertions.assertEquals(6789, packet.getPos().getZ());
-        Assertions.assertEquals(3, packet.getSetters().size());
-    }
-
-    @Test
-    @DisplayName("Verify we handle client side")
-    void handleClient() {
-        //Setup packet
-        final PacketLambdaTile<TileEntityFakeData> packet = new PacketLambdaTile<TileEntityFakeData>();
-        final BlockPos pos = new BlockPos(567, 345, 123);
+    void encodeAndDecodePreservesTileLocationAndUpdates() {
+        final Payload source = new Payload();
+        source.setRange(200);
+        source.setChannel("legacy-radio-channel");
+        final PacketLambdaTile<Payload> packet = new PacketLambdaTile<>();
         packet.setCodex(CODEX);
-        packet.setDimensionId(0);
-        packet.setPos(pos);
-        packet.setSetters(Lists.newArrayList(
-            (tile) -> tile.setField1(999),
-            (tile) -> tile.setField2(3.57f),
-            (tile) -> tile.setField3("cat")
-        ));
+        packet.setDimensionId(-1);
+        packet.setPos(new BlockPos(100, 64, -25));
+        packet.setWriters(CODEX.encodeAsWriters(source));
+        final PacketBuffer buffer = new PacketBuffer(Unpooled.buffer());
 
-        final PlayerEntity player = testManager.getPlayer();
+        packet.encode(buffer);
 
-        final Minecraft minecraft = Mockito.mock(Minecraft.class);
-        Mockito.when(minecraft.addScheduledTask((Runnable) Mockito.any())).then((answer) -> {
-            ((Runnable) answer.getArgument(0)).run();
-            return null;
-        });
-
-        Mockito.when(world.getTileEntity(pos)).thenReturn(tile);
-        Mockito.doReturn(true).when(world).isBlockLoaded(pos);
-
-        // Invoke
-        packet.handleClientSide(minecraft, player);
-
-        // Verification
-        Assertions.assertEquals(999, tile.getField1());
-        Assertions.assertEquals(3.57f, tile.getField2());
-        Assertions.assertEquals("cat", tile.getField3());
-        Assertions.assertTrue(tile.wasRead());
+        final PacketLambdaTile<Payload> decoded = PacketLambdaTile.decode(buffer);
+        final Payload target = new Payload();
+        decoded.getSetters().forEach(setter -> setter.accept(target));
+        assertEquals(-1, decoded.getDimensionId());
+        assertEquals(new BlockPos(100, 64, -25), decoded.getPos());
+        assertEquals(200, target.getRange());
+        assertEquals("legacy-radio-channel", target.getChannel());
     }
 
-    @Test
-    @DisplayName("Verify we handle server side")
-    void handleServer() {
-        //Setup packet
-        final PacketLambdaTile<TileEntityFakeData> packet = new PacketLambdaTile<TileEntityFakeData>();
-        final BlockPos pos = new BlockPos(567, 345, 123);
-        packet.setCodex(CODEX);
-        packet.setDimensionId(0);
-        packet.setPos(pos);
-        packet.setSetters(Lists.newArrayList(
-            (tile) -> tile.setField1(999),
-            (tile) -> tile.setField2(3.57f),
-            (tile) -> tile.setField3("cat")
-        ));
+    private static PacketCodexTile<TileEntity, Payload> createCodex() {
+        final PacketCodexTile<TileEntity, Payload> codex = new PacketCodexTile<>(
+            new ResourceLocation("icbm_test", "packet"),
+            new ResourceLocation("icbm_test", "tile_data"),
+            tile -> new Payload()
+        );
+        codex.nodeInt(Payload::getRange, Payload::setRange);
+        codex.nodeString(Payload::getChannel, Payload::setChannel);
+        return codex;
+    }
 
-        final PlayerEntity player = testManager.getPlayer();
+    private static class Payload {
+        private int range;
+        private String channel;
 
-        Mockito.doAnswer((answer) -> {
-            ((Runnable) answer.getArgument(0)).run();
-            return null;
-        }).when(world).addScheduledTask((Runnable) Mockito.any());
+        int getRange() {
+            return range;
+        }
 
-        Mockito.when(world.getTileEntity(pos)).thenReturn(tile);
-        Mockito.doReturn(true).when(world).isBlockLoaded(pos);
+        void setRange(int range) {
+            this.range = range;
+        }
 
-        // Invoke
-        packet.handleServerSide(player);
+        String getChannel() {
+            return channel;
+        }
 
-        // Verification
-        Assertions.assertEquals(999, tile.getField1());
-        Assertions.assertEquals(3.57f, tile.getField2());
-        Assertions.assertEquals("cat", tile.getField3());
-        Assertions.assertTrue(tile.wasRead());
-    }*/
+        void setChannel(String channel) {
+            this.channel = channel;
+        }
+    }
 }
