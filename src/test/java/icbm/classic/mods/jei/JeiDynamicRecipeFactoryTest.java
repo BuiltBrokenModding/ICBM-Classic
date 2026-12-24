@@ -4,6 +4,7 @@ import mezz.jei.api.constants.VanillaTypes;
 import mezz.jei.api.gui.IRecipeLayout;
 import mezz.jei.api.gui.ingredient.IGuiItemStackGroup;
 import mezz.jei.api.ingredients.IIngredients;
+import mezz.jei.api.recipe.IFocus;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
@@ -90,6 +91,39 @@ public class JeiDynamicRecipeFactoryTest {
         Mockito.verify(layout).setShapeless();
     }
 
+    @SuppressWarnings("unchecked")
+    @Test
+    public void focusedOutputShowsOnlyItsMatchingPayloadAndOutput() {
+        ItemStack base = new ItemStack(Items.CHEST);
+        List<ItemStack> payloads = Arrays.asList(new ItemStack(Items.OAK_PLANKS), new ItemStack(Items.BIRCH_PLANKS));
+        List<ItemStack> outputs = Arrays.asList(createLoadedCarrier("oak_planks"), createLoadedCarrier("birch_planks"));
+        DynamicCraftingRecipe recipe = JeiDynamicRecipeFactory.create(
+            new ResourceLocation("icbm", "jei/focused_output"),
+            base,
+            payloads,
+            outputs,
+            JeiDynamicRecipeFactoryTest::getItemKey,
+            stack -> stack.getTag().getString("cargo")
+        );
+        IRecipeLayout layout = Mockito.mock(IRecipeLayout.class);
+        IGuiItemStackGroup slots = Mockito.mock(IGuiItemStackGroup.class);
+        IFocus focus = Mockito.mock(IFocus.class);
+        Mockito.when(layout.getItemStacks()).thenReturn(slots);
+        Mockito.when(layout.getFocus()).thenReturn(focus);
+        Mockito.when(focus.getValue()).thenReturn(outputs.get(1));
+        Mockito.when(focus.getMode()).thenReturn(IFocus.Mode.OUTPUT);
+
+        new DynamicCraftingRecipeExtension(recipe).setRecipe(layout, Mockito.mock(IIngredients.class));
+
+        ArgumentCaptor<List<ItemStack>> payloadSlot = ArgumentCaptor.forClass(List.class);
+        ArgumentCaptor<List<ItemStack>> outputSlot = ArgumentCaptor.forClass(List.class);
+        Mockito.verify(slots).set(Mockito.eq(2), payloadSlot.capture());
+        Mockito.verify(slots).set(Mockito.eq(0), outputSlot.capture());
+        assertItems(payloadSlot.getValue(), Items.BIRCH_PLANKS);
+        assertItems(outputSlot.getValue(), Items.CHEST);
+        Assertions.assertEquals("birch_planks", outputSlot.getValue().get(0).getTag().getString("cargo"));
+    }
+
     @Test
     public void rejectsPayloadAndOutputOptionsThatAreNotPaired() {
         Assertions.assertThrows(IllegalArgumentException.class, () -> JeiDynamicRecipeFactory.create(
@@ -105,5 +139,15 @@ public class JeiDynamicRecipeFactoryTest {
         for (int index = 0; index < expected.length; index++) {
             Assertions.assertEquals(expected[index], stacks.get(index).getItem());
         }
+    }
+
+    private static ItemStack createLoadedCarrier(String cargo) {
+        ItemStack stack = new ItemStack(Items.CHEST);
+        stack.getOrCreateTag().putString("cargo", cargo);
+        return stack;
+    }
+
+    private static String getItemKey(ItemStack stack) {
+        return stack.getItem().getRegistryName().toString() + "|" + stack.getDamage();
     }
 }

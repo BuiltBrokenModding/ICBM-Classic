@@ -31,6 +31,7 @@ import net.minecraft.util.ResourceLocation;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.function.Function;
 
 @JeiPlugin
 public class JEIProxy implements IModPlugin {
@@ -93,9 +94,30 @@ public class JEIProxy implements IModPlugin {
             }
         }
 
-        addRecipe(recipes, "balloon_cargo", ItemReg.BALLON.get(), balloonPayloads, balloonOutputs);
-        addRecipe(recipes, "parachute_cargo", ItemReg.PARACHUTE.get(), parachutePayloads, parachuteOutputs);
-        addRecipe(recipes, "cluster_missile_cargo", ItemReg.MISSILE_CLUSTER.get(), clusterPayloads, clusterOutputs);
+        addRecipe(
+            recipes,
+            "balloon_cargo",
+            ItemReg.BALLON.get(),
+            balloonPayloads,
+            balloonOutputs,
+            this::getCargoItemKey
+        );
+        addRecipe(
+            recipes,
+            "parachute_cargo",
+            ItemReg.PARACHUTE.get(),
+            parachutePayloads,
+            parachuteOutputs,
+            this::getCargoItemKey
+        );
+        addRecipe(
+            recipes,
+            "cluster_missile_cargo",
+            ItemReg.MISSILE_CLUSTER.get(),
+            clusterPayloads,
+            clusterOutputs,
+            this::getClusterItemKey
+        );
         registry.addRecipes(recipes, VanillaRecipeCategoryUid.CRAFTING);
     }
 
@@ -139,6 +161,16 @@ public class JEIProxy implements IModPlugin {
         return subtypeManager == null ? null : subtypeManager.getSubtypeInfo(stack);
     }
 
+    private String getPayloadKey(ItemStack stack) {
+        ResourceLocation itemId = stack.getItem().getRegistryName();
+        String itemKey = itemId == null ? stack.getItem().toString() : itemId.toString();
+        String subtype = getSubtypeInfo(stack);
+        if (subtype == null || subtype.isEmpty()) {
+            subtype = Integer.toString(stack.getDamage());
+        }
+        return itemKey + "|" + subtype;
+    }
+
     private void addCargoOption(List<ItemStack> payloads, List<ItemStack> outputs, Item carrier, ItemStack cargo) {
         addOption(payloads, outputs, cargo, RecipeCargoData.createCraftingResult(new ItemStack(carrier), cargo));
     }
@@ -150,10 +182,17 @@ public class JEIProxy implements IModPlugin {
         }
     }
 
-    private void addRecipe(List<DynamicCraftingRecipe> recipes, String recipePath, Item baseItem, List<ItemStack> payloads, List<ItemStack> outputs) {
+    private void addRecipe(
+        List<DynamicCraftingRecipe> recipes,
+        String recipePath,
+        Item baseItem,
+        List<ItemStack> payloads,
+        List<ItemStack> outputs,
+        Function<ItemStack, String> outputKey
+    ) {
         if (!payloads.isEmpty()) {
             ResourceLocation id = new ResourceLocation(ICBMConstants.DOMAIN, "jei/" + recipePath);
-            recipes.add(JeiDynamicRecipeFactory.create(id, new ItemStack(baseItem), payloads, outputs));
+            recipes.add(JeiDynamicRecipeFactory.create(id, new ItemStack(baseItem), payloads, outputs, this::getPayloadKey, outputKey));
         }
     }
 

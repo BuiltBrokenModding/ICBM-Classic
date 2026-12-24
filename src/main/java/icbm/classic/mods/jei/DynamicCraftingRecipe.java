@@ -9,18 +9,30 @@ import net.minecraft.util.ResourceLocation;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.function.Function;
 
 final class DynamicCraftingRecipe extends ShapelessRecipe {
 
     private final ItemStack base;
     private final List<ItemStack> payloadOptions;
     private final List<ItemStack> outputOptions;
+    private final Function<ItemStack, String> payloadKey;
+    private final Function<ItemStack, String> outputKey;
 
-    DynamicCraftingRecipe(ResourceLocation id, ItemStack base, List<ItemStack> payloadOptions, List<ItemStack> outputOptions) {
+    DynamicCraftingRecipe(
+        ResourceLocation id,
+        ItemStack base,
+        List<ItemStack> payloadOptions,
+        List<ItemStack> outputOptions,
+        Function<ItemStack, String> payloadKey,
+        Function<ItemStack, String> outputKey
+    ) {
         super(id, "", outputOptions.get(0), createIngredients(base, payloadOptions));
         this.base = base.copy();
         this.payloadOptions = copyStacks(payloadOptions);
         this.outputOptions = copyStacks(outputOptions);
+        this.payloadKey = payloadKey;
+        this.outputKey = outputKey;
     }
 
     ItemStack getBase() {
@@ -35,6 +47,15 @@ final class DynamicCraftingRecipe extends ShapelessRecipe {
         return copyStacks(outputOptions);
     }
 
+    int findPayloadOption(ItemStack stack) {
+        return findOption(stack, payloadOptions, payloadKey);
+    }
+
+    int findOutputOption(ItemStack stack) {
+        return findOption(stack, outputOptions, outputKey);
+    }
+
+
     private static NonNullList<Ingredient> createIngredients(ItemStack base, List<ItemStack> payloadOptions) {
         NonNullList<Ingredient> ingredients = NonNullList.create();
         ingredients.add(Ingredient.fromStacks(base));
@@ -48,5 +69,21 @@ final class DynamicCraftingRecipe extends ShapelessRecipe {
             copies.add(stack.copy());
         }
         return Collections.unmodifiableList(copies);
+    }
+
+    private static int findOption(ItemStack target, List<ItemStack> options, Function<ItemStack, String> key) {
+        if (target == null || target.isEmpty()) {
+            return -1;
+        }
+        String targetKey = key.apply(target);
+        if (targetKey == null) {
+            return -1;
+        }
+        for (int index = 0; index < options.size(); index++) {
+            if (targetKey.equals(key.apply(options.get(index)))) {
+                return index;
+            }
+        }
+        return -1;
     }
 }
