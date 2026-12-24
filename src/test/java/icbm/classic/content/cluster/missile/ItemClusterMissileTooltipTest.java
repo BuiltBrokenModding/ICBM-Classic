@@ -35,4 +35,14 @@ public class ItemClusterMissileTooltipTest {
 
         Assertions.assertFalse(lines.isEmpty());
     }
+
+    @Test
+    public void clusterWithoutMissileCapabilityDoesNotCrashTooltip() {
+        ItemClusterMissile item = new ItemClusterMissile(new Item.Properties());
+        List<ITextComponent> lines = new ArrayList<>();
+
+        Assertions.assertDoesNotThrow(() -> item.addInformation(
+            new ItemStack(Items.ARROW), null, lines, ITooltipFlag.TooltipFlags.NORMAL
+        ));
+    }
 }

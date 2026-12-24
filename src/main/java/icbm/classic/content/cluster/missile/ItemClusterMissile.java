@@ -1,6 +1,7 @@
 package icbm.classic.content.cluster.missile;
 
 import icbm.classic.api.ICBMClassicAPI;
+import icbm.classic.api.missiles.ICapabilityMissileStack;
 import icbm.classic.api.missiles.projectile.IProjectileStack;
 import icbm.classic.content.cargo.parachute.ParachuteProjectileData;
 import icbm.classic.content.reg.EntityReg;
@@ -21,6 +22,7 @@ import net.minecraft.util.text.TranslationTextComponent;
 import net.minecraft.world.World;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
+import net.minecraftforge.common.util.LazyOptional;
 
 import javax.annotation.Nullable;
 import java.util.HashMap;
@@ -80,7 +82,12 @@ public class ItemClusterMissile extends ItemBase {
     public void addInformation(ItemStack stack, @Nullable World worldIn, List<ITextComponent> list, ITooltipFlag flagIn) {
         super.addInformation(stack, worldIn, list, flagIn);
 
-        CapabilityClusterMissileStack cap = (CapabilityClusterMissileStack) stack.getCapability(ICBMClassicAPI.MISSILE_STACK_CAPABILITY).orElseThrow(IllegalStateException::new);
+        final LazyOptional<ICapabilityMissileStack> missileStack = stack.getCapability(ICBMClassicAPI.MISSILE_STACK_CAPABILITY, null);
+        if (!missileStack.isPresent() || !(missileStack.orElseThrow(IllegalStateException::new) instanceof CapabilityClusterMissileStack)) {
+            return;
+        }
+
+        CapabilityClusterMissileStack cap = (CapabilityClusterMissileStack) missileStack.orElseThrow(IllegalStateException::new);
 
         if (!cap.getActionDataCluster().getClusterSpawnEntries().isEmpty()) {
             LanguageUtility.outputComponents(new TranslationTextComponent("projectile.icbmclassic:holder.held.multiple"), list::add);

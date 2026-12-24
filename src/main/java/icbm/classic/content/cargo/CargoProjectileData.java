@@ -68,6 +68,11 @@ public abstract class CargoProjectileData<T extends IBuildableObject, ENTITY ext
     }
 
     @Override
+    public String getTranslationKey() {
+        return String.format("projectile.%s.%s", getRegistryKey().getNamespace(), getRegistryKey().getPath());
+    }
+
+    @Override
     public ITextComponent getTooltip() {
         return new TranslationTextComponent(getTranslationKey() + ".info." + parachuteMode.name().toLowerCase());
     }
