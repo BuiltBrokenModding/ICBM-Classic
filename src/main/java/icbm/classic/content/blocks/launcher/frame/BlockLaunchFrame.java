@@ -2,6 +2,7 @@ package icbm.classic.content.blocks.launcher.frame;
 
 import icbm.classic.content.blocks.launcher.network.ILauncherComponent;
 import icbm.classic.content.blocks.launcher.network.LauncherNetwork;
+import icbm.classic.content.blocks.launcher.screen.BlockLaunchScreen;
 import icbm.classic.content.reg.TileReg;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockRenderType;
@@ -63,7 +64,8 @@ public class BlockLaunchFrame extends Block {
 
     private BlockState stateForNeighbors(BlockState state, IBlockReader worldIn, BlockPos pos) {
         final boolean hasFrameAbove = worldIn.getBlockState(pos.up()).getBlock() instanceof BlockLaunchFrame;
-        final boolean hasFrameBelow = worldIn.getBlockState(pos.down()).getBlock() instanceof BlockLaunchFrame;
+        final Block below = worldIn.getBlockState(pos.down()).getBlock();
+        final boolean hasFrameBelow = below instanceof BlockLaunchFrame || below instanceof BlockLaunchScreen;
         final FrameSection section = !hasFrameBelow ? FrameSection.BASE : hasFrameAbove ? FrameSection.MIDDLE : FrameSection.TOP;
         return state.with(SECTION, section);
     }
@@ -96,6 +98,11 @@ public class BlockLaunchFrame extends Block {
     @Deprecated
     public boolean isOpaqueCube(BlockState state) {
         return false;
+    }
+
+    @Override
+    public int getOpacity(BlockState state, IBlockReader worldIn, BlockPos pos) {
+        return 0;
     }
 
     @Override

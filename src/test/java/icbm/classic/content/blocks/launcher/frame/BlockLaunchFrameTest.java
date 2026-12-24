@@ -2,6 +2,7 @@ package icbm.classic.content.blocks.launcher.frame;
 
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import icbm.classic.content.blocks.launcher.screen.BlockLaunchScreen;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
@@ -37,6 +38,25 @@ public class BlockLaunchFrameTest {
         Assertions.assertEquals(FrameSection.BASE, stateForNeighbors(true, false).get(BlockLaunchFrame.SECTION));
         Assertions.assertEquals(FrameSection.MIDDLE, stateForNeighbors(true, true).get(BlockLaunchFrame.SECTION));
         Assertions.assertEquals(FrameSection.TOP, stateForNeighbors(false, true).get(BlockLaunchFrame.SECTION));
+    }
+
+    @Test
+    public void launcherScreenBelowFrameCountsTowardItsSection() {
+        BlockLaunchFrame frame = new BlockLaunchFrame(Block.Properties.create(Material.IRON));
+        BlockLaunchScreen screen = new BlockLaunchScreen(Block.Properties.create(Material.IRON));
+        BlockPos pos = new BlockPos(0, 0, 0);
+        BlockState frameState = frame.getDefaultState();
+        BlockState screenState = screen.getDefaultState();
+
+        IBlockReader worldWithFrameAbove = mock(IBlockReader.class);
+        when(worldWithFrameAbove.getBlockState(pos.up())).thenReturn(frameState);
+        when(worldWithFrameAbove.getBlockState(pos.down())).thenReturn(screenState);
+        Assertions.assertEquals(FrameSection.MIDDLE, frame.getExtendedState(frameState, worldWithFrameAbove, pos).get(BlockLaunchFrame.SECTION));
+
+        IBlockReader worldWithoutFrameAbove = mock(IBlockReader.class);
+        when(worldWithoutFrameAbove.getBlockState(pos.up())).thenReturn(Blocks.AIR.getDefaultState());
+        when(worldWithoutFrameAbove.getBlockState(pos.down())).thenReturn(screenState);
+        Assertions.assertEquals(FrameSection.TOP, frame.getExtendedState(frameState, worldWithoutFrameAbove, pos).get(BlockLaunchFrame.SECTION));
     }
 
     @Test
