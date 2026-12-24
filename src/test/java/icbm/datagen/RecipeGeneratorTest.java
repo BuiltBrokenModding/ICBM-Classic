@@ -39,12 +39,13 @@ public class RecipeGeneratorTest {
     @Test
     public void generatesRecipesForRegisteredExplosiveMissiles() throws Exception {
         for (String suffix : EXPLOSIVE_SUFFIXES) {
-            JsonObject recipe = assertRecipe("missile_explosive_" + suffix, "f", "minecraft:flint_and_steel", suffix);
+            JsonObject recipe = getRecipe("missile_explosive_" + suffix);
+            Assertions.assertEquals("icbm:missile_explosive_" + suffix, recipe.getAsJsonObject("result").get("item").getAsString());
+            assertPattern(recipe, "mx");
             JsonObject keys = recipe.getAsJsonObject("key");
-            assertIngredientAlternative(keys, "i", "tag", "forge:ingots/steel");
-            assertIngredientAlternative(keys, "i", "item", "icbm:ingot_steel");
-            assertIngredientAlternative(keys, "c", "tag", "forge:circuits/basic");
-            assertIngredientAlternative(keys, "c", "item", "icbm:circuit_basic");
+            Assertions.assertEquals(2, keys.size());
+            assertIngredientAlternative(keys, "m", "item", "icbm:missile_module");
+            assertIngredientAlternative(keys, "x", "item", "icbm:explosive_" + suffix);
         }
     }
 

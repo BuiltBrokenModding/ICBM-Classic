@@ -6,7 +6,17 @@
     ]
   },
   "criteria": {
-    "item": {
+    "module": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "icbm:missile_module"
+          }
+        ]
+      }
+    },
+    "explosive": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
         "items": [
@@ -25,7 +35,8 @@
   },
   "requirements": [
     [
-      "item",
+      "module",
+      "explosive",
       "has_the_recipe"
     ]
   ]

@@ -771,14 +771,11 @@ public class RecipeGenerator extends RecipeProvider {
 
     private void addMissileRecipe(Consumer<IFinishedRecipe> writer, Item missile, Block explosive) {
         shaped(missile)
-            .patternLine("x i")
-            .patternLine("ici")
-            .patternLine("ifi")
+            .patternLine("mx")
+            .key('m', ItemReg.MISSILE_MODULE.get())
             .key('x', explosive)
-            .key('i', itemOrTag(INGOT_STEEL, ItemReg.INGOT_STEEL.get()))
-            .key('c', itemOrTag(CIRCUIT_BASIC, ItemReg.CIRCUIT_BASIC.get()))
-            .key('f', Items.FLINT_AND_STEEL)
-            .addCriterion("item", hasItem(explosive))
+            .addCriterion("module", hasItem(ItemReg.MISSILE_MODULE.get()))
+            .addCriterion("explosive", hasItem(explosive))
             .build(writer);
     }
 
