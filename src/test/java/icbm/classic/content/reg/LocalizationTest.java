@@ -103,6 +103,77 @@ public class LocalizationTest {
         Assertions.assertTrue(translations.has("block.icbm.emp_tower_base.gui.range"));
     }
 
+    @Test
+    public void guiLabelsHaveEnglishTranslations() throws Exception {
+        JsonObject translations;
+        try (InputStream input = getClass().getResourceAsStream("/assets/icbm/lang/en_us.json")) {
+            Assertions.assertNotNull(input, "English localization file should be on the test classpath");
+            translations = new JsonParser().parse(new InputStreamReader(input, StandardCharsets.UTF_8)).getAsJsonObject();
+        }
+
+        for (String key : new String[] {
+            "block.icbm.emp_tower_base",
+            "block.icbm.emp_tower_base.gui.title",
+            "block.icbm.emp_tower_base.gui.range",
+            "block.icbm.emp_tower_base.gui.power",
+            "block.icbm.emp_tower_base.gui.cooling",
+            "block.icbm.emp_tower_base.gui.ready",
+            "block.icbm.launcher_screen",
+            "gui.icbm.launcherbase",
+            "gui.icbm.launcherbase.lock_height",
+            "gui.icbm.launcherbase.group_id",
+            "gui.icbm.launcherbase.group_index",
+            "gui.icbm.launcherbase.firing_delay",
+            "gui.launcher.cruise",
+            "gui.launcherscreen",
+            "gui.launcherscreen.inaccuracy",
+            "gui.launcherscreen.inaccuracy.info",
+            "gui.icbm.radar",
+            "gui.icbm.radar.range",
+            "gui.icbm.radar.range.shift",
+            "gui.icbm.radar.redstone.off",
+            "gui.icbm.radar.redstone.on",
+            "gui.icbm.tooltip.radio.channel",
+            "gui.icbm.tooltip.target",
+            "gui.icbm.button.face.tooltip",
+            "gui.icbm.energy",
+            "gui.icbm.energy.withAction",
+            "gui.icbm.energy.withCost",
+            "gui.icbm.energy.withCostAndAction",
+            "gui.icbm.error.null",
+            "gui.icbm.error.format.number.int",
+            "gui.icbm.error.format.vector.3d",
+            "info.icbm.launcher.error",
+            "info.icbm.launcher.error.power",
+            "info.icbm.launcher.error.fuel",
+            "info.icbm.launcher.error.network",
+            "info.icbm.launcher.error.network.status.missing",
+            "info.icbm.launcher.error.network.launchers",
+            "info.icbm.launcher.error.missile.none",
+            "info.icbm.launcher.error.missile.invalid",
+            "info.icbm.launcher.error.missile.queued",
+            "info.icbm.launcher.error.missile.multi",
+            "info.icbm.launcher.error.missile.space",
+            "info.icbm.launcher.error.missile.spawn",
+            "info.icbm.launcher.error.group.empty",
+            "info.icbm.launcher.error.target.angle",
+            "info.icbm.launcher.error.target.max",
+            "info.icbm.launcher.error.target.min",
+            "info.icbm.launcher.error.target.none",
+            "info.icbm.launcher.status",
+            "info.icbm.launcher.status.ready",
+            "info.icbm.launcher.status.launched",
+            "info.icbm.launcher.status.canceled",
+            "info.icbm.launcher.status.firing",
+            "info.icbm.launcher.status.firing.aiming",
+            "info.icbm.launcher.status.firing.delayed",
+            "icbm:button.disable.machine"
+        }) {
+            Assertions.assertTrue(translations.has(key), "Missing GUI translation: " + key);
+            Assertions.assertFalse(translations.get(key).getAsString().trim().isEmpty(), "Blank GUI translation: " + key);
+        }
+    }
+
     private static Set<String> getBaseKeys(JsonObject translations, String prefix) {
         return translations.entrySet().stream()
             .map(Map.Entry::getKey)

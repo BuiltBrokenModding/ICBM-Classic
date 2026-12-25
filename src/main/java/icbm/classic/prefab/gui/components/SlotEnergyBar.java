@@ -20,10 +20,10 @@ public class SlotEnergyBar extends Widget implements ITickingWidget {
     private static final int ENERGY_BAR_WIDTH = 16;
     private static final int ENERGY_BAR_HEIGHT = 2;
 
-    private static final String TOOLTIP_FORMAT = "gui.icbmclassic:energy";
-    private static final String TOOLTIP_FORMAT_COST = "gui.icbmclassic:energy.withCost";
-    private static final String TOOLTIP_FORMAT_ACTION = "gui.icbmclassic:energy.withAction";
-    private static final String TOOLTIP_FORMAT_COST_ACTION = "gui.icbmclassic:energy.withCostAndAction";
+    private static final String TOOLTIP_FORMAT = "gui.icbm.energy";
+    private static final String TOOLTIP_FORMAT_COST = "gui.icbm.energy.withCost";
+    private static final String TOOLTIP_FORMAT_ACTION = "gui.icbm.energy.withAction";
+    private static final String TOOLTIP_FORMAT_COST_ACTION = "gui.icbm.energy.withCostAndAction";
 
     private final int x;
     private final int y;

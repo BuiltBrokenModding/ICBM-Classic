@@ -63,7 +63,7 @@ public class TileEMPTower extends TileMachine implements IGuiTile, IMachineInfo,
 {
     @Deprecated //TODO pull from block registry name
     public static final ResourceLocation REGISTRY_NAME = new ResourceLocation(ICBMConstants.DOMAIN, "emp_tower_base");
-    public static final ITextComponent DISPLAY_NAME = new TranslationTextComponent("block.icbm.emp_tower_base.name");
+    public static final ITextComponent DISPLAY_NAME = new TranslationTextComponent("block.icbm.emp_tower_base");
 
     public static final int ROTATION_SPEED = 15;
 

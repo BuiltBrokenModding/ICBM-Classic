@@ -60,11 +60,11 @@ public class TileRadarStation extends TileMachine implements IMachineInfo, IGuiT
     public static final ResourceLocation REGISTRY_NAME = new ResourceLocation(ICBMConstants.DOMAIN, "radar_screen");
 
 
-    public static final ITextComponent TRANSLATION_GUI_NAME = new TranslationTextComponent("gui.icbmclassic:radar.name");
-    public static final ITextComponent TRANSLATION_TOOLTIP_RANGE = new TranslationTextComponent("gui.icbmclassic:radar.range");
-    public static final ITextComponent TRANSLATION_TOOLTIP_RANGE_SHIFT = new TranslationTextComponent("gui.icbmclassic:radar.range.shift");
-    public static final ITextComponent TRANSLATION_TOOLTIP_REDSTONE_OFF = new TranslationTextComponent("gui.icbmclassic:radar.redstone.off");
-    public static final ITextComponent TRANSLATION_TOOLTIP_REDSTONE_ON = new TranslationTextComponent("gui.icbmclassic:radar.redstone.on");
+    public static final ITextComponent TRANSLATION_GUI_NAME = new TranslationTextComponent("gui.icbm.radar");
+    public static final ITextComponent TRANSLATION_TOOLTIP_RANGE = new TranslationTextComponent("gui.icbm.radar.range");
+    public static final ITextComponent TRANSLATION_TOOLTIP_RANGE_SHIFT = new TranslationTextComponent("gui.icbm.radar.range.shift");
+    public static final ITextComponent TRANSLATION_TOOLTIP_REDSTONE_OFF = new TranslationTextComponent("gui.icbm.radar.redstone.off");
+    public static final ITextComponent TRANSLATION_TOOLTIP_REDSTONE_ON = new TranslationTextComponent("gui.icbm.radar.redstone.on");
 
     public static final String NBT_DETECTION_RANGE = "detection_range"; //TODO fix name
     public static final String NBT_TRIGGER_RANGE = "safetyRadius"; //TODO fix name

@@ -21,10 +21,10 @@ class SlotEnergyBarTest {
 
     @ParameterizedTest
     @CsvSource({
-        "0, gui.icbmclassic:energy",
-        "5, gui.icbmclassic:energy.withCost",
-        "0, gui.icbmclassic:energy.withAction",
-        "5, gui.icbmclassic:energy.withCostAndAction"
+        "0, gui.icbm.energy",
+        "5, gui.icbm.energy.withCost",
+        "0, gui.icbm.energy.withAction",
+        "5, gui.icbm.energy.withCostAndAction"
     })
     void selectsTooltipVariantBasedOnConfiguredCosts(int tickingCost, String expectedKey) throws ReflectiveOperationException {
         final int actionCost = expectedKey.endsWith("withAction") || expectedKey.endsWith("withCostAndAction") ? 7 : 0;

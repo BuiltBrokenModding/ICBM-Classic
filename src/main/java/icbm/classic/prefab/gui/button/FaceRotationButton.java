@@ -12,7 +12,7 @@ import java.util.function.Supplier;
 
 public class FaceRotationButton extends GuiButtonBase<FaceRotationButton> implements ITickingWidget {
 
-    public static final ITextComponent TOOLTIP = new TranslationTextComponent("gui.icbmclassic:button.face.tooltip");
+    public static final ITextComponent TOOLTIP = new TranslationTextComponent("gui.icbm.button.face.tooltip");
 
 
     // Icon this designed to cover is 13x13

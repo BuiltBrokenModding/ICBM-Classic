@@ -79,7 +79,7 @@ public class GuiLauncherScreen extends GuiContainerBase<ContainerLaunchScreen> {
      */
     @Override
     protected void drawGuiContainerForegroundLayer(int mouseX, int mouseY) {
-        this.font.drawString("\u00a77" + LanguageUtility.getLocal("gui.launcherscreen.name"), 30, 6, 4210752);
+        this.font.drawString("\u00a77" + LanguageUtility.getLocal("gui.launcherscreen"), 30, 6, 4210752);
         this.font.drawString(LanguageUtility.getLocal("gui.launcherscreen.inaccuracy").replaceAll("%1\\$s", String.format("%.2f", this.getContainer().getHost().getLauncherInaccuracy())), 60, 32, 4210752);
 
         super.drawGuiContainerForegroundLayer(mouseX, mouseY);
