@@ -64,6 +64,24 @@ class TextInputTest {
     }
 
     @Test
+    void refreshesTextAfterAnOlderServerSnapshotArrivesBeforeTheAcceptedValue() {
+        final AtomicReference<String> source = new AtomicReference<>("initial");
+        final TextInput<String> field = TextInput.textField(fontRenderer(), 0, 0, 40, 12,
+            source::get, source::set, ignored -> { });
+        field.update();
+        field.setFocused(true);
+        field.setText("submitted");
+
+        field.setFocused(false);
+        source.set("initial");
+        field.update();
+        source.set("submitted");
+        field.update();
+
+        assertEquals("submitted", field.getText());
+    }
+
+    @Test
     void preservesDraftTextWhileFocused() {
         final TextInput<String> field = new TextInput<>(fontRenderer(), 0, 0, 40, 12);
         field.setSourceWatcher(() -> "source");

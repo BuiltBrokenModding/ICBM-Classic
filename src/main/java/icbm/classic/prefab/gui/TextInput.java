@@ -75,12 +75,10 @@ public class TextInput<Output> extends TextFieldWidget implements ITickingWidget
     @Override
     public void update() {
         if(!isFocused() && sourceWatcher != null) {
-            detectForChange();
+            final boolean sourceChanged = detectForChange();
 
-            // Handle string changes, but source didn't change... reset to source
-            //  this likely happens when user inputs data but the source didn't take it
-            //  examples of this could be numeric values greater than allowed
-            if(!Objects.equals(previousText, getText())) {
+            // Handle source changes and reset text that the source didn't accept
+            if(sourceChanged || !Objects.equals(previousText, getText())) {
                 setTextFromWatcher();
             }
         }
