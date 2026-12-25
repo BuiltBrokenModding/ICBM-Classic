@@ -45,24 +45,28 @@ public abstract class TooltipBase<GUI extends GuiContainerBase> extends Widget {
     public void renderButton(int mouseX, int mouseY, float partialTicks) {
         if (!this.isHovered()) {
             this.hoveringTicks = 0;
+            this.currentTooltip = null;
             return;
         }
         this.hoveringTicks += partialTicks;
 
         if (hoveringTicks < hoverDelay) {
+            this.currentTooltip = null;
             return;
         }
 
         this.currentTooltip = this.getTooltip();
+    }
 
+    public void renderTooltip(int mouseX, int mouseY) {
         // Render current tooltip if not empty
         final String currentTooltipText = this.currentTooltip == null ? "" : this.currentTooltip.getFormattedText();
         if (!StringUtils.isEmpty(currentTooltipText))
         {
             final List<String> lines = LanguageUtility.splitByLine(currentTooltipText);
             GuiUtils.drawHoveringText(lines,
-                mouseX - host.getGuiLeft(),
-                mouseY - host.getGuiTop(),
+                mouseX,
+                mouseY,
                 host.width,
                 host.height,
                 -1, Minecraft.getInstance().fontRenderer);

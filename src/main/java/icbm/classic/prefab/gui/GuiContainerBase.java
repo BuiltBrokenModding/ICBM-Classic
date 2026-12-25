@@ -2,6 +2,7 @@ package icbm.classic.prefab.gui;
 
 import com.mojang.blaze3d.platform.GlStateManager;
 import icbm.classic.ICBMConstants;
+import icbm.classic.prefab.gui.tooltip.TooltipBase;
 import net.minecraft.client.gui.screen.inventory.ContainerScreen;
 import net.minecraft.entity.player.PlayerInventory;
 import net.minecraft.inventory.container.Container;
@@ -20,7 +21,16 @@ public abstract class GuiContainerBase<T extends Container> extends ContainerScr
     @Override
     public void render(int mouseX, int mouseY, float partialTicks) {
         super.render(mouseX, mouseY, partialTicks);
+        renderTooltips(mouseX, mouseY);
         renderHoveredToolTip(mouseX, mouseY);
+    }
+
+    protected void renderTooltips(int mouseX, int mouseY) {
+        for (Object child : children) {
+            if (child instanceof TooltipBase) {
+                ((TooltipBase<?>) child).renderTooltip(mouseX, mouseY);
+            }
+        }
     }
 
     @Override
