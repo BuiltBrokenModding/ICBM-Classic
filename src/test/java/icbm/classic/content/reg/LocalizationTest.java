@@ -174,6 +174,54 @@ public class LocalizationTest {
         }
     }
 
+    @Test
+    public void radarGunGpsMessagesHaveEnglishTranslations() throws Exception {
+        JsonObject translations;
+        try (InputStream input = getClass().getResourceAsStream("/assets/icbm/lang/en_us.json")) {
+            Assertions.assertNotNull(input, "English localization file should be on the test classpath");
+            translations = new JsonParser().parse(new InputStreamReader(input, StandardCharsets.UTF_8)).getAsJsonObject();
+        }
+
+        for (String key : new String[] {
+            "gps.cleared",
+            "gps.pos.set",
+            "item.icbm.tool_position_laser.data.all",
+            "item.icbm.tool_position_laser.data.empty",
+            "item.icbm.tool_position_laser.data.pos",
+            "item.icbm.tool_position_laser.info",
+            "item.icbm.tool_position_laser.laser.missed"
+        }) {
+            Assertions.assertTrue(translations.has(key), "Missing radar gun translation: " + key);
+            Assertions.assertFalse(translations.get(key).getAsString().trim().isEmpty(), "Blank radar gun translation: " + key);
+        }
+    }
+
+    @Test
+    public void otherCurrentTranslationKeysHaveEnglishTranslations() throws Exception {
+        JsonObject translations;
+        try (InputStream input = getClass().getResourceAsStream("/assets/icbm/lang/en_us.json")) {
+            Assertions.assertNotNull(input, "English localization file should be on the test classpath");
+            translations = new JsonParser().parse(new InputStreamReader(input, StandardCharsets.UTF_8)).getAsJsonObject();
+        }
+
+        for (String key : new String[] {
+            "gps.error.pos.invalid.null",
+            "block.icbm.explosive_ender.pos",
+            "block.icbm.explosive_ender.world",
+            "error.icbm.projectile.throwing.interface",
+            "error.icbm.projectile.throwing.type",
+            "info.icbm.gps.set.all",
+            "info.icbm.gps.set.pos",
+            "item.icbm.launcher_held_direct.error.distance.min",
+            "item.icbm.launcher_held_direct.error.targeting",
+            "item.icbm.launcher_held_direct.error.spawning",
+            "item.icbm.launcher_held_direct.error.IMissileAiming"
+        }) {
+            Assertions.assertTrue(translations.has(key), "Missing translation used by a legacy source reference: " + key);
+            Assertions.assertFalse(translations.get(key).getAsString().trim().isEmpty(), "Blank translation used by a legacy source reference: " + key);
+        }
+    }
+
     private static Set<String> getBaseKeys(JsonObject translations, String prefix) {
         return translations.entrySet().stream()
             .map(Map.Entry::getKey)

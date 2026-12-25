@@ -27,7 +27,7 @@ public class GPSDataHelpers {
         final Vec3d position = gpsData.getPosition();
         final ResourceLocation dimensionKey = gpsData.getDimensionKey();
         if(position == null) {
-            player.sendMessage(new StringTextComponent(LanguageUtility.getLocal("chat.launcher.noTargetInTool")));
+            player.sendMessage(new StringTextComponent(LanguageUtility.getLocal("gps.error.pos.invalid.null")));
         }
         else if(setWorld && dimensionKey != null) {
             setter.accept(dimensionKey, position );
@@ -36,7 +36,7 @@ public class GPSDataHelpers {
             final String y = String.format("%.1f", position .y);
             final String z = String.format("%.1f", position .z);
 
-            player.sendMessage(new TranslationTextComponent("info.icbmclassic:gps.set.all", x, y, z, dimensionKey)); //TODO get world name
+            player.sendMessage(new TranslationTextComponent("info.icbm.gps.set.all", x, y, z, dimensionKey)); //TODO get world name
         }
         else {
             setter.accept(null, gpsData.getPosition());
@@ -44,7 +44,7 @@ public class GPSDataHelpers {
             final String x = String.format("%.1f", position .x);
             final String y = String.format("%.1f", position .y);
             final String z = String.format("%.1f", position .z);
-            player.sendMessage(new TranslationTextComponent("info.icbmclassic:gps.set.pos", x, y, z));
+            player.sendMessage(new TranslationTextComponent("info.icbm.gps.set.pos", x, y, z));
         }
         return true;
     }

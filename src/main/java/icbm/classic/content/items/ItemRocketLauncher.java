@@ -126,12 +126,12 @@ public class ItemRocketLauncher extends ItemICBMElectrical {
                                 if (rayTraceResult != null && rayTraceResult.getHitVec() != null) {
 
                                     if (fireUpDown && rayTraceResult.getHitVec().distanceTo(player.getPositionVector()) < minDistance) { //TODO customize
-                                        player.sendStatusMessage(new TranslationTextComponent("item.icbmclassic:rocketLauncher.error.distance.min", minDistance), true);
+                                        player.sendStatusMessage(new TranslationTextComponent("item.icbm.launcher_held_direct.error.distance.min", minDistance), true);
                                         return;
                                     }
                                     missile.setTargetData(new BasicTargetData(rayTraceResult.getHitVec()));
                                 } else if (fireUpDown) {
-                                    player.sendStatusMessage(new TranslationTextComponent("item.icbmclassic:rocketLauncher.error.targeting"), true);
+                                    player.sendStatusMessage(new TranslationTextComponent("item.icbm.launcher_held_direct.error.targeting"), true);
                                     return;
                                 }
 
@@ -175,10 +175,10 @@ public class ItemRocketLauncher extends ItemICBMElectrical {
                                         this.discharge(stack, ENERGY, true);
                                     }
                                 } else {
-                                    player.sendStatusMessage(new TranslationTextComponent("item.icbmclassic:rocketLauncher.error.spawning"), true);
+                                    player.sendStatusMessage(new TranslationTextComponent("item.icbm.launcher_held_direct.error.spawning"), true);
                                 }
                             } else {
-                                player.sendStatusMessage(new TranslationTextComponent("item.icbmclassic:rocketLauncher.error.IMissileAiming", inventoryStack), true);
+                                player.sendStatusMessage(new TranslationTextComponent("item.icbm.launcher_held_direct.error.IMissileAiming", inventoryStack), true);
                             }
 
                             //Exit loop to prevent firing all missiles in inventory

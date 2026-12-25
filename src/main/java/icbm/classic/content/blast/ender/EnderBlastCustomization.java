@@ -51,13 +51,13 @@ public class EnderBlastCustomization implements INBTSerializable<CompoundNBT> {
     public void collectCustomizationInformation(Consumer<String> collector) {
         if(pos != null) {
             if(posTooltip == null) {
-                posTooltip = LanguageUtility.buildToolTipString(new TranslationTextComponent("explosive.icbmclassic:ender.pos", pos.x, pos.y, pos.z));
+                posTooltip = LanguageUtility.buildToolTipString(new TranslationTextComponent("block.icbm.explosive_ender.pos", pos.x, pos.y, pos.z));
             }
             collector.accept(posTooltip);
         }
         if(dim != null) {
             if(dimTooltip == null) {
-                dimTooltip = LanguageUtility.buildToolTipString(new TranslationTextComponent("explosive.icbmclassic:ender.world", dim));
+                dimTooltip = LanguageUtility.buildToolTipString(new TranslationTextComponent("block.icbm.explosive_ender.world", dim));
             }
             collector.accept(dimTooltip);
         }

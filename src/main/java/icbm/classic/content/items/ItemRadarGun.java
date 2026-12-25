@@ -88,7 +88,7 @@ public class ItemRadarGun extends ItemBase {
         final ItemStack stack = player.getHeldItem(handIn);
         if (player.isSneaking()) {
             if (!world.isRemote) {
-                LanguageUtility.addChatToPlayer(player, "gps.cleared.name");
+                LanguageUtility.addChatToPlayer(player, "gps.cleared");
                 return clearStoredTarget(stack);
             }
             return new ActionResult<ItemStack>(ActionResultType.SUCCESS, player.getHeldItem(handIn));
@@ -133,7 +133,7 @@ public class ItemRadarGun extends ItemBase {
             stack.setTag(null);
             context.getPlayer().container.detectAndSendChanges();
 
-            LanguageUtility.addChatToPlayer(context.getPlayer(), "gps.cleared.name");
+            LanguageUtility.addChatToPlayer(context.getPlayer(), "gps.cleared");
             return ActionResultType.SUCCESS;
         }
         else if (onGpsData(new Vec3d(context.getHitVec().x, context.getHitVec().y, context.getHitVec().z), context.getPlayer(), stack)) {
@@ -159,7 +159,7 @@ public class ItemRadarGun extends ItemBase {
             if (gpsData.isPresent()) {
                 gpsData.orElseThrow(IllegalStateException::new).setPosition(posIn);
                 gpsData.orElseThrow(IllegalStateException::new).setWorld(player.world);
-                LanguageUtility.addChatToPlayer(player, "gps.pos.set.name");
+                LanguageUtility.addChatToPlayer(player, "gps.pos.set");
             }
             // TODO give user feedback that something broke
         }

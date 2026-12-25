@@ -49,8 +49,8 @@ public class ItemThrowableProjectile extends ItemBase {
     public static final int MAX_USE_DURATION = 3 * 20; //TODO config
     public static final float THROW_VELOCITY = 0.5f;
 
-    public static final TranslationTextComponent ERROR_THROWING_INTERFACE = new TranslationTextComponent("error.icbmclassic:projectile.throwing.interface", IProjectileThrowable.class.getSimpleName());
-    public static final TranslationTextComponent ERROR_THROWING_TYPE = new TranslationTextComponent("error.icbmclassic:projectile.throwing.type", ProjectileTypes.TYPE_THROWABLE.getKey());
+    public static final TranslationTextComponent ERROR_THROWING_INTERFACE = new TranslationTextComponent("error.icbm.projectile.throwing.interface", IProjectileThrowable.class.getSimpleName());
+    public static final TranslationTextComponent ERROR_THROWING_TYPE = new TranslationTextComponent("error.icbm.projectile.throwing.type", ProjectileTypes.TYPE_THROWABLE.getKey());
 
     public ItemThrowableProjectile(Properties p_i48487_1_) {
         super(p_i48487_1_);

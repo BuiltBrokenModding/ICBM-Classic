@@ -322,6 +322,7 @@
   "item.icbm.tool_position_laser.data.empty": "Target: empty",
   "item.icbm.tool_position_laser.data.pos": "Target: %1$sx, %2$sy, %3$sz",
   "item.icbm.tool_position_laser.info": "Stores GPS data of targetted position \\n Max range of %1$sm",
+  "item.icbm.tool_position_laser.laser.missed": "GPS Error; No target found within %1$sm",
   "itemGroup.icbm": "ICBM",
   "projectile.icbm.holder.balloon.info.block": "Deploys block with balloon \\n Held: %1$s",
   "projectile.icbm.holder.balloon.info.entity": "Deploys entity with balloon \\n Held: %1$s",
