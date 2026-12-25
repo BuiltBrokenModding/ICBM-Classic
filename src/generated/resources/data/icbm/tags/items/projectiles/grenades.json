@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "icbm:grenade_condensed",
+    "icbm:grenade_shrapnel",
+    "icbm:grenade_incendiary",
+    "icbm:grenade_debilitation",
+    "icbm:grenade_chemical",
+    "icbm:grenade_anvil",
+    "icbm:grenade_repulsive",
+    "icbm:grenade_attractive",
+    "icbm:grenade_color",
+    "icbm:grenade_smoke"
+  ]
+}

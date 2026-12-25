@@ -10,6 +10,9 @@ import org.junit.jupiter.api.Test;
 import java.io.InputStreamReader;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 
 public class RecipeGeneratorTest {
 
@@ -174,6 +177,48 @@ public class RecipeGeneratorTest {
     @Test
     public void declaresEliteCircuitTagForLegacyRecipes() throws Exception {
         assertTagContains("circuits/elite", "icbm:circuit_elite");
+    }
+
+    @Test
+    public void declaresTagsForItemFamilies() throws Exception {
+        for (String suffix : GRENADE_SUFFIXES) {
+            assertTagContains("icbm", "projectiles/grenades", "icbm:grenade_" + suffix);
+        }
+        assertTagSize("icbm", "projectiles/grenades", GRENADE_SUFFIXES.length);
+
+        for (String suffix : EXPLOSIVE_SUFFIXES) {
+            assertTagContains("icbm", "explosives", "icbm:explosive_" + suffix);
+            assertTagContains("icbm", "minecarts/explosives", "icbm:minecart_explosive_" + suffix);
+            assertTagContains("icbm", "projectiles/missiles", "icbm:missile_explosive_" + suffix);
+        }
+        assertTagSize("icbm", "explosives", EXPLOSIVE_SUFFIXES.length);
+        assertTagSize("icbm", "minecarts/explosives", EXPLOSIVE_SUFFIXES.length);
+
+        assertTagContains("icbm", "projectiles/missiles", "icbm:missile_module");
+        assertTagContains("icbm", "projectiles/missiles", "icbm:missile_surface_to_air");
+        assertTagContains("icbm", "projectiles/missiles", "icbm:missile_cluster");
+        assertTagContains("icbm", "projectiles/missiles", "icbm:missile_held_item");
+        assertTagSize("icbm", "projectiles/missiles", EXPLOSIVE_SUFFIXES.length + 4);
+
+        assertTagContains("icbm", "projectiles/bomblets", "icbm:bomblet_empty");
+        assertTagContains("icbm", "projectiles/bomblets", "icbm:bomblet_explosive_condensed");
+        assertTagSize("icbm", "projectiles/bomblets", 2);
+
+        assertTagContains("icbm", "projectiles/containers", "icbm:parachute");
+        assertTagContains("icbm", "projectiles/containers", "icbm:balloon");
+        assertTagSize("icbm", "projectiles/containers", 2);
+    }
+
+    @Test
+    public void generatesItemFamilyTagsIntoGeneratedResources() throws Exception {
+        for (String tag : new String[] {"projectiles/grenades", "explosives", "minecarts/explosives", "projectiles/missiles", "projectiles/bomblets", "projectiles/containers"}) {
+            Path tagFile = getGeneratedResourcesRoot().resolve("data/icbm/tags/items/" + tag + ".json");
+            Assertions.assertTrue(Files.isRegularFile(tagFile), "Missing generated item tag: " + tagFile);
+        }
+        for (String tag : new String[] {"icbm_grenades", "icbm_explosives", "icbm_bomb_carts", "icbm_missiles", "icbm_bomblets", "icbm_cargo"}) {
+            Path oldTagFile = getGeneratedResourcesRoot().resolve("data/icbm/tags/items/" + tag + ".json");
+            Assertions.assertFalse(Files.exists(oldTagFile), "Unexpected stale generated item tag: " + oldTagFile);
+        }
     }
 
     @Test
@@ -478,9 +523,13 @@ public class RecipeGeneratorTest {
     }
 
     private JsonObject getItemTag(String tagPath) throws Exception {
-        String resourcePath = "data/forge/tags/items/" + tagPath + ".json";
+        return getItemTag("forge", tagPath);
+    }
+
+    private JsonObject getItemTag(String namespace, String tagPath) throws Exception {
+        String resourcePath = "data/" + namespace + "/tags/items/" + tagPath + ".json";
         URL resource = getClass().getClassLoader().getResource(resourcePath);
-        Assertions.assertNotNull(resource, "Missing compatibility item tag: " + resourcePath);
+        Assertions.assertNotNull(resource, "Missing item tag: " + resourcePath);
 
         try (InputStreamReader reader = new InputStreamReader(resource.openStream(), StandardCharsets.UTF_8)) {
             return new JsonParser().parse(reader).getAsJsonObject();
@@ -488,7 +537,11 @@ public class RecipeGeneratorTest {
     }
 
     private void assertTagContains(String tagPath, String itemId) throws Exception {
-        JsonArray values = getItemTag(tagPath).getAsJsonArray("values");
+        assertTagContains("forge", tagPath, itemId);
+    }
+
+    private void assertTagContains(String namespace, String tagPath, String itemId) throws Exception {
+        JsonArray values = getItemTag(namespace, tagPath).getAsJsonArray("values");
         boolean found = false;
         for (JsonElement value : values) {
             if (itemId.equals(value.getAsString())) {
@@ -496,6 +549,20 @@ public class RecipeGeneratorTest {
                 break;
             }
         }
-        Assertions.assertTrue(found, "Missing " + itemId + " from forge:" + tagPath);
+        Assertions.assertTrue(found, "Missing " + itemId + " from " + namespace + ":" + tagPath);
+    }
+
+    private void assertTagSize(String namespace, String tagPath, int expectedSize) throws Exception {
+        Assertions.assertEquals(expectedSize, getItemTag(namespace, tagPath).getAsJsonArray("values").size(),
+            "Unexpected number of items in " + namespace + ":" + tagPath);
+    }
+
+    private Path getGeneratedResourcesRoot() {
+        Path projectRoot = Paths.get("").toAbsolutePath();
+        while (projectRoot != null && !Files.isRegularFile(projectRoot.resolve("settings.gradle"))) {
+            projectRoot = projectRoot.getParent();
+        }
+        Assertions.assertNotNull(projectRoot, "Could not locate project root from test working directory");
+        return projectRoot.resolve("src/generated/resources");
     }
 }

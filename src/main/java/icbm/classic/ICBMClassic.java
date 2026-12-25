@@ -63,6 +63,7 @@ import icbm.classic.lib.world.ProjectileBlockInteraction;
 import icbm.datagen.BlockModelGenerator;
 import icbm.datagen.BlockStateGenerator;
 import icbm.datagen.ItemModelGenerator;
+import icbm.datagen.ItemTagGenerator;
 import icbm.datagen.LootTableGenerator;
 import icbm.datagen.RecipeGenerator;
 import net.minecraft.block.DispenserBlock;
@@ -149,6 +150,7 @@ public class ICBMClassic
 		gen.addProvider(new BlockStateGenerator(gen, ICBMConstants.DOMAIN, event.getExistingFileHelper()));
 		gen.addProvider(new BlockModelGenerator(gen, ICBMConstants.DOMAIN, event.getExistingFileHelper()));
 		gen.addProvider(new ItemModelGenerator(gen, ICBMConstants.DOMAIN, event.getExistingFileHelper()));
+		gen.addProvider(new ItemTagGenerator(gen));
 		gen.addProvider(new RecipeGenerator(gen));
 		gen.addProvider(new LootTableGenerator(gen));
 	}

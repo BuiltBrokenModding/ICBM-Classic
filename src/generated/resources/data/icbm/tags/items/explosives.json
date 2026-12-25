@@ -1,0 +1,28 @@
+{
+  "replace": false,
+  "values": [
+    "icbm:explosive_condensed",
+    "icbm:explosive_shrapnel",
+    "icbm:explosive_incendiary",
+    "icbm:explosive_debilitation",
+    "icbm:explosive_chemical",
+    "icbm:explosive_anvil",
+    "icbm:explosive_repulsive",
+    "icbm:explosive_attractive",
+    "icbm:explosive_color",
+    "icbm:explosive_smoke",
+    "icbm:explosive_fragmentation",
+    "icbm:explosive_contagious",
+    "icbm:explosive_sonic",
+    "icbm:explosive_breaching",
+    "icbm:explosive_thermobaric",
+    "icbm:explosive_nuclear",
+    "icbm:explosive_emp",
+    "icbm:explosive_exothermic",
+    "icbm:explosive_endothermic",
+    "icbm:explosive_gravity",
+    "icbm:explosive_ender",
+    "icbm:explosive_antimatter",
+    "icbm:explosive_redmatter"
+  ]
+}

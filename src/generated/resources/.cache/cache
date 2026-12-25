@@ -524,3 +524,9 @@ e34002a7a22108c6e0fdfbd1b29e3632830b2527 data\icbm\recipes\tool_deactivation_kit
 2b7ff5d628987b6c4818c4d0d736f4089fcf79ba data\icbm\recipes\tool_position_laser.json
 12ce6b3a25e944c0a21540e7e545da358907f5e0 data\icbm\recipes\wire_copper.json
 d2be7ac0d9ec1c77fc504ae32ca4dc2ce1a333a3 data\icbm\recipes\wire_gold.json
+6b6f8b9d12d05824806755b50ced96d376c16ceb data\icbm\tags\items\explosives.json
+a6940308ee5bc3d2ee3e97a5d204ccad39c1af82 data\icbm\tags\items\minecarts\explosives.json
+bc7de548f5cd17537eb83c60f7660b678f5be85e data\icbm\tags\items\projectiles\bomblets.json
+0f4b4af85e43c85fd713f6f540676f66be8678f8 data\icbm\tags\items\projectiles\containers.json
+23e450bf43008040f7a833680bed615c73aac5ac data\icbm\tags\items\projectiles\grenades.json
+085c3000bcda0a767b7fb3a82c2f70cd8e5752e9 data\icbm\tags\items\projectiles\missiles.json

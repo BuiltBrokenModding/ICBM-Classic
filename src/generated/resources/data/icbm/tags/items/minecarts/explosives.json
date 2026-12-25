@@ -1,0 +1,28 @@
+{
+  "replace": false,
+  "values": [
+    "icbm:minecart_explosive_condensed",
+    "icbm:minecart_explosive_shrapnel",
+    "icbm:minecart_explosive_incendiary",
+    "icbm:minecart_explosive_debilitation",
+    "icbm:minecart_explosive_chemical",
+    "icbm:minecart_explosive_anvil",
+    "icbm:minecart_explosive_repulsive",
+    "icbm:minecart_explosive_attractive",
+    "icbm:minecart_explosive_color",
+    "icbm:minecart_explosive_smoke",
+    "icbm:minecart_explosive_fragmentation",
+    "icbm:minecart_explosive_contagious",
+    "icbm:minecart_explosive_sonic",
+    "icbm:minecart_explosive_breaching",
+    "icbm:minecart_explosive_thermobaric",
+    "icbm:minecart_explosive_nuclear",
+    "icbm:minecart_explosive_emp",
+    "icbm:minecart_explosive_exothermic",
+    "icbm:minecart_explosive_endothermic",
+    "icbm:minecart_explosive_gravity",
+    "icbm:minecart_explosive_ender",
+    "icbm:minecart_explosive_antimatter",
+    "icbm:minecart_explosive_redmatter"
+  ]
+}

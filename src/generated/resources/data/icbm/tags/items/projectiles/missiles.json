@@ -1,0 +1,32 @@
+{
+  "replace": false,
+  "values": [
+    "icbm:missile_module",
+    "icbm:missile_surface_to_air",
+    "icbm:missile_cluster",
+    "icbm:missile_held_item",
+    "icbm:missile_explosive_condensed",
+    "icbm:missile_explosive_shrapnel",
+    "icbm:missile_explosive_incendiary",
+    "icbm:missile_explosive_debilitation",
+    "icbm:missile_explosive_chemical",
+    "icbm:missile_explosive_anvil",
+    "icbm:missile_explosive_repulsive",
+    "icbm:missile_explosive_attractive",
+    "icbm:missile_explosive_color",
+    "icbm:missile_explosive_smoke",
+    "icbm:missile_explosive_fragmentation",
+    "icbm:missile_explosive_contagious",
+    "icbm:missile_explosive_sonic",
+    "icbm:missile_explosive_breaching",
+    "icbm:missile_explosive_thermobaric",
+    "icbm:missile_explosive_nuclear",
+    "icbm:missile_explosive_emp",
+    "icbm:missile_explosive_exothermic",
+    "icbm:missile_explosive_endothermic",
+    "icbm:missile_explosive_gravity",
+    "icbm:missile_explosive_ender",
+    "icbm:missile_explosive_antimatter",
+    "icbm:missile_explosive_redmatter"
+  ]
+}
