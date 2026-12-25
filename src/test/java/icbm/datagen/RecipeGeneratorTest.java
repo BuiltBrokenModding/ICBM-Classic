@@ -180,6 +180,21 @@ public class RecipeGeneratorTest {
     }
 
     @Test
+    public void generatesCraftingMaterialTagsIntoGeneratedResources() throws Exception {
+        String[] tags = {
+            "circuits/basic", "circuits/advanced", "circuits/elite", "dusts/saltpeter", "dusts/sulfur",
+            "ingots/copper", "ingots/steel", "ingots/uranium", "wires/copper", "wires/gold"
+        };
+        for (String tag : tags) {
+            Path generatedTag = getGeneratedResourcesRoot().resolve("data/forge/tags/items/" + tag + ".json");
+            Assertions.assertTrue(Files.isRegularFile(generatedTag), "Missing generated crafting item tag: " + generatedTag);
+
+            Path staticTag = getMainResourcesRoot().resolve("data/forge/tags/items/" + tag + ".json");
+            Assertions.assertFalse(Files.exists(staticTag), "Unexpected hand-maintained crafting item tag: " + staticTag);
+        }
+    }
+
+    @Test
     public void declaresTagsForItemFamilies() throws Exception {
         for (String suffix : GRENADE_SUFFIXES) {
             assertTagContains("icbm", "projectiles/grenades", "icbm:grenade_" + suffix);
@@ -558,11 +573,19 @@ public class RecipeGeneratorTest {
     }
 
     private Path getGeneratedResourcesRoot() {
+        return getProjectRoot().resolve("src/generated/resources");
+    }
+
+    private Path getMainResourcesRoot() {
+        return getProjectRoot().resolve("src/main/resources");
+    }
+
+    private Path getProjectRoot() {
         Path projectRoot = Paths.get("").toAbsolutePath();
         while (projectRoot != null && !Files.isRegularFile(projectRoot.resolve("settings.gradle"))) {
             projectRoot = projectRoot.getParent();
         }
         Assertions.assertNotNull(projectRoot, "Could not locate project root from test working directory");
-        return projectRoot.resolve("src/generated/resources");
+        return projectRoot;
     }
 }

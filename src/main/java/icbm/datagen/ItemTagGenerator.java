@@ -50,11 +50,28 @@ public class ItemTagGenerator extends ItemTagsProvider {
 
         addItems("projectiles/bomblets", ItemReg.BOMBLET_EMPTY, ItemReg.BOMBLET_CONDENSED);
         addItems("projectiles/containers", ItemReg.PARACHUTE, ItemReg.BALLON);
+
+        addItems("forge", "ingots/steel", ItemReg.INGOT_STEEL);
+        addItems("forge", "ingots/copper", ItemReg.INGOT_COPPER);
+        addItems("forge", "ingots/uranium");
+        addItems("forge", "dusts/sulfur", ItemReg.DUST_SULFUR);
+        addItems("forge", "dusts/saltpeter", ItemReg.DUST_SALTPETER);
+        addItems("forge", "wires/copper", ItemReg.WIRE_COPPER);
+        addItems("forge", "wires/gold", ItemReg.WIRE_GOLD);
+        addItems("forge", "circuits/basic", ItemReg.CIRCUIT_BASIC);
+        addItems("forge", "circuits/advanced", ItemReg.CIRCUIT_ADVANCED);
+        addItems("forge", "circuits/elite", ItemReg.CIRCUIT_ELITE);
     }
 
     @SafeVarargs
     private final void addItems(String tagName, RegistryObject<? extends Item>... items) {
-        Tag<Item> tag = new ItemTags.Wrapper(new ResourceLocation(ICBMConstants.DOMAIN, tagName));
+        addItems(ICBMConstants.DOMAIN, tagName, items);
+    }
+
+    @SafeVarargs
+    private final void addItems(String namespace, String tagName, RegistryObject<? extends Item>... items) {
+        Tag<Item> tag = new ItemTags.Wrapper(new ResourceLocation(namespace, tagName));
+        getBuilder(tag);
         for (RegistryObject<? extends Item> item : items) {
             getBuilder(tag).add(item.get());
         }

@@ -236,6 +236,16 @@ c71a0a012a67c6696868991ab11c1c366a066998 assets\icbm\models\item\spikes_normal.j
 3af37235087391dfe8272bc79c8d44d628afd38a assets\icbm\models\item\spikes_poison.json
 3a5b4f99d3e846f3719c1d6b5288df5204c4f664 assets\icbm\models\item\wire_copper.json
 2c4fdcf12955f5c534f08cde2d296426d53a6606 assets\icbm\models\item\wire_gold.json
+2930c11bbea3fa82ca7fbd4ca453a81843481177 data\forge\tags\items\circuits\advanced.json
+be7b306befe84a19f852703c87c78d0d8d4cb1cf data\forge\tags\items\circuits\basic.json
+64df4a48f019d0c4e39be9203951c42f00fa250b data\forge\tags\items\circuits\elite.json
+2be6d757da7f3da5be3b379a28340bba601a9ddf data\forge\tags\items\dusts\saltpeter.json
+9c9fde0f5a73bac0535b1cb995b2b7335b37be0d data\forge\tags\items\dusts\sulfur.json
+f27266f8b1c52cc6896fd85b1e432db53fec4430 data\forge\tags\items\ingots\copper.json
+66099c53291d2eb4bd713d40006ca99ae1db3226 data\forge\tags\items\ingots\steel.json
+74700d556ca80c7a1db5fd4efb09c3ddb26cad66 data\forge\tags\items\ingots\uranium.json
+dcc7fd730a761ebf8c3a7eb5a4c623e12062cbee data\forge\tags\items\wires\copper.json
+783a306b25b4f20ee2faa630bdb8c7308974a631 data\forge\tags\items\wires\gold.json
 844dab913e4d5bc5bef86082341ea671abac7bcf data\icbm\advancements\recipes\icbm\antidote_pill.json
 2ba42ba2eb0512d3d0411f946e0b555a596c1e74 data\icbm\advancements\recipes\icbm\balloon.json
 ff1a300b39cabc9b8b3eb0ef205eab7a3e15899e data\icbm\advancements\recipes\icbm\battery.json
