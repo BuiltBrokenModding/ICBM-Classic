@@ -1,9 +1,22 @@
 package icbm.classic.content.cluster.missile;
 
+import com.builtbroken.mc.testing.junit.helpers.CraftingGridType;
+import com.builtbroken.mc.testing.junit.helpers.CraftingHelper;
+import icbm.classic.ICBMConstants;
+import icbm.classic.RecipeTestHelper;
+import icbm.classic.api.ICBMClassicAPI;
+import icbm.classic.api.missiles.ICapabilityMissileStack;
 import icbm.classic.content.cluster.action.ActionDataCluster;
+import icbm.classic.prefab.item.ItemStackCapProvider;
+import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
-import net.minecraft.util.registry.Bootstrap;
+import net.minecraft.nbt.CompoundNBT;
+import net.minecraft.util.ResourceLocation;
+import net.minecraftforge.common.capabilities.Capability;
+import net.minecraftforge.common.capabilities.ICapabilityProvider;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
@@ -13,10 +26,26 @@ import java.util.Collections;
 import java.util.List;
 
 public class RecipeClusterTest {
+    private static Item clusterItem;
+    private static Capability<ICapabilityMissileStack> originalMissileStackCapability;
 
     @BeforeAll
-    public static void registerItems() {
-        Bootstrap.register();
+    public static void setUpTestManager() {
+        RecipeTestHelper.setUp("recipe-cluster");
+        originalMissileStackCapability = ICBMClassicAPI.MISSILE_STACK_CAPABILITY;
+        ICBMClassicAPI.MISSILE_STACK_CAPABILITY = RecipeTestHelper.mockCapability("test_missile_stack");
+        clusterItem = new TestClusterItem();
+    }
+
+    @AfterEach
+    public void cleanupBetweenTests() {
+        RecipeTestHelper.cleanUp();
+    }
+
+    @AfterAll
+    public static void tearDown() {
+        RecipeTestHelper.tearDown();
+        ICBMClassicAPI.MISSILE_STACK_CAPABILITY = originalMissileStackCapability;
     }
 
     @Test
@@ -96,5 +125,35 @@ public class RecipeClusterTest {
         Assertions.assertEquals(5, copiedPayload.getCount());
         copiedPayload.setCount(2);
         Assertions.assertEquals(5, existingPayload.getCount());
+    }
+
+    @Test
+    public void craftsPayloadIntoClusterThroughCraftingTable() {
+        RecipeTestHelper.registerRecipe(new RecipeCluster(new ResourceLocation(ICBMConstants.DOMAIN, RecipeCluster.RECIPE_ID), () -> clusterItem));
+        ItemStack result = CraftingHelper.assertCrafts(RecipeTestHelper.getPlayer(), RecipeTestHelper.getWorld(),
+            new ItemStack(clusterItem), CraftingGridType.CRAFTING_TABLE,
+            ItemStack.EMPTY, ItemStack.EMPTY, ItemStack.EMPTY,
+            ItemStack.EMPTY, new ItemStack(clusterItem), new ItemStack(Items.ARROW, 4),
+            ItemStack.EMPTY, ItemStack.EMPTY, ItemStack.EMPTY);
+
+        CapabilityClusterMissileStack missileStack = (CapabilityClusterMissileStack) result
+            .getCapability(ICBMClassicAPI.MISSILE_STACK_CAPABILITY).orElse(null);
+        Assertions.assertNotNull(missileStack);
+        Assertions.assertEquals(1, missileStack.getActionDataCluster().getClusterSpawnEntries().size());
+        Assertions.assertEquals(Items.ARROW, missileStack.getActionDataCluster().getClusterSpawnEntries().get(0).getItem());
+        Assertions.assertEquals(1, missileStack.getActionDataCluster().getClusterSpawnEntries().get(0).getCount());
+    }
+
+    private static class TestClusterItem extends Item {
+        TestClusterItem() {
+            super(new Item.Properties());
+            setRegistryName(new ResourceLocation("icbm_test", "cluster"));
+        }
+
+        @Override
+        public ICapabilityProvider initCapabilities(ItemStack stack, CompoundNBT nbt) {
+            return new ItemStackCapProvider(stack).with(ICBMClassicAPI.MISSILE_STACK_CAPABILITY,
+                () -> new CapabilityClusterMissileStack(() -> null));
+        }
     }
 }

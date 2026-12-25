@@ -18,34 +18,46 @@ import net.minecraft.world.World;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Predicate;
+import java.util.function.Supplier;
 import java.util.function.ToIntFunction;
 
 public class RecipeCluster extends SpecialRecipe {
 
     public static final String RECIPE_ID = "cluster_missile_cargo";
 
+    private final Supplier<Item> clusterItem;
+
     public RecipeCluster(ResourceLocation id) {
+        this(id, ItemReg.MISSILE_CLUSTER::get);
+    }
+
+    RecipeCluster(ResourceLocation id, Supplier<Item> clusterItem) {
         super(id);
+        this.clusterItem = clusterItem;
     }
 
     @Override
     public boolean matches(CraftingInventory inventory, World world) {
-        RecipeInput input = findInput(inventory, ItemReg.MISSILE_CLUSTER.get());
+        RecipeInput input = findInput(inventory, clusterItem.get());
         return input != null && isWithinCapacity(input);
     }
 
     @Override
     public ItemStack getCraftingResult(CraftingInventory inventory) {
-        RecipeInput input = findInput(inventory, ItemReg.MISSILE_CLUSTER.get());
+        RecipeInput input = findInput(inventory, clusterItem.get());
         if (input == null || !isWithinCapacity(input)) {
             return ItemStack.EMPTY;
         }
 
-        return createCraftingResult(input.cluster, input.payloads);
+        return createCraftingResult(input.cluster, input.payloads, clusterItem.get());
     }
 
     public static ItemStack createCraftingResult(ItemStack cluster, Iterable<ItemStack> payloads) {
-        if (cluster == null || cluster.isEmpty() || cluster.getItem() != ItemReg.MISSILE_CLUSTER.get()) {
+        return createCraftingResult(cluster, payloads, ItemReg.MISSILE_CLUSTER.get());
+    }
+
+    private static ItemStack createCraftingResult(ItemStack cluster, Iterable<ItemStack> payloads, Item clusterItem) {
+        if (cluster == null || cluster.isEmpty() || cluster.getItem() != clusterItem) {
             return ItemStack.EMPTY;
         }
 

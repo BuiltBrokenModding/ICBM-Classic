@@ -1,5 +1,6 @@
 package icbm.classic.mods.jei;
 
+import icbm.classic.RecipeTestHelper;
 import mezz.jei.api.constants.VanillaTypes;
 import mezz.jei.api.gui.IRecipeLayout;
 import mezz.jei.api.gui.ingredient.IGuiItemStackGroup;
@@ -9,7 +10,8 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
 import net.minecraft.util.ResourceLocation;
-import net.minecraft.util.registry.Bootstrap;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
@@ -23,8 +25,18 @@ import java.util.List;
 public class JeiDynamicRecipeFactoryTest {
 
     @BeforeAll
-    public static void registerItems() {
-        Bootstrap.register();
+    public static void setUpTestManager() {
+        RecipeTestHelper.setUp("jei-dynamic-recipe-factory");
+    }
+
+    @AfterEach
+    public void cleanupBetweenTests() {
+        RecipeTestHelper.cleanUp();
+    }
+
+    @AfterAll
+    public static void tearDown() {
+        RecipeTestHelper.tearDown();
     }
 
     @Test

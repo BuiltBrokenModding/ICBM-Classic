@@ -1,8 +1,14 @@
 package icbm.classic.content.cluster.bomblet;
 
+import com.builtbroken.mc.testing.junit.helpers.CraftingGridType;
+import com.builtbroken.mc.testing.junit.helpers.CraftingHelper;
+import icbm.classic.ICBMConstants;
+import icbm.classic.RecipeTestHelper;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
-import net.minecraft.util.registry.Bootstrap;
+import net.minecraft.util.ResourceLocation;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
@@ -12,10 +18,19 @@ import java.util.Collections;
 import java.util.List;
 
 public class RecipeBombletTest {
-
     @BeforeAll
-    public static void registerItems() {
-        Bootstrap.register();
+    public static void setUpTestManager() {
+        RecipeTestHelper.setUp("recipe-bomblet");
+    }
+
+    @AfterEach
+    public void cleanupBetweenTests() {
+        RecipeTestHelper.cleanUp();
+    }
+
+    @AfterAll
+    public static void tearDown() {
+        RecipeTestHelper.tearDown();
     }
 
     @Test
@@ -62,6 +77,17 @@ public class RecipeBombletTest {
 
         Assertions.assertSame(Items.APPLE, result.getItem());
         Assertions.assertEquals(4, result.getCount());
+    }
+
+    @Test
+    public void craftsFourBombletsThroughCraftingTable() {
+        RecipeTestHelper.registerRecipe(new RecipeBomblet(new ResourceLocation(ICBMConstants.DOMAIN, RecipeBomblet.RECIPE_ID),
+            () -> Items.CARROT, () -> Items.APPLE, () -> Items.GUNPOWDER));
+        CraftingHelper.assertCrafts(RecipeTestHelper.getPlayer(), RecipeTestHelper.getWorld(),
+            new ItemStack(Items.GUNPOWDER, 4), CraftingGridType.CRAFTING_TABLE,
+            ItemStack.EMPTY, ItemStack.EMPTY, ItemStack.EMPTY,
+            ItemStack.EMPTY, new ItemStack(Items.CARROT), new ItemStack(Items.APPLE),
+            ItemStack.EMPTY, ItemStack.EMPTY, ItemStack.EMPTY);
     }
 
     private List<ItemStack> emptyGrid() {

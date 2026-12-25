@@ -20,14 +20,29 @@ import net.minecraft.world.World;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Predicate;
+import java.util.function.Supplier;
 
 public class RecipeCargoData extends SpecialRecipe {
 
     public static final String PARACHUTE_RECIPE_ID = "parachute_cargo";
     public static final String BALLOON_RECIPE_ID = "balloon_cargo";
 
+    private final Supplier<Item> parachuteItem;
+    private final Supplier<Item> balloonItem;
+    private final Supplier<Item> clusterItem;
+    private final Supplier<Item> missileHeldItem;
+
     public RecipeCargoData(ResourceLocation id) {
+        this(id, ItemReg.PARACHUTE::get, ItemReg.BALLON::get, ItemReg.MISSILE_CLUSTER::get, ItemReg.MISSILE_HELD_ITEM::get);
+    }
+
+    RecipeCargoData(ResourceLocation id, Supplier<Item> parachuteItem, Supplier<Item> balloonItem,
+                    Supplier<Item> clusterItem, Supplier<Item> missileHeldItem) {
         super(id);
+        this.parachuteItem = parachuteItem;
+        this.balloonItem = balloonItem;
+        this.clusterItem = clusterItem;
+        this.missileHeldItem = missileHeldItem;
     }
 
     @Override
@@ -61,12 +76,16 @@ public class RecipeCargoData extends SpecialRecipe {
             return ItemStack.EMPTY;
         }
 
-        return createCraftingResult(input.carrier, input.cargo);
+        return createCraftingResult(input.carrier, input.cargo, parachuteItem.get(), balloonItem.get());
     }
 
     public static ItemStack createCraftingResult(ItemStack carrier, ItemStack cargo) {
+        return createCraftingResult(carrier, cargo, ItemReg.PARACHUTE.get(), ItemReg.BALLON.get());
+    }
+
+    private static ItemStack createCraftingResult(ItemStack carrier, ItemStack cargo, Item parachuteItem, Item balloonItem) {
         Item carrierItem = carrier.getItem();
-        if (carrierItem != ItemReg.PARACHUTE.get() && carrierItem != ItemReg.BALLON.get()) {
+        if (carrierItem != parachuteItem && carrierItem != balloonItem) {
             return ItemStack.EMPTY;
         }
 
@@ -77,7 +96,7 @@ public class RecipeCargoData extends SpecialRecipe {
             return ItemStack.EMPTY;
         }
 
-        CargoProjectileData<?, ?> cargoData = attachCargo(projectileStack, cargo, createCargoData(carrierItem));
+        CargoProjectileData<?, ?> cargoData = attachCargo(projectileStack, cargo, createCargoData(carrierItem, parachuteItem, balloonItem));
         if (cargoData == null) {
             return ItemStack.EMPTY;
         }
@@ -139,10 +158,10 @@ public class RecipeCargoData extends SpecialRecipe {
 
     private Item getCarrierItem() {
         if (PARACHUTE_RECIPE_ID.equals(getId().getPath())) {
-            return ItemReg.PARACHUTE.get();
+            return parachuteItem.get();
         }
         if (BALLOON_RECIPE_ID.equals(getId().getPath())) {
-            return ItemReg.BALLON.get();
+            return balloonItem.get();
         }
         return null;
     }
@@ -162,16 +181,16 @@ public class RecipeCargoData extends SpecialRecipe {
     }
 
     private boolean isAllowedCargo(ItemStack stack) {
-        return stack.getItem() != ItemReg.MISSILE_CLUSTER.get()
-            && stack.getItem() != ItemReg.MISSILE_HELD_ITEM.get()
+        return stack.getItem() != clusterItem.get()
+            && stack.getItem() != missileHeldItem.get()
             && CargoHolderHandler.isAllowed(stack);
     }
 
-    private static CargoProjectileData<?, ?> createCargoData(Item carrierItem) {
-        if (carrierItem == ItemReg.PARACHUTE.get()) {
+    private static CargoProjectileData<?, ?> createCargoData(Item carrierItem, Item parachuteItem, Item balloonItem) {
+        if (carrierItem == parachuteItem) {
             return new ParachuteProjectileData(EntityReg.CARGO_PARACHUTE_SIZE_1::get);
         }
-        if (carrierItem == ItemReg.BALLON.get()) {
+        if (carrierItem == balloonItem) {
             return new BalloonProjectileData(EntityReg.CARGO_BALLOON::get);
         }
         return null;

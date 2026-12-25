@@ -14,14 +14,26 @@ import net.minecraft.world.World;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Supplier;
 
 public class RecipeBomblet extends SpecialRecipe {
 
     public static final String RECIPE_ID = "bomblet_condensed";
     static final int OUTPUT_COUNT = 4;
 
+    private final Supplier<Item> emptyBombletItem;
+    private final Supplier<Item> explosiveItem;
+    private final Supplier<Item> outputItem;
+
     public RecipeBomblet(ResourceLocation id) {
+        this(id, ItemReg.BOMBLET_EMPTY::get, () -> BlockReg.EXPLOSIVE_CONDENSED.get().asItem(), ItemReg.BOMBLET_CONDENSED::get);
+    }
+
+    RecipeBomblet(ResourceLocation id, Supplier<Item> emptyBombletItem, Supplier<Item> explosiveItem, Supplier<Item> outputItem) {
         super(id);
+        this.emptyBombletItem = emptyBombletItem;
+        this.explosiveItem = explosiveItem;
+        this.outputItem = outputItem;
     }
 
     @Override
@@ -31,7 +43,7 @@ public class RecipeBomblet extends SpecialRecipe {
 
     @Override
     public ItemStack getCraftingResult(CraftingInventory inventory) {
-        return findInput(inventory) == null ? ItemStack.EMPTY : createOutputStack(ItemReg.BOMBLET_CONDENSED.get());
+        return findInput(inventory) == null ? ItemStack.EMPTY : createOutputStack(outputItem.get());
     }
 
     static ItemStack createOutputStack(Item item) {
@@ -90,7 +102,7 @@ public class RecipeBomblet extends SpecialRecipe {
         for (int slot = 0; slot < inventory.getSizeInventory(); slot++) {
             stacks.add(inventory.getStackInSlot(slot));
         }
-        return findInput(stacks, inventory.getWidth(), inventory.getHeight(), ItemReg.BOMBLET_EMPTY.get(), BlockReg.EXPLOSIVE_CONDENSED.get().asItem());
+        return findInput(stacks, inventory.getWidth(), inventory.getHeight(), emptyBombletItem.get(), explosiveItem.get());
     }
 
     private static boolean isItem(ItemStack stack, Item item) {
