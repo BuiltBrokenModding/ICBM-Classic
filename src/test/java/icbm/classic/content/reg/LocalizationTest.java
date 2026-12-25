@@ -2,6 +2,7 @@ package icbm.classic.content.reg;
 
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import icbm.classic.content.cargo.ProjectileCargoMode;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.registry.Bootstrap;
 import net.minecraftforge.fml.RegistryObject;
@@ -219,6 +220,41 @@ public class LocalizationTest {
         }) {
             Assertions.assertTrue(translations.has(key), "Missing translation used by a legacy source reference: " + key);
             Assertions.assertFalse(translations.get(key).getAsString().trim().isEmpty(), "Blank translation used by a legacy source reference: " + key);
+        }
+    }
+
+    @Test
+    public void generatedStatusTranslationsHaveEnglishEntries() throws Exception {
+        JsonObject translations;
+        try (InputStream input = getClass().getResourceAsStream("/assets/icbm/lang/en_us.json")) {
+            Assertions.assertNotNull(input, "English localization file should be on the test classpath");
+            translations = new JsonParser().parse(new InputStreamReader(input, StandardCharsets.UTF_8)).getAsJsonObject();
+        }
+
+        for (String key : new String[] {
+            "info.icbm:missing.field",
+            "info.icbm:blast.setup.error",
+            "info.icbm:blast.threading"
+        }) {
+            Assertions.assertTrue(translations.has(key), "Missing generated status translation: " + key);
+            Assertions.assertFalse(translations.get(key).getAsString().trim().isEmpty(), "Blank generated status translation: " + key);
+        }
+    }
+
+    @Test
+    public void cargoProjectileTooltipsHaveEnglishTranslationsForEveryMode() throws Exception {
+        JsonObject translations;
+        try (InputStream input = getClass().getResourceAsStream("/assets/icbm/lang/en_us.json")) {
+            Assertions.assertNotNull(input, "English localization file should be on the test classpath");
+            translations = new JsonParser().parse(new InputStreamReader(input, StandardCharsets.UTF_8)).getAsJsonObject();
+        }
+
+        for (String cargoType : new String[] {"balloon", "parachute"}) {
+            for (ProjectileCargoMode mode : ProjectileCargoMode.values()) {
+                String key = "projectile.icbm.holder." + cargoType + ".info." + mode.name().toLowerCase();
+                Assertions.assertTrue(translations.has(key), "Missing cargo projectile tooltip translation: " + key);
+                Assertions.assertFalse(translations.get(key).getAsString().trim().isEmpty(), "Blank cargo projectile tooltip translation: " + key);
+            }
         }
     }
 
