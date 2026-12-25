@@ -18,6 +18,12 @@ public abstract class GuiContainerBase<T extends Container> extends ContainerScr
     }
 
     @Override
+    public void render(int mouseX, int mouseY, float partialTicks) {
+        super.render(mouseX, mouseY, partialTicks);
+        renderHoveredToolTip(mouseX, mouseY);
+    }
+
+    @Override
     public void tick() {
         super.tick();
         updateWidgets();
