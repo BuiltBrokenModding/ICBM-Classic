@@ -44,6 +44,10 @@ Only skip writing a test when it is genuinely impractical (e.g. trivial typo fix
 For agents lack memory like features: Check `.scratch/USER_NOTES.md` (if present) at the start of a session for user-specific, local-only
 instructions that should not be committed (not for credentials or secrets)
 
+## Coding Patterns
+
+Shared contributor and coding-agent guidance for this project lives in `docs/dev/`. Follow [the test-writing practices](docs/dev/testing.md) when adding tests, and [the container menu and inventory practices](docs/dev/containers.md) for container-specific guidance.
+
 ## Work Logging: `.scratch/ai-work-log`
 
 `.scratch/` is a local-only working directory for the whole project, not an agent-only folder. It is **not** committed to the project history and is listed in `.gitignore`. Besides `ai-work-log/`, it can also hold other local-only, ad-hoc outputs such as human developer notes, helper scripts, downloaded temp references, or test run output — anything that shouldn't be committed. `ai-work-log/` specifically is the AI-agent work history subfolder, and exists purely to preserve agent work history across sessions and tools.
