@@ -7,6 +7,7 @@ import net.minecraft.item.crafting.IRecipe;
 import net.minecraft.util.registry.Bootstrap;
 import net.minecraftforge.common.capabilities.Capability;
 
+import java.util.Collection;
 import java.util.Collections;
 
 import static org.mockito.Mockito.mock;
@@ -41,6 +42,10 @@ public final class RecipeTestHelper {
 
     public static void registerRecipe(IRecipe<?> recipe) {
         getWorld().getRecipeManager().func_223389_a(Collections.singletonList(recipe));
+    }
+
+    public static void registerRecipes(Collection<IRecipe<?>> recipes) {
+        getWorld().getRecipeManager().func_223389_a(recipes);
     }
 
 
