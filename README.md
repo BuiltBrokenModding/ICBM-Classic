@@ -8,6 +8,30 @@ Discord: https://discord.gg/KcT6eGWxYE
 
 ICBM is a Minecraft Mod that introduces intercontinental ballistic missiles to Minecraft. But the fun doesn't end there! This mod also features many different explosives, missiles and machines classified in four different tiers. If strategic warfare, carefully coordinated airstrikes, messing with matter and general destruction are up your alley, then this mod is for you!
 
+## AI Disclaimer
+
+<details>
+<summary>Maintenance Support, Never replaces people</summary>
+
+AI is used to assist in the development of this project. See our [AI Usage Policy](docs/policies/ai-usage-policy.md) for the full rules.
+
+* AI is **not** used for asset generation, translations, or content creation.
+* AI **is** used to assist with testing, bug hunting, quality checks, and migration work.
+* Humans are involved in creating, developed, and improved the mod
+* Humans review all changes, regardless how small
+* Humans test all changes, regardless how small
+* Humans are not required to leverage AI, it is optional
+* AI job is purely to minimize the effort required to maintain the project.
+* The team will always prioritize human work over AI work.
+
+> From Robin - While not everyone will agree on AI usage, it has become a non-ignorable tool. While I will continue to develop all content and improves by hand. It is no longer realistic to maintain the mod without AI assistance. This isn't even due to the technology itself. Rather the mods have been a struggle to maintain for a long time. Very few have stepped up to support that effort. To keep the mods from getting left behind and due to my own professional experience building AI... I've elected to leverage the tooling when possible. For me this will always be testing and migration focused. Doing the grunt work that has always held the project back. While spending my limited energy on creating content, improving what we have, and doing the creative work AI can't... honestly shouldn't do.
+> 
+> If anyone sees me slipping on this due call me out. I rather stay focused on the creative work. Would prefer not to slip into a hard engineering mindset of shipping regardless of the cost. As I do this professionally, while I ship solid code (F' vibe coding) and it does feel soulless having AI write 100k lines of code. These mods have always been a soulful focus of creativity and magic. AI could easily kill that if not careful managed and used. 
+> 
+> My current plan is to focus on testing and migration. Then expand out to other automations and improvements. Lot of this will be focused on catching mistakes and removing manual work. Such as verifying translations, updating mod versions, and templates... etc. Much of this will end up as scripts that AI just run. This way I minimize the AI usage and ethical impact of it's usage. To minimize more, most of the AI runtime will be local to reduce data-centers. As I have old recycled hardware that I can ensure is more ethically setup. Even then this is gray area and I hope one day to not need it. 
+
+</details>
+
 ## Install
 
 * Install the latest stable forge/neo-forge
