@@ -156,7 +156,7 @@ public class RecipeGeneratorTest {
         assertTagContains("wires/gold", "icbm:wire_gold");
         assertTagContains("circuits/basic", "icbm:circuit_basic");
         assertTagContains("circuits/advanced", "icbm:circuit_advanced");
-        Assertions.assertEquals(0, getItemTag("ingots/uranium").getAsJsonArray("values").size());
+        Assertions.assertEquals(0, getGeneratedItemTag("forge", "ingots/uranium").getAsJsonArray("values").size());
 
         JsonObject basicCircuit = getRecipe("circuit_basic");
         assertIngredientAlternative(basicCircuit.getAsJsonObject("key"), "b", "tag", "minecraft:planks");
@@ -547,6 +547,14 @@ public class RecipeGeneratorTest {
         Assertions.assertNotNull(resource, "Missing item tag: " + resourcePath);
 
         try (InputStreamReader reader = new InputStreamReader(resource.openStream(), StandardCharsets.UTF_8)) {
+            return new JsonParser().parse(reader).getAsJsonObject();
+        }
+    }
+
+    private JsonObject getGeneratedItemTag(String namespace, String tagPath) throws Exception {
+        Path generatedTag = getGeneratedResourcesRoot().resolve("data/" + namespace + "/tags/items/" + tagPath + ".json");
+        Assertions.assertTrue(Files.isRegularFile(generatedTag), "Missing generated item tag: " + generatedTag);
+        try (InputStreamReader reader = new InputStreamReader(Files.newInputStream(generatedTag), StandardCharsets.UTF_8)) {
             return new JsonParser().parse(reader).getAsJsonObject();
         }
     }

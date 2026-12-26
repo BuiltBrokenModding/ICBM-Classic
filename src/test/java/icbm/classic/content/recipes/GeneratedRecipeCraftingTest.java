@@ -165,6 +165,8 @@ public class GeneratedRecipeCraftingTest {
         Set<ResourceLocation> itemIds = new HashSet<ResourceLocation>();
         collectItemIds(recipeDirectory, itemIds);
         collectItemIds(getResourcePath(TAG_RESOURCE_ROOT), itemIds);
+        itemIds.add(new ResourceLocation("icbm", "test_uranium_ingot_a"));
+        itemIds.add(new ResourceLocation("icbm", "test_uranium_ingot_b"));
 
         for (ResourceLocation itemId : itemIds) {
             if ("icbm".equals(itemId.getNamespace()) && Registry.ITEM.getOrDefault(itemId) == Items.AIR) {
