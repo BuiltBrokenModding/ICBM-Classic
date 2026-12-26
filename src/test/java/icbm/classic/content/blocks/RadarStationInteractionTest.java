@@ -15,6 +15,7 @@ import static icbm.classic.content.blocks.GuiInteractionTestHelper.properties;
 import static icbm.classic.content.blocks.InventoryScreenTestHelper.assertShiftClickRoundTrip;
 import static icbm.classic.content.blocks.InventoryScreenTestHelper.getPlayer;
 import static icbm.classic.content.blocks.InventoryScreenTestHelper.inventoryAcceptingDiamondAtSlot;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
@@ -32,6 +33,12 @@ class RadarStationInteractionTest {
     @AfterAll
     static void tearDown() {
         InventoryScreenTestHelper.tearDown();
+    }
+
+    @Test
+    void blockAdvertisesItsTileEntity() {
+        final BlockRadarStation block = new BlockRadarStation(properties());
+        assertTrue(block.hasTileEntity(block.getDefaultState()));
     }
 
     @Test

@@ -130,4 +130,9 @@ public class BlockRadarStation extends Block {
     public TileEntity createTileEntity(BlockState state, IBlockReader world) {
         return new TileRadarStation();
     }
+
+    @Override
+    public boolean hasTileEntity(BlockState state) {
+        return true;
+    }
 }
