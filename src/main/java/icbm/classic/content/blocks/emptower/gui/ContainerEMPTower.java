@@ -17,11 +17,16 @@ import javax.annotation.Nullable;
  */
 public class ContainerEMPTower extends ContainerBase<TileEMPTower>
 {
+    private static final int BATTERY_SLOT_INDEX = 0;
+    private static final int PLAYER_INVENTORY_START_SLOT_INDEX = BATTERY_SLOT_INDEX + 1;
+    private static final int PLAYER_INVENTORY_SLOT_COUNT = 36;
+    private static final int PLAYER_INVENTORY_END_SLOT_INDEX_EXCLUSIVE = PLAYER_INVENTORY_START_SLOT_INDEX + PLAYER_INVENTORY_SLOT_COUNT;
+
     public ContainerEMPTower(int id, PlayerEntity player, TileEMPTower tileEMPTower)
     {
         super(ContainerReg.EMP_TOWER_BASE.get(), id, player, tileEMPTower);
         // Battery Slot
-        this.addSlot(new SlotItemHandler(tileEMPTower.inventory, 0, 141, 47));
+        this.addSlot(new SlotItemHandler(tileEMPTower.inventory, BATTERY_SLOT_INDEX, 141, 47));
         addPlayerInventory(player, 7, 84);
     }
 
@@ -37,17 +42,17 @@ public class ContainerEMPTower extends ContainerBase<TileEMPTower>
             ItemStack targetItemStack = targetSlot.getStack();
             targetItemStackCopy = targetItemStack.copy();
 
-            if (slotIndex > 0)
+            if (slotIndex >= PLAYER_INVENTORY_START_SLOT_INDEX)
             {
-                if (this.getSlot(0).isItemValid(targetItemStack))
+                if (this.getSlot(BATTERY_SLOT_INDEX).isItemValid(targetItemStack))
                 {
-                    if (!this.mergeItemStack(targetItemStack, 0, 1, false))
+                    if (!this.mergeItemStack(targetItemStack, BATTERY_SLOT_INDEX, PLAYER_INVENTORY_START_SLOT_INDEX, false))
                     {
                         return ItemStack.EMPTY;
                     }
                 }
             }
-            else if (!this.mergeItemStack(targetItemStack, 1, 36 + 1, false))
+            else if (!this.mergeItemStack(targetItemStack, PLAYER_INVENTORY_START_SLOT_INDEX, PLAYER_INVENTORY_END_SLOT_INDEX_EXCLUSIVE, false))
             {
                 return ItemStack.EMPTY;
             }

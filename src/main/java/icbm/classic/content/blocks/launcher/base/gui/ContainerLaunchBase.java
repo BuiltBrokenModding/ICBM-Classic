@@ -14,14 +14,20 @@ import net.minecraftforge.items.SlotItemHandler;
  */
 public class ContainerLaunchBase extends ContainerBase<TileLauncherBase>
 {
+    private static final int MISSILE_SLOT_INDEX = 0;
+    private static final int BATTERY_SLOT_INDEX = MISSILE_SLOT_INDEX + 1;
+    private static final int PLAYER_INVENTORY_START_SLOT_INDEX = BATTERY_SLOT_INDEX + 1;
+    private static final int PLAYER_INVENTORY_SLOT_COUNT = 36;
+    private static final int PLAYER_INVENTORY_END_SLOT_INDEX_EXCLUSIVE = PLAYER_INVENTORY_START_SLOT_INDEX + PLAYER_INVENTORY_SLOT_COUNT;
+
     public ContainerLaunchBase(int id, PlayerEntity player, TileLauncherBase tileEntity)
     {
         super(ContainerReg.LAUNCHER_BASE.get(), id, player, tileEntity);
 
         // Missile Slot
-        this.addSlot(new SlotItemHandler(tileEntity.inventory, 0, 88, 47));
+        this.addSlot(new SlotItemHandler(tileEntity.inventory, MISSILE_SLOT_INDEX, 88, 47));
         // Battery Slot
-        this.addSlot(new SlotItemHandler(tileEntity.inventory, 1, 141, 47));
+        this.addSlot(new SlotItemHandler(tileEntity.inventory, BATTERY_SLOT_INDEX, 141, 47));
 
         addPlayerInventory(player, 7, 84);
     }
@@ -37,24 +43,24 @@ public class ContainerLaunchBase extends ContainerBase<TileLauncherBase>
             ItemStack targetItemStack = targetSlot.getStack();
             targetItemStackCopy = targetItemStack.copy();
 
-            if (slotIndex > 0)
+            if (slotIndex >= PLAYER_INVENTORY_START_SLOT_INDEX)
             {
-                if (this.getSlot(0).isItemValid(targetItemStack))
+                if (this.getSlot(MISSILE_SLOT_INDEX).isItemValid(targetItemStack))
                 {
-                    if (!this.mergeItemStack(targetItemStack, 0, 1, false))
+                    if (!this.mergeItemStack(targetItemStack, MISSILE_SLOT_INDEX, BATTERY_SLOT_INDEX, false))
                     {
                         return ItemStack.EMPTY;
                     }
                 }
-                else if (this.getSlot(1).isItemValid(targetItemStack))
+                else if (this.getSlot(BATTERY_SLOT_INDEX).isItemValid(targetItemStack))
                 {
-                    if (!this.mergeItemStack(targetItemStack, 1, 2, false))
+                    if (!this.mergeItemStack(targetItemStack, BATTERY_SLOT_INDEX, PLAYER_INVENTORY_START_SLOT_INDEX, false))
                     {
                         return ItemStack.EMPTY;
                     }
                 }
             }
-            else if (!this.mergeItemStack(targetItemStack, 2, 36 + 2, false))
+            else if (!this.mergeItemStack(targetItemStack, PLAYER_INVENTORY_START_SLOT_INDEX, PLAYER_INVENTORY_END_SLOT_INDEX_EXCLUSIVE, false))
             {
                 return ItemStack.EMPTY;
             }
