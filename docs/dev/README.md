@@ -14,7 +14,10 @@ This index is for human contributors and coding agents working on ICBM Classic. 
 | [Conventional Commits](conventional-commits.md)                  | Writing commit messages                                               |
 | [Development Tools](tools.md)                                    | Running Markdown lint and other tooling                               |
 | [Markdown Lint Configuration](markdown-lint.md)                  | Editing Markdown and needing the lint rules                           |
+| [Test Playbooks](test-playbooks.md)                              | Creating or maintaining repeatable manual and UI test procedures      |
 | [Policies](../policies/README.md)                                | Before contributing, especially AI usage, ports, and pull requests    |
+
+For repeatable, non-destructive Minecraft client checks, see the [Minecraft UI Smoke Suite](../tests/minecraft-ui-smoke-suite.md) and its individual [UI test playbooks](../tests/playbooks/).
 
 AI-assisted contributions are limited by the [AI usage policy](../policies/ai-usage-policy.md). Read it before starting; a human must review everything an agent produces.
 

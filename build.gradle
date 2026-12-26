@@ -131,6 +131,10 @@ minecraft {
             workingDirectory project.file('run')
             property 'forge.logging.markers', 'SCAN,REGISTRIES,REGISTRYDUMP'
             property 'forge.logging.console.level', 'debug'
+            if (project.findProperty('mcpRemoteControl') == 'true') {
+                property 'mcp.remote_control', 'true'
+                property 'mcp.background_input', 'true'
+            }
             mods {
                 icbm {
                     source sourceSets.main
