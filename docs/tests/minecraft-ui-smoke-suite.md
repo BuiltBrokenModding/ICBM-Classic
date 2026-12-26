@@ -8,11 +8,13 @@ The suite name is `ICBM UI Smoke Tests`; use that exact name for this suite's de
 
 Tests in this suite must not place or break blocks, pick up or move items, activate machines, or alter existing builds. World creation and the listed gamerule setup are permitted only for this dedicated test world. Close screens normally and use **Save and Quit**; do not delete the test world during cleanup.
 
+Keep exactly one Minecraft client open while running this suite. Reuse it across test cases only when intentionally batching them; do not start a second client for another case. If a case is run standalone, close the client when it finishes. At the end of a batch, close it using [Close the development client](playbooks/close-development-client.md). If another or unidentified Minecraft client is already open, stop and ask a human before starting or closing anything not clearly owned by this test session.
+
 ## Reusable playbooks
 
 Follow the playbooks in order as needed:
 
-1. [Start the development client](playbooks/start-development-client.md).
+1. [Start or reuse exactly one development client](playbooks/start-development-client.md).
 2. [Find or create a test world](playbooks/find-or-create-suite-world.md).
 3. [Prepare and confirm the test world](playbooks/prepare-and-confirm-suite-world.md).
 4. [Inspect the ICBM creative tab](playbooks/inspect-creative-tab.md).
@@ -62,6 +64,6 @@ Follow the playbooks in order as needed:
 
 ## Run record and cleanup
 
-For each run, record the date, client/build revision, pass/fail for each case, any item identifier mismatches, and links to screenshots if captured. Leave the dedicated test world intact. Use **Save and Quit** when finished; never remove a save as test cleanup.
+For each run, record the date, client/build revision, pass/fail for each case, any item identifier mismatches, and links to screenshots if captured. Leave the dedicated test world intact. Use **Save and Quit** when finished; never remove a save as test cleanup. If the run is not an intentional batch, close the client after its standalone test; otherwise close it after the final case using the [client shutdown playbook](playbooks/close-development-client.md).
 
 Keep the run record and any screenshots so failures can be reviewed. Preserve the dedicated test world for future runs.

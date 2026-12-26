@@ -5,6 +5,7 @@ Check every item in the ICBM creative tab for the expected title, information, a
 ## Prerequisites
 
 - Use a world that passed [Prepare and confirm the test world](prepare-and-confirm-suite-world.md). If no ready world exists, first follow [Find or create a test world](find-or-create-suite-world.md).
+- Continue in the single development client used to prepare the world; do not launch another client during this test session.
 - Follow the [suite safety rules](../minecraft-ui-smoke-suite.md#suite-world-and-safety-rules).
 - Follow [Inspect the ICBM creative tab](inspect-creative-tab.md) to identify the complete expected item sequence.
 - Use the English (US) client language for comparison with the expected strings in `en_us.json`; do not change a shared language preference just for this test.

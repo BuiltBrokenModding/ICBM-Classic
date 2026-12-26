@@ -4,7 +4,7 @@ Load the dedicated world for the active suite or test. Before starting, take the
 
 ## Prerequisites
 
-- The development client is at the title screen; use [Start the development client](start-development-client.md) if needed.
+- Exactly one development client for this test session is open and at the title screen; establish or verify that state with [Start the development client](start-development-client.md). Reuse it rather than launching another client.
 - Read and follow the active suite's or test's world and safety rules. For the Minecraft UI Smoke Suite, use its [world and safety rules](../minecraft-ui-smoke-suite.md#suite-world-and-safety-rules).
 
 ## Steps

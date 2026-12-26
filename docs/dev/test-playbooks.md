@@ -28,6 +28,7 @@ Not every playbook needs every heading, but do not leave prerequisites, success 
 - Preserve unrelated user data. Never make deletion, overwriting, or cleanup a default setup step; explain the safe stop condition when a pre-existing resource conflicts with the expected test state.
 - Prefer observable readiness checks over fixed delays. When a wait is necessary, describe what the operator should wait to see before continuing.
 - Keep procedures usable by a human or an approved game-control tool where practical. Do not assume a tool is connected; describe how to confirm its live state before sending input.
+- For UI tests that launch desktop clients, document how to reuse an existing instance, prevent duplicate launches, and close the client safely after a standalone run or the final batched test.
 - Refer to the suite overview for canonical suite names and suite-wide constraints instead of letting copies drift.
 
 ## Add or update a playbook
