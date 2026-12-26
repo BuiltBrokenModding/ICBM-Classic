@@ -48,6 +48,8 @@ instructions that should not be committed (not for credentials or secrets)
 
 Shared contributor and coding-agent guidance for this project lives in `docs/dev/`; start at [the developer guide index](docs/dev/README.md) for the project layout and verification checklist. Follow [the general coding practices](docs/dev/coding.md), [the test-writing practices](docs/dev/testing.md) when adding tests, and [the container menu and inventory practices](docs/dev/containers.md) for container-specific guidance.
 
+For agent-driven Minecraft UI interactions, follow the [Minecraft Mod MCP skill](.junie/skills/minecraft-mod-mcp/SKILL.md) and its [human-readable developer guide](docs/dev/minecraft-mod-mcp.md).
+
 ## Work Logging: `.scratch/ai-work-log`
 
 `.scratch/` is a local-only working directory for the whole project, not an agent-only folder. It is **not** committed to the project history and is listed in `.gitignore`. Besides `ai-work-log/`, it can also hold other local-only, ad-hoc outputs such as human developer notes, helper scripts, downloaded temp references, or test run output — anything that shouldn't be committed. `ai-work-log/` specifically is the AI-agent work history subfolder, and exists purely to preserve agent work history across sessions and tools.
