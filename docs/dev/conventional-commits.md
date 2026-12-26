@@ -39,3 +39,4 @@ fix(config): preserve released configuration behavior
 refactor(registry): simplify internal registration flow
 chore: clean up development-only files
 ```
+

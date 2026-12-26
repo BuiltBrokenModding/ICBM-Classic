@@ -46,7 +46,7 @@ instructions that should not be committed (not for credentials or secrets)
 
 ## Coding Patterns
 
-Shared contributor and coding-agent guidance for this project lives in `docs/dev/`. Follow [the test-writing practices](docs/dev/testing.md) when adding tests, and [the container menu and inventory practices](docs/dev/containers.md) for container-specific guidance.
+Shared contributor and coding-agent guidance for this project lives in `docs/dev/`; start at [the developer guide index](docs/dev/README.md) for the project layout and verification checklist. Follow [the general coding practices](docs/dev/coding.md), [the test-writing practices](docs/dev/testing.md) when adding tests, and [the container menu and inventory practices](docs/dev/containers.md) for container-specific guidance.
 
 ## Work Logging: `.scratch/ai-work-log`
 
