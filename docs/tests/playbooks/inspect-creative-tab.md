@@ -1,11 +1,14 @@
 # Inspect the ICBM Creative Tab
 
+> **Deprecated:** Do not use this playbook until a replacement game-control tool is identified and configured. Retained for reference only.
+
 Check that the ICBM creative tab displays the expected registered items in order without changing the player's inventory.
 
 ## Prerequisites
 
-- Use a world that passed [Prepare and confirm the test world](prepare-and-confirm-suite-world.md). If no ready world exists, first follow [Find or create a test world](find-or-create-suite-world.md).
-- Continue in the single development client used to prepare the world; do not launch another client during this test session.
+- Before inspecting, the player must be standing in the ready test world for the active suite or test. Check with `get_player_info` and `get_world_info`: a player name and the target world name must be returned. If they are not, run [Enter the test world](enter-test-world.md) now. It starts or reuses the client, connects MCP, opens Singleplayer, creates the dedicated world if it is absent, loads it, and prepares it. Do not stop because the client is not running, the world is missing, or the game is at the title screen; those are normal starting states handled by that playbook. Do not substitute another save.
+- Use the single development client; do not launch another client during this test session.
+- Follow the autonomy rules in [Enter the test world](enter-test-world.md#autonomy-rules-read-first): stop only after a tried-and-retried action fails, never because MCP reports `processAlive=false`.
 - Follow the [suite safety rules](../minecraft-ui-smoke-suite.md#suite-world-and-safety-rules).
 
 ## Steps

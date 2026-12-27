@@ -1,6 +1,6 @@
 ---
 name: icbm-run-client
-description: Start the ICBM-Classic Minecraft development client (Forge 1.14.4 runClient) with the Gradle wrapper under the correct Java version, optionally with the MCP game-control bridge, keeping exactly one client open. Use when asked to launch, run, or start the game or client, or before any in-game or UI test.
+description: Start the ICBM-Classic Minecraft development client (Forge 1.14.4 runClient) with the Gradle wrapper under the correct Java version, keeping exactly one client open. Use when asked to launch, run, or start the game or client.
 ---
 
 # Start the ICBM-Classic development client

@@ -1,5 +1,7 @@
 # Minecraft UI Smoke Suite
 
+> **Deprecated:** Do not use this suite or its playbooks until a replacement game-control tool is identified and configured. Retained for reference only.
+
 This document defines repeatable, non-destructive end-to-end checks for the development client. The reusable procedures are in separate [UI test playbooks](playbooks/). These checks use the Minecraft game-control MCP bridge or a human operator; Gradle's `test` task does not launch or control the client. Keep these UI checks complementary to the focused automated tests described in [Test Writing Practices](../dev/testing.md).
 
 ## Suite world and safety rules
@@ -8,11 +10,15 @@ The suite name is `ICBM UI Smoke Tests`; use that exact name for this suite's de
 
 Tests in this suite must not place or break blocks, pick up or move items, activate machines, or alter existing builds. World creation and the listed gamerule setup are permitted only for this dedicated test world. Close screens normally and use **Save and Quit**; do not delete the test world during cleanup.
 
-Keep exactly one Minecraft client open while running this suite. Reuse it across test cases only when intentionally batching them; do not start a second client for another case. If a case is run standalone, close the client when it finishes. At the end of a batch, close it using [Close the development client](playbooks/close-development-client.md). If another or unidentified Minecraft client is already open, stop and ask a human before starting or closing anything not clearly owned by this test session.
+Keep exactly one Minecraft client open while running this suite. Reuse it across test cases only when intentionally batching them; do not start a second client for another case. If a case is run standalone, close the client when it finishes. At the end of a batch, close it using [Close the development client](playbooks/close-development-client.md). A Minecraft client that is already running is the client to reuse; if none is running, start one. Ask a human only when several Minecraft windows exist and none can be identified as this project's client.
+
+### Autonomous execution
+
+Any agent, including smaller models, running a case in this suite is expected to carry out client startup, MCP connection, navigation to Singleplayer, world creation when the suite world is absent, and entering the world without asking for confirmation. An absent client, an absent world, and a title-screen start are normal starting states, not failures. Stop only when an action was tried, retried once, and still failed, or when a safety rule above applies. Do not stop because MCP status reports `processAlive=false`; rely on screenshots and screen state. The ordered script is [Enter the test world](playbooks/enter-test-world.md).
 
 ## Reusable playbooks
 
-Follow the playbooks in order as needed:
+Follow the playbooks in order as needed. [Enter the test world](playbooks/enter-test-world.md) runs items 1-3 as one script and is the starting point for any in-world case:
 
 1. [Start or reuse exactly one development client](playbooks/start-development-client.md).
 2. [Find or create a test world](playbooks/find-or-create-suite-world.md).
@@ -26,9 +32,9 @@ Follow the playbooks in order as needed:
 
 **Setup:** [Start the development client](playbooks/start-development-client.md).
 
-**Steps:** Wait for the title screen; with MCP, check that the bridge responds and the client process is live.
+**Steps:** Wait for the title screen; with MCP, check that the bridge responds and that a screenshot and screen state show the title screen.
 
-**Pass:** The title screen is visible and accepts input; MCP does not report a stale/disconnected client.
+**Pass:** The title screen is visible and accepts input; MCP responds to ping, screenshot, and screen-state requests. MCP's `processAlive` flag is not a pass/fail signal.
 
 ### UI-WORLD-01: Suite world is ready
 
@@ -40,7 +46,7 @@ Follow the playbooks in order as needed:
 
 ### UI-CREATIVE-01: The ICBM creative tab matches its expected contents and order
 
-**Setup:** [Inspect the ICBM creative tab](playbooks/inspect-creative-tab.md). If no world is ready, follow the world playbooks first; do not skip setup or use a different world.
+**Setup:** [Inspect the ICBM creative tab](playbooks/inspect-creative-tab.md). If `ICBM UI Smoke Tests` is not already loaded and ready, run [Find or create a test world](playbooks/find-or-create-suite-world.md) to load it or create it if absent, then run [Prepare and confirm the test world](playbooks/prepare-and-confirm-suite-world.md). Do not skip setup or use a different world.
 
 **Steps:** Inspect every page of the ICBM tab without selecting items. Record visible `icbm:` identifiers in order and compare them with the expected creative-tab sequence in [`ItemRegCreativeTabTest`](../../src/test/java/icbm/classic/content/reg/ItemRegCreativeTabTest.java). Confirm `launcher_frame_base` and `launcher_frame_top` are absent.
 
@@ -48,7 +54,7 @@ Follow the playbooks in order as needed:
 
 ### UI-CREATIVE-02: Creative inventory can be opened and closed safely
 
-**Setup:** A world that passed UI-WORLD-01; use [Inspect the ICBM creative tab](playbooks/inspect-creative-tab.md).
+**Setup:** A world that passed UI-WORLD-01; use [Inspect the ICBM creative tab](playbooks/inspect-creative-tab.md). If `ICBM UI Smoke Tests` is not loaded or is missing from the Singleplayer saved-world list, run [Find or create a test world](playbooks/find-or-create-suite-world.md), then [Prepare and confirm the test world](playbooks/prepare-and-confirm-suite-world.md) before opening the inventory.
 
 **Steps:** Open the creative inventory, view the ICBM tab, then close the screen without clicking or dragging an item.
 
@@ -56,7 +62,7 @@ Follow the playbooks in order as needed:
 
 ### UI-CREATIVE-03: Creative-tab item appearance and tooltips are correct
 
-**Setup:** [Inspect creative-tab item appearance and tooltips](playbooks/inspect-creative-tab-items.md), after confirming the item sequence with UI-CREATIVE-01.
+**Setup:** [Inspect creative-tab item appearance and tooltips](playbooks/inspect-creative-tab-items.md), after confirming the item sequence with UI-CREATIVE-01. If `ICBM UI Smoke Tests` is not loaded or is missing from the Singleplayer saved-world list, run [Find or create a test world](playbooks/find-or-create-suite-world.md), then [Prepare and confirm the test world](playbooks/prepare-and-confirm-suite-world.md) before opening the inventory.
 
 **Steps:** Hover over every item in the ICBM tab. Check the displayed title and any information against the English localization, and inspect its unhovered and hovered rendering. For automated agent testing, capture trimmed unhovered/hovered screenshots for each item in `.test/<test-name>-<YYYY-MM-DD>/` for human review; these screenshots are not required for manual testing.
 

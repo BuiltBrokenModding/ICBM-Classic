@@ -1,10 +1,12 @@
 # Prepare and Confirm the Test World
 
+> **Deprecated:** Do not use this playbook until a replacement game-control tool is identified and configured. Retained for reference only.
+
 Prepare the dedicated world for the active suite or test and confirm it is ready for the planned checks. Use the exact world name specified by that context; do not assume a shared default name.
 
 ## Prerequisites
 
-- Identify the exact target world name from the active suite overview or test case, then load it using [Find or create a test world](find-or-create-suite-world.md).
+- Identify the exact target world name from the active suite overview or test case, then load it using [Find or create a test world](find-or-create-suite-world.md). If you are not yet in that world, run [Enter the test world](enter-test-world.md) rather than stopping.
 - Keep using the one development client established by [Start the development client](start-development-client.md); do not launch a second client during this test session.
 - Follow the active suite's or test's world and safety rules. For the Minecraft UI Smoke Suite, use its [world and safety rules](../minecraft-ui-smoke-suite.md#suite-world-and-safety-rules). Run commands only in the dedicated test world.
 

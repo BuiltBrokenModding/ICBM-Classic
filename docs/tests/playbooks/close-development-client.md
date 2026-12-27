@@ -1,5 +1,7 @@
 # Close the Development Client
 
+> **Deprecated:** Do not use this playbook until a replacement game-control tool is identified and configured. Retained for reference only.
+
 Close one identified development client used for UI testing without losing world progress. Use it either to remove a duplicate while keeping one intended client open, or to shut down after a standalone test or the final test in an intentional batch.
 
 ## Prerequisites

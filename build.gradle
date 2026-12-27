@@ -91,7 +91,6 @@ dependencies {
     testCompileOnly 'org.projectlombok:lombok:1.18.24'
     testAnnotationProcessor 'org.projectlombok:lombok:1.18.24'
 
-    // ----- Mods -----
     //implementation files('libs/NBT-Exporter-1.0-forgelib.jar')
     //compileOnly "mezz.jei:jei_1.12.2:4.16.1.302:api"
     //https://github.com/mekanism/Mekanism/tree/1.12
@@ -131,10 +130,6 @@ minecraft {
             workingDirectory project.file('run')
             property 'forge.logging.markers', 'SCAN,REGISTRIES,REGISTRYDUMP'
             property 'forge.logging.console.level', 'debug'
-            if (project.findProperty('mcpRemoteControl') == 'true') {
-                property 'mcp.remote_control', 'true'
-                property 'mcp.background_input', 'true'
-            }
             mods {
                 icbm {
                     source sourceSets.main
