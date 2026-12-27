@@ -1,7 +1,7 @@
 package icbm.classic.lib.network.packet;
 
 import icbm.classic.api.events.LaserRemoteTriggerEvent;
-import icbm.classic.content.reg.ItemReg;
+import icbm.classic.content.items.ItemLaserDetonator;
 import icbm.classic.lib.network.netty.PacketDispatcher;
 import icbm.classic.lib.radio.RadioRegistry;
 import icbm.classic.lib.radio.messages.TriggerActionTargetMessage;
@@ -9,6 +9,7 @@ import icbm.classic.prefab.FakeRadioSender;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import net.minecraft.entity.player.ServerPlayerEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.network.PacketBuffer;
 import net.minecraft.util.Hand;
@@ -47,33 +48,46 @@ public class PacketLaserDetonator {
     }
 
     public void handle(Supplier<NetworkEvent.Context> contextSupplier) {
-        PacketDispatcher.handle(contextSupplier, null, player -> {
-            if(player.world.getDimension().getType().getId() != dimId) {
-                return;
-            }
+        PacketDispatcher.handle(contextSupplier, null, this::handleServerSide);
+    }
 
-            final ItemStack stack = player.getHeldItem(hand);
-            if(stack.getItem() != ItemReg.TOOL_DETONATOR_LASER.get()) {
-                return;
-            }
+    void handleServerSide(ServerPlayerEntity player) {
+        if(hand == null || target == null) {
+            return;
+        }
 
-            final LaserRemoteTriggerEvent event = new LaserRemoteTriggerEvent(player.world, target, player);
-            if (!MinecraftForge.EVENT_BUS.post(event)) {
-                player.sendStatusMessage(new TranslationTextComponent(
-                    stack.getTranslationKey() + ".target",
-                    String.format("%.2f", event.getPos().x),
-                    String.format("%.2f", event.getPos().y),
-                    String.format("%.2f", event.getPos().z)
-                ), false);
+        if(player.world.getDimension().getType().getId() != dimId) {
+            return;
+        }
 
-                RadioRegistry.popMessage(player.world, new FakeRadioSender(player, stack, null), new TriggerActionTargetMessage(channel, event.getPos()));
-            }
-            else if(event.cancelReason != null) {
-                player.sendStatusMessage(new TranslationTextComponent(event.cancelReason), true);
-            }
-            else {
-                player.sendStatusMessage(new TranslationTextComponent(stack.getTranslationKey() + ".laser.canceled"), false);
-            }
-        });
+        final ItemStack stack = player.getHeldItem(hand);
+        if(!(stack.getItem() instanceof ItemLaserDetonator)) {
+            return;
+        }
+
+        if(!LaserTargetValidator.isValidTarget(player, target, ItemLaserDetonator.RANGE)) {
+            return;
+        }
+
+        // The held item is the trusted source of the channel, the packet only claims one
+        final String heldChannel = ((ItemLaserDetonator) stack.getItem()).getRadioChannel(stack);
+
+        final LaserRemoteTriggerEvent event = new LaserRemoteTriggerEvent(player.world, target, player);
+        if (!MinecraftForge.EVENT_BUS.post(event)) {
+            player.sendStatusMessage(new TranslationTextComponent(
+                stack.getTranslationKey() + ".target",
+                String.format("%.2f", event.getPos().x),
+                String.format("%.2f", event.getPos().y),
+                String.format("%.2f", event.getPos().z)
+            ), false);
+
+            RadioRegistry.popMessage(player.world, new FakeRadioSender(player, stack, null), new TriggerActionTargetMessage(heldChannel, event.getPos()));
+        }
+        else if(event.cancelReason != null) {
+            player.sendStatusMessage(new TranslationTextComponent(event.cancelReason), true);
+        }
+        else {
+            player.sendStatusMessage(new TranslationTextComponent(stack.getTranslationKey() + ".laser.canceled"), false);
+        }
     }
 }
