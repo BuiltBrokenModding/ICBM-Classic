@@ -1,12 +1,11 @@
 # Minecraft Mod MCP
 
-Use the configured Minecraft Mod MCP for safe game UI interaction. Follow [AGENTS.md](../../AGENTS.md) for repository workflow, safety requirements, and work logging, and use the [client startup playbook](../tests/playbooks/start-development-client.md) to identify and reuse a single development client.
+The general rules for driving a development client through the bridge (safety, verifying each action, input checks, UI playbooks) are in the shared `minecraft/mcp-ui-testing.md` page of the [Minecraft-Modding-Guidance](https://github.com/DarkGuardsman/Minecraft-Modding-Guidance/tree/main/minecraft) repository. Read it first. This page records only what is specific to this project.
 
-## Using the bridge
+## Project facts
 
-- The MCP server configuration lives in `.junie/mcp/mcp.json`; treat it as the source of truth for the configured server and version.
-- Before sending input, confirm the bridge responds, enable control mode, and verify that the displayed screen belongs to the intended client. If the MCP status and visible UI disagree, stop and resolve which client is controlled before changing a world.
-- After each action, inspect a screenshot or screen/widget state. A successful tool response or echoed argument does not prove Minecraft accepted the input.
-- Keep tests non-destructive. Use a dedicated test world and stop rather than altering an existing save when the expected state is unavailable.
-
-For the agent interaction checklist and the recorded world-name text-input attempt (including the exact tools and arguments sent), use the [Minecraft Mod MCP skill](../../.junie/skills/minecraft-mod-mcp/SKILL.md). The skill describes the observed input result without treating it as a guaranteed behavior of every MCP or client version.
+- Follow [AGENTS.md](../../AGENTS.md) for repository workflow, safety requirements, and work logging.
+- The MCP server configuration lives in `.junie/mcp/mcp.json`. It is the source of truth for the configured server and version.
+- Use the [client startup playbook](../tests/playbooks/start-development-client.md) to identify and reuse a single development client.
+- The agent interaction checklist and the recorded world-name text-input attempt (including the exact tools and arguments sent) are in the [Minecraft Mod MCP skill](../../.junie/skills/minecraft-mod-mcp/SKILL.md). The skill describes the observed input result without treating it as guaranteed behavior of every MCP or client version.
+- Playbooks and suites are described in [Test Playbooks](test-playbooks.md).

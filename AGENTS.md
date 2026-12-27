@@ -27,38 +27,34 @@ See `docs/policies/ai-usage-policy.md` for the AI usage policy, which points to 
 * Run tests: `./gradlew test` (JUnit 5 + Mockito, working directory `./run/tests`)
 * Run client/server for manual verification: see `run/` folder and Gradle run tasks (`./gradlew runClient`, `./gradlew runServer`)
 
-## Development Workflow: Test-Driven Development (TDD)
+## Shared Guidance Rules
 
-All code changes (bug fixes and new features) must follow TDD:
+Project-independent rules live in the shared [Minecraft-Modding-Guidance](https://github.com/DarkGuardsman/Minecraft-Modding-Guidance) repository, expected as a sibling clone at `../Minecraft-Modding-Guidance` (see [the developer guide](docs/dev/README.md#shared-guidelines)). Clone it with `git clone https://github.com/DarkGuardsman/Minecraft-Modding-Guidance.git ../Minecraft-Modding-Guidance`. Treat it as read-only.
 
-1. Write or update a failing test first that reproduces the bug or specifies the new behavior.
-2. Run the test and confirm it fails for the expected reason.
-3. Implement the minimal change required to make the test pass.
-4. Run the test suite again and confirm it passes.
-5. Refactor if needed, keeping tests green.
+**Before doing anything else, confirm the repository exists by opening `../Minecraft-Modding-Guidance/development/agent-workflow/README.md`. If it is missing, stop.** Do not edit files, run builds or tests, or create commits, and do not guess the rules from memory. Tell the user the shared guidance repository was not found, give the path you checked and the clone command above, and wait for them to confirm it is cloned (or to give another location). Do not clone it unless the user asks. If you can only answer a read-only question, say that the shared rules were not checked.
 
-Only skip writing a test when it is genuinely impractical (e.g. trivial typo fixes, pure documentation changes); state the reason explicitly in the work log when doing so.
+The rules are not all loaded for every task. Read only the pages that match the files you will edit, using the [rules index](https://github.com/DarkGuardsman/Minecraft-Modding-Guidance/tree/main/development/agent-workflow#which-pages-apply) (`development/agent-workflow/README.md`). In this project:
+
+* Production code in `src/main/java`, `src/api/java`, `src/main/resources`: read `development/java`, `minecraft/project-setup.md`, the matching `minecraft/forge` page, and the test-driven workflow in `development/testing`.
+* Tests in `src/test/java`: read `development/testing`, `development/junit5`, and `minecraft/forge/1.14/testing.md`.
+* `build.gradle` and `gradle.properties`: read `minecraft/forge/build-gradle.md`.
+* Markdown only (`docs/`, `README.md`, `AGENTS.md`): no code rules and no test-driven workflow. Read `development/markdown`, which links the [writing guidance](https://github.com/DarkGuardsman/Minecraft-Modding-Guidance/blob/main/AGENTS.md#writing-style-facts-with-sources) (facts with sources, small focused files, reference documents). Follow the project docs and run `gradlew markdownlint`.
+* Manual test playbooks or in-game UI testing (`docs/tests`): read `development/testing/playbooks.md` and `minecraft/mcp-ui-testing.md`.
+* Git hook scripts in `scripts/`: read `development/git-hooks`.
+* Creating a commit: read `development/conventional-commits`.
+
+The test-driven workflow (write a failing test first, confirm it fails, then implement) is defined in `development/testing` and applies to every row that changes executable behavior.
 
 ## User-Specific / Local Instructions
 
-For agents lack memory like features: Check `.scratch/USER_NOTES.md` (if present) at the start of a session for user-specific, local-only
-instructions that should not be committed (not for credentials or secrets)
+Check `.scratch/USER_NOTES.md` (if present) at the start of a session for user-specific, local-only instructions that should not be committed. See `development/agent-workflow/work-log.md` in the guidance repo for how local notes are used.
 
 ## Coding Patterns
 
-Shared contributor and coding-agent guidance for this project lives in `docs/dev/`; start at [the developer guide index](docs/dev/README.md) for the project layout and verification checklist. Follow [the general coding practices](docs/dev/coding.md), [the test-writing practices](docs/dev/testing.md) when adding tests, and [the container menu and inventory practices](docs/dev/containers.md) for container-specific guidance.
+Shared contributor and coding-agent guidance for this project lives in `docs/dev/`; start at [the developer guide index](docs/dev/README.md) for the project layout, the shared coding guidance, and the verification checklist. Follow [the test-writing practices](docs/dev/testing.md) when adding tests, and [the container menu and inventory practices](docs/dev/containers.md) for container-specific guidance.
 
 For agent-driven Minecraft UI interactions, follow the [Minecraft Mod MCP skill](.junie/skills/minecraft-mod-mcp/SKILL.md) and its [human-readable developer guide](docs/dev/minecraft-mod-mcp.md).
 
 ## Work Logging: `.scratch/ai-work-log`
 
-`.scratch/` is a local-only working directory for the whole project, not an agent-only folder. It is **not** committed to the project history and is listed in `.gitignore`. Besides `ai-work-log/`, it can also hold other local-only, ad-hoc outputs such as human developer notes, helper scripts, downloaded temp references, or test run output — anything that shouldn't be committed. `ai-work-log/` specifically is the AI-agent work history subfolder, and exists purely to preserve agent work history across sessions and tools.
-
-Rules:
-
-* Every discrete work task gets its own Markdown file in `.scratch/ai-work-log/`.
-* File naming: `YYYY-MM-DD-HHMM_short-title.md`, e.g. `2026-10-18-2318_recipe_data_gen.md`.
-    * The date/time prefix uses 24-hour local time, no seconds.
-    * The title portion is a short, lowercase, underscore- or hyphen-separated summary of the task, 60 characters or fewer.
-* Files are **append-only**. Never rewrite or delete existing entries in a log file; always add new information below the existing content (e.g. a new `## Update <timestamp>` section).
-* Use the log to record: the task/issue being worked on, investigation notes, decisions made, commands run, test results, and the final outcome, so future agents/sessions can pick up context quickly.
+`.scratch/` is a local-only working directory for the whole project, not an agent-only folder. It is **not** committed to the project history and is listed in `.gitignore`. Every discrete work task gets its own file in `.scratch/ai-work-log/`. The naming, append-only rule, and what to record are in `development/agent-workflow/work-log.md` of the guidance repo.

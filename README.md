@@ -103,3 +103,7 @@ See git history for complete list. Following list is more specific contributions
 ### Getting started
 
 See the [development setup guide](docs/development-setup.md) for installing the required JDK, building with the Gradle wrapper, and optionally configuring IntelliJ IDEA.
+
+### Commit messages
+
+Follow the shared [Conventional Commits guide](https://github.com/DarkGuardsman/Minecraft-Modding-Guidance/tree/main/development/conventional-commits) when creating commits. See the [developer guide](docs/dev/README.md#commit-messages) for how it applies to this project.

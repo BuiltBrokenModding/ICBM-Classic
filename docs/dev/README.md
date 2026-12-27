@@ -6,14 +6,13 @@ This index is for human contributors and coding agents working on ICBM Classic. 
 
 | Document                                                         | Read it when                                                          |
 |------------------------------------------------------------------|-----------------------------------------------------------------------|
-| [AGENTS.md](../../AGENTS.md)                                     | Always, for agents: workflow rules, TDD, and work logging             |
+| [AGENTS.md](../../AGENTS.md)                                     | Always, for agents: which shared rules apply to which files, and logs |
 | [Development Setup](../development-setup.md)                     | Setting up a machine, building, or running the game                   |
-| [General Coding Practices](coding.md)                            | Writing or changing any production or test code                       |
+| [Project Layout](project-layout.md)                              | Finding where code, resources, registrations, and the API live        |
 | [Test Writing Practices](testing.md)                             | Adding or changing tests                                              |
 | [Container Menu and Inventory Practices](containers.md)          | Changing container menus, slots, or inventory screens                 |
-| [Conventional Commits](conventional-commits.md)                  | Writing commit messages                                               |
 | [Development Tools](tools.md)                                    | Running Markdown lint and other tooling                               |
-| [Markdown Lint Configuration](markdown-lint.md)                  | Editing Markdown and needing the lint rules                           |
+| [Markdown Lint Configuration](markdown-lint.md)                  | Editing Markdown and needing this project's lint settings             |
 | [Test Playbooks](test-playbooks.md)                              | Creating or maintaining repeatable manual and UI test procedures      |
 | [Policies](../policies/README.md)                                | Before contributing, especially AI usage, ports, and pull requests    |
 
@@ -22,6 +21,27 @@ For repeatable, non-destructive Minecraft client checks, see the [Minecraft UI S
 For configured game-control bridge use, see the [Minecraft Mod MCP guide](minecraft-mod-mcp.md).
 
 AI-assisted contributions are limited by the [AI usage policy](../policies/ai-usage-policy.md). Read it before starting; a human must review everything an agent produces.
+
+## Shared guidelines
+
+Project-independent guidance is kept in the shared [Minecraft-Modding-Guidance](https://github.com/DarkGuardsman/Minecraft-Modding-Guidance) repository so several mod projects can use the same rules. Clone it once per machine into a sibling folder of the projects (for example `../Minecraft-Modding-Guidance`).
+
+The repository is required for this project. If it is not cloned, agents must stop and tell the user instead of guessing the rules; see [AGENTS.md](../../AGENTS.md#shared-guidance-rules) for the check and the clone command.
+
+| Path in the guidance repository    | Covers                                                                      |
+|------------------------------------|-----------------------------------------------------------------------------|
+| `development/java`                 | K.I.S.S., focused classes, Lombok, one type per file, static analysis       |
+| `development/testing`              | Test levels, test-first, focus, Arrange-Act-Assert, fixtures, playbooks     |
+| `development/junit5`               | Test naming, organization, `@Nested`, `@DisplayName`, `@Tag`                |
+| `development/conventional-commits` | Commit message format, types, scopes, and breaking-change markers           |
+| `development/git-hooks`            | Storing and enabling Git hooks, and staged-only checks                      |
+| `development/markdown`             | Writing rules (facts with sources, small files) and Markdown linting        |
+| `development/agent-workflow`       | Which pages apply to which files, work logs, and local notes                |
+| `minecraft/mcp-ui-testing.md`      | Driving a development client through Minecraft Mod MCP                      |
+| `minecraft/forge`                  | Forge `build.gradle` setup and decoupled custom recipes                     |
+| `minecraft/forge/1.14`             | Forge 1.14 containers, registries, testing, and Java 8 Gradle notes         |
+
+Treat the guidance repository as read-only: propose changes to a human instead of editing it. Each project guide here ([testing](testing.md), [containers](containers.md)) only records what is specific to this project and relies on the shared rules for everything else, so read the shared page first. General coding rules, such as keeping classes focused and decoupling code from hard dependencies like registry entries, have no project page; read `development/java` and `minecraft/forge` in the shared repository. When this project's guide and the shared page disagree, the project guide wins.
 
 ## Project facts live in a few files
 
@@ -36,26 +56,9 @@ Versions and identifiers are intentionally not repeated in the docs. Read them f
 | Markdown lint tasks                          | `gradle/markdownlint.gradle`, `.markdownlint-cli2.jsonc`               |
 | CI                                           | `.github/workflows/gradle.yml`                                         |
 
-## Repository layout
+For the folder structure, registration classes, and API location, see the [Project Layout](project-layout.md).
 
-| Path                                  | Contents                                                                                                       |
-|---------------------------------------|----------------------------------------------------------------------------------------------------------------|
-| `src/main/java/icbm/classic`          | Mod code. Main packages: `api`, `client`, `command`, `config`, `content`, `lib`, `mods`, `prefab`              |
-| `src/main/java/icbm/datagen`          | Data generators for block states and models, item models, item tags, loot tables, and recipes                  |
-| `src/api`                             | Public API sources and resources, compiled into the main source set                                            |
-| `src/generated/resources`             | Generated data (models, block states, tags, loot tables, recipes). Regenerate it; do not hand-edit it          |
-| `src/main/resources`                  | Assets, data, `META-INF/mods.toml`, and the access transformer `ICBMClassic_at.cfg`                            |
-| `src/test/java`                       | Tests, in the same packages as the code they test                                                              |
-| `src/test/resources`                  | Test fixtures, including saved NBT under `data/saves` and Mockito configuration                                |
-| `run/`                                | Working directory for the game runs. Tests use `run/tests`. Not committed                                      |
-| `docs/`                               | Documentation, including these guides and the policies                                                         |
-| `scripts/`                            | Scripts such as the `commit-msg` hook                                                                          |
-| `libs/`                               | Optional local libraries; currently empty. Prefer declaring dependencies in `build.gradle`                     |
-| `.scratch/`                           | Local-only notes and the agent work log. Not committed                                                         |
-
-Inside `icbm.classic.content`, registrations are kept in the `reg` package. Look there first to find how a block, item, entity, tile, or container is registered: `BlockReg`, `ItemReg`, `EntityReg`, `TileReg`, `ContainerReg`, and `RecipeReg`.
-
-### Generated data
+## Generated data
 
 Block states and models, item models, item tags, loot tables, and static recipes are produced by the generators in `icbm.datagen`. They are registered in `ICBMClassic.registerDatagen` and written to `src/generated/resources` by the `runData` Gradle task. The normal build and test tasks do not run the generators, so after changing a generator, or adding a block, item, or recipe that has generated data, run `runData` and include the regenerated output in the same change. Recipes that depend on runtime data, such as cargo, cluster, and bomblet recipes, are implemented in code under `icbm.classic.content` rather than generated.
 
@@ -78,14 +81,18 @@ Run the check that matches what you changed, and record what you ran in the work
 | Before finishing a code change      | Run the full `gradlew test`, then `gradlew build` when the change touches build or resources   |
 | Markdown or documentation change    | Run `gradlew markdownlint`                                                                     |
 | Generator or generated-data change  | Run `gradlew runData`, then the tests                                                          |
-| Commit                              | Use a [Conventional Commit](conventional-commits.md) message                                   |
+| Commit                              | Follow the shared [commit guide](#commit-messages)                                             |
 
 If a command cannot be run in your environment, say so explicitly instead of reporting the result as passing.
 
+## Commit messages
+
+The guide for creating commits is the shared [Conventional Commits](https://github.com/DarkGuardsman/Minecraft-Modding-Guidance/tree/main/development/conventional-commits) page (`development/conventional-commits` in the guidance repository). It covers the format, types, scopes, and breaking-change markers. This project has no additions to it. The `scripts/commit-msg` hook enforces the format; see [Development Tools](tools.md#commit-message-hook).
+
 ## Working conventions at a glance
 
-- Follow the test-first workflow in [AGENTS.md](../../AGENTS.md) and the details in [Test Writing Practices](testing.md).
-- Keep classes and methods focused and simple; see [General Coding Practices](coding.md).
+- When changing executable code, follow the test-driven workflow in `development/testing` of the shared guidance repo, and this project's [Test Writing Practices](testing.md). It does not apply to Markdown-only changes.
+- Keep classes and methods focused and simple, and decouple code from hard dependencies such as registry entries; see `development/java` in the shared guidance repository.
 - Match the surrounding code's style, including its brace and indentation style, which varies between older and newer files. Do not reformat code you are not changing.
 - Make the smallest change that solves the task, and keep unrelated cleanups in separate changes.
 - Do not commit `.scratch/`, `run/`, or build output. They are ignored by `.gitignore`.

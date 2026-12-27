@@ -23,8 +23,8 @@ Markdown files are linted with `markdownlint-cli2` through Gradle. Run `gradlew.
 
 Gradle uses Node.js 22+ already available on `PATH` (with npm), or downloads its pinned Node.js version otherwise. npm dependencies are kept under `build/markdownlint`, not the project root. The task definitions are in `gradle/markdownlint.gradle`, which `build.gradle` applies.
 
-See [Markdown lint configuration](markdown-lint.md) for the checked rules and customizations.
+See [Markdown lint configuration](markdown-lint.md) for this project's lint settings. The general writing and lint rules, including the [writing guidance](https://github.com/DarkGuardsman/Minecraft-Modding-Guidance/blob/main/AGENTS.md#writing-style-facts-with-sources) (facts with sources, small files, reference documents), are in the shared [Markdown guidance](https://github.com/DarkGuardsman/Minecraft-Modding-Guidance/tree/main/development/markdown).
 
 ## Commit message hook
 
-`scripts/commit-msg` is copied into `.git/hooks` when the `build` task runs. It rejects messages that are not [Conventional Commits](conventional-commits.md). If the hook is not installed in a fresh clone, run `gradlew installLocalGitHook` or any full build once.
+`scripts/commit-msg` is copied into `.git/hooks` when the `build` task runs. It rejects messages that are not [Conventional Commits](https://github.com/DarkGuardsman/Minecraft-Modding-Guidance/tree/main/development/conventional-commits). If the hook is not installed in a fresh clone, run `gradlew installLocalGitHook` or any full build once. For how Git finds and runs hooks, see the shared [Git hooks](https://github.com/DarkGuardsman/Minecraft-Modding-Guidance/tree/main/development/git-hooks) guidance.

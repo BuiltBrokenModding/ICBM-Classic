@@ -4,7 +4,7 @@
 
 echo "commit = $1"
 
-# Create a regex for a conventional commit. `migration` is a project-specific type.
+# Create a regex for a conventional commit. `migration` is a shared type (see Minecraft-Modding-Guidance).
 conventional_commit_regex="^(build|chore|ci|docs|feat|fix|migration|perf|refactor|revert|style|test)(\([a-z \-]+\))?!?: .+$"
 
 # Get the commit message (the parameter we're given is just the path to the

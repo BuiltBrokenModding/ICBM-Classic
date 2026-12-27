@@ -68,7 +68,7 @@ The project provides ForgeGradle run tasks. In IntelliJ's Gradle tool window, ru
 
 ## Commit messages
 
-The `build` task installs `scripts/commit-msg` into `.git/hooks` to check commit message format. See the [project Conventional Commit guidance](dev/conventional-commits.md) for the standard syntax and project-specific type choices.
+The `build` task installs `scripts/commit-msg` into `.git/hooks` to check commit message format. See the [Commit messages](dev/README.md#commit-messages) section of the developer guide for the commit guide.
 
 ## Markdown linting
 
