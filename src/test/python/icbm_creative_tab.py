@@ -13,8 +13,10 @@ GRID_COLUMNS = 9
 GRID_ROWS = 5
 SCROLLBAR_X_OFFSET = 180
 SCROLLBAR_TOP_OFFSET = 18
-SCROLLBAR_BOTTOM_OFFSET = 107
+SCROLLBAR_BOTTOM_OFFSET = 122
+SCROLLBAR_THUMB_HALF_HEIGHT = 7
 SCROLL_DIVISIONS = 10
+SCROLL_SETTLE_SECONDS = 0.5
 TOOLTIP_WAIT_SECONDS = 0.35
 ICBM_TAB_INDEX = 12
 
@@ -30,9 +32,46 @@ def visible_item_positions(harness_steps, origin):
 def scrollbar_checkpoints(origin, divisions=SCROLL_DIVISIONS):
 	if type(divisions) is not int or divisions < 1:
 		raise ValueError("Scrollbar divisions must be a positive integer")
-	start = origin[1] + SCROLLBAR_TOP_OFFSET + 1
+	start = origin[1] + SCROLLBAR_TOP_OFFSET + SCROLLBAR_THUMB_HALF_HEIGHT
 	end = origin[1] + SCROLLBAR_BOTTOM_OFFSET
 	return tuple(round(start + (end - start) * step / divisions) for step in range(divisions + 1))
+
+
+def drag_scrollbar(driver, origin, start_y, end_y, mouse_button_action, mouse_position):
+	x = origin[0] + SCROLLBAR_X_OFFSET
+	harness = driver.harness
+	harness.setMousePosition(x, start_y)
+	try:
+		harness.sendMouseButtonEvent(0, mouse_button_action.PRESS, mouse_position(x=x, y=start_y))
+		harness.setMousePosition(x, end_y)
+	finally:
+		harness.sendMouseButtonEvent(0, mouse_button_action.RELEASE, None)
+	time.sleep(SCROLL_SETTLE_SECONDS)
+
+
+def capture_hover_screenshots(driver, origin, positions, checkpoints, mouse_button_action, mouse_position):
+	captures = []
+	previous_scrollbar_y = None
+	for checkpoint_index, scrollbar_y in enumerate(checkpoints):
+		if previous_scrollbar_y is not None and scrollbar_y != previous_scrollbar_y:
+			drag_scrollbar(driver, origin, previous_scrollbar_y, scrollbar_y, mouse_button_action, mouse_position)
+		previous_scrollbar_y = scrollbar_y
+		for position_index, (x, y) in enumerate(positions):
+			row, column = divmod(position_index, GRID_COLUMNS)
+			driver.move_to(x, y)
+			time.sleep(TOOLTIP_WAIT_SECONDS)
+			image_name = "icbm_creative_tab_scroll_{:02d}_row_{:02d}_column_{:02d}".format(
+				checkpoint_index, row, column)
+			image_path, _ = driver.screenshot(image_name)
+			captures.append({
+				"scrollCheckpoint": checkpoint_index,
+				"scrollbarY": scrollbar_y,
+				"gridRow": row,
+				"gridColumn": column,
+				"position": [x, y],
+				"screenshot": image_path.name,
+			})
+	return captures
 
 
 def select_icbm_tab(steps, harness_steps, harness, driver, origin, report):
@@ -62,7 +101,7 @@ def select_icbm_tab(steps, harness_steps, harness, driver, origin, report):
 
 
 def make_creative_tab_check(harness_steps, game_directory):
-	"""Record the ICBM tab and hover all visible item-slot positions while scrolling its contents."""
+	"""Record a screenshot for every item-slot hover while scrolling the ICBM creative tab."""
 
 	def check(container, harness, driver, report):
 		steps = harness_steps.HarnessSteps(harness, driver, report, game_directory=game_directory, screenshots=True)
@@ -86,23 +125,28 @@ def make_creative_tab_check(harness_steps, game_directory):
 
 			positions = visible_item_positions(harness_steps, origin)
 			checkpoints = scrollbar_checkpoints(origin)
-			hovered_slots = 0
-			for checkpoint_index, scrollbar_y in enumerate(checkpoints):
-				driver.click_at(origin[0] + SCROLLBAR_X_OFFSET, scrollbar_y)
-				for x, y in positions:
-					driver.move_to(x, y)
-					time.sleep(TOOLTIP_WAIT_SECONDS)
-					hovered_slots += 1
-				if checkpoint_index in (0, len(checkpoints) // 2, len(checkpoints) - 1):
-					driver.screenshot("icbm_creative_tab_scroll_{:02d}".format(checkpoint_index))
+			from testkit_harness.ttypes import MouseButtonAction, MousePosition
+			captures = capture_hover_screenshots(driver, origin, positions, checkpoints,
+					MouseButtonAction, MousePosition)
+			hovered_slots = len(captures)
+			saved_screenshots = sum(
+				1 for capture in captures
+				if (container.output_directory / capture["screenshot"]).is_file()
+				and (container.output_directory / capture["screenshot"]).stat().st_size > 0
+			)
 
 			report.check("the creative item grid was hovered at every scroll checkpoint",
 					hovered_slots == len(positions) * len(checkpoints), "{} cursor positions".format(hovered_slots))
+			report.check("a screenshot was saved for every hovered creative-tab slot",
+					saved_screenshots == hovered_slots,
+					"{} of {} screenshots are non-empty".format(saved_screenshots, hovered_slots))
+			report.note("creativeTabHoverScreenshots", captures)
 			report.note("creativeTabSweep", {
 				"tabPage": ICBM_TAB_INDEX // len(harness_steps.CREATIVE_TABS),
 				"scrollCheckpoints": len(checkpoints),
 				"visibleGridSlotsPerCheckpoint": len(positions),
 				"cursorPositions": hovered_slots,
+				"screenshots": len(captures),
 			})
 			steps.close_creative_inventory()
 			inventory_open = False
