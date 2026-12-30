@@ -80,6 +80,10 @@ sourceSets {
     }
 }
 
+configurations {
+    testkitPython
+}
+
 dependencies {
     // https://files.minecraftforge.net/net/minecraftforge/forge/index_1.14.4.html
     minecraft "net.minecraftforge:forge:${version_mc}-28.2.26"
@@ -106,7 +110,10 @@ dependencies {
     testImplementation 'org.junit.jupiter:junit-jupiter-api:5.8.2'
     testImplementation 'org.junit.jupiter:junit-jupiter-params:5.8.2'
     testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:5.8.2'
-    testImplementation fg.deobf('com.builtbroken.modding.mc:testkit-forge:1.6.0@jar')
+    testImplementation fg.deobf('com.builtbroken.modding.mc:testkit-forge:1.6.0-SNAPSHOT.20261230T161824225')
+    runtimeOnly fg.deobf('com.builtbroken.modding.mc:testkit-harness-forge:1.6.0-SNAPSHOT.20261230T161824225')
+    runtimeOnly 'org.apache.thrift:libthrift:0.19.0'
+    testkitPython 'com.builtbroken.modding.mc:testkit-harness-forge:1.6.0-SNAPSHOT.20261230T161824225:python@zip'
 
     //Resource injector
     // https://hosuaby.github.io/inject-resources/0.3.2/asciidoc/#inject-resources-junit-jupiter
@@ -118,6 +125,11 @@ dependencies {
     testImplementation 'org.mockito:mockito-core:4.3.1'
 }
 
+task testkitPythonUnpack(type: Sync) {
+    from { zipTree(configurations.testkitPython.singleFile) }
+    into "$buildDir/testkit"
+}
+
 apply from: 'gradle/markdownlint.gradle'
 
 minecraft {
@@ -127,7 +139,9 @@ minecraft {
 
     runs {
         client {
-            workingDirectory project.file('run')
+            workingDirectory project.file('.tests/client')
+            property 'testkit.harness.thrift.port', project.findProperty('testkitHarnessPort') ?: '9090'
+            property 'testkit.harness.block.os.input', project.findProperty('testkitBlockOsInput') ?: 'false'
             property 'forge.logging.markers', 'SCAN,REGISTRIES,REGISTRYDUMP'
             property 'forge.logging.console.level', 'debug'
             mods {
