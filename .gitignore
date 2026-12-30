@@ -43,3 +43,4 @@ output_tests/
 
 .scratch/
 .test/
+.tests/

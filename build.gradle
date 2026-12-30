@@ -141,7 +141,14 @@ minecraft {
         client {
             workingDirectory project.file('.tests/client')
             property 'testkit.harness.thrift.port', project.findProperty('testkitHarnessPort') ?: '9090'
+            property 'testkit.harness.thrift.bind', project.findProperty('testkitHarnessBind') ?: '127.0.0.1'
             property 'testkit.harness.block.os.input', project.findProperty('testkitBlockOsInput') ?: 'false'
+            if (project.hasProperty('mcWidth')) {
+                args '--width', project.property('mcWidth').toString()
+            }
+            if (project.hasProperty('mcHeight')) {
+                args '--height', project.property('mcHeight').toString()
+            }
             property 'forge.logging.markers', 'SCAN,REGISTRIES,REGISTRYDUMP'
             property 'forge.logging.console.level', 'debug'
             mods {

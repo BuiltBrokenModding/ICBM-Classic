@@ -1,0 +1,46 @@
+services:
+  icbm-client:
+    build:
+      context: .
+    ports:
+      - "127.0.0.1:9090:9090"
+    environment:
+      TESTKIT_HARNESS_TOKEN: "${TESTKIT_HARNESS_TOKEN:?Set TESTKIT_HARNESS_TOKEN before running compose}"
+      TESTKIT_SCREEN_WIDTH: "${TESTKIT_SCREEN_WIDTH:-1280}"
+      TESTKIT_SCREEN_HEIGHT: "${TESTKIT_SCREEN_HEIGHT:-720}"
+      TESTKIT_WINDOW_WIDTH: "${TESTKIT_WINDOW_WIDTH:-}"
+      TESTKIT_WINDOW_HEIGHT: "${TESTKIT_WINDOW_HEIGHT:-}"
+      TESTKIT_BLOCK_OS_INPUT: "${TESTKIT_BLOCK_OS_INPUT:-false}"
+    volumes:
+      - gradle-cache:/home/minecraft/.gradle
+      # Use long bind syntax so Windows drive-letter paths are not split at the colon.
+      - type: bind
+        source: "${MAVEN_REPO_DIR:?Set MAVEN_REPO_DIR to the host Maven repository directory}"
+        target: /home/minecraft/.m2/repository
+        read_only: true
+        bind:
+          create_host_path: false
+      # The game folder persists logs, crash reports, saves, options.txt, configuration, and mods.
+      - type: bind
+        source: "${TESTKIT_GAME_DIR:-./.tests/container/game}"
+        target: /workspace/.tests/client
+        bind:
+          create_host_path: true
+          selinux: z
+      - type: bind
+        source: "${TESTKIT_ARTIFACTS_DIR:-./.tests/container/artifacts}"
+        target: /artifacts
+        bind:
+          create_host_path: true
+          selinux: z
+      - type: bind
+        source: "${TESTKIT_OVERRIDES_DIR:-./.tests/container/overrides}"
+        target: /overrides
+        read_only: true
+        bind:
+          create_host_path: true
+          selinux: z
+    init: true
+
+volumes:
+  gradle-cache:

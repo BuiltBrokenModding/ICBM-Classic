@@ -20,6 +20,28 @@ For repeatable, non-destructive Minecraft client checks, see the [Minecraft UI S
 
 For configured game-control bridge use, see the [Minecraft Mod MCP guide](minecraft-mod-mcp.md).
 
+## Run the TestKit client in a container
+
+The root `Dockerfile` and `compose.yaml` run the Forge client on a virtual display with the TestKit harness. Compose exposes the harness only on host loopback (`127.0.0.1:9090`) and mounts the host Maven repository read-only so the locally published TestKit snapshot resolves inside the container.
+
+From the project root in PowerShell, create a fresh token and start the client:
+
+```powershell
+$bytes = New-Object byte[] 32
+$rng = [System.Security.Cryptography.RandomNumberGenerator]::Create()
+try {
+    $rng.GetBytes($bytes)
+    $env:TESTKIT_HARNESS_TOKEN = [Convert]::ToBase64String($bytes).TrimEnd('=').Replace('+', '-').Replace('/', '_')
+} finally {
+    $rng.Dispose()
+    [Array]::Clear($bytes, 0, $bytes.Length)
+}
+$env:MAVEN_REPO_DIR = Join-Path $env:USERPROFILE '.m2\repository'
+podman compose up --build
+```
+
+Use `docker compose` instead of `podman compose` when running Docker Compose. Keep the token out of command-line arguments and source files, do not print it, and generate a new token for each game process. Harness clients connect to `127.0.0.1:9090` with the same token; game data persists under `.tests/container/`. Set `TESTKIT_SCREEN_WIDTH`, `TESTKIT_SCREEN_HEIGHT`, `TESTKIT_WINDOW_WIDTH`, `TESTKIT_WINDOW_HEIGHT`, or `TESTKIT_BLOCK_OS_INPUT` in PowerShell to adjust the virtual display, game window, and input blocking.
+
 AI-assisted contributions are limited by the [AI usage policy](../policies/ai-usage-policy.md). Read it before starting; a human must review everything an agent produces.
 
 ## Shared guidelines
