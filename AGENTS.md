@@ -26,6 +26,8 @@ See `docs/policies/ai-usage-policy.md` for the AI usage policy, which points to 
 * Build: `./gradlew build` (Windows: `gradlew.bat build`)
 * Run tests: `./gradlew test` (JUnit 5 + Mockito, working directory `./run/tests`)
 * Run client/server for manual verification: see `run/` folder and Gradle run tasks (`./gradlew runClient`, `./gradlew runServer`)
+* Live-client testing: use the Podman containers. Follow [Run the TestKit client
+  in a container](docs/dev/README.md#run-the-testkit-client-in-a-container) for startup and usage instructions.
 
 ## Shared Guidance Rules
 
