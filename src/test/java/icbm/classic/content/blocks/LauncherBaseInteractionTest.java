@@ -48,4 +48,14 @@ class LauncherBaseInteractionTest {
 
         assertShiftClickRoundTrip(container, inventory, player, 2, 1);
     }
+
+    @Test
+    void shiftClickMovesValidItemsToAndFromMissileSlot() throws Exception {
+        final InventoryWithSlots inventory = inventoryAcceptingDiamondAtSlot(2, 0);
+        final PlayerEntity player = getPlayer();
+        final ContainerLaunchBase container = new ContainerLaunchBase(3, player,
+            tileWithInventory(TileLauncherBase.class, "inventory", inventory));
+
+        assertShiftClickRoundTrip(container, inventory, player, 2, 0);
+    }
 }

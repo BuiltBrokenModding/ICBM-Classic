@@ -110,6 +110,37 @@ class TextInputTest {
     }
 
     @Test
+    void commitsValidIntegerOnceAfterTypingHasBeenIdle() {
+        final AtomicInteger value = new AtomicInteger(4);
+        final List<Integer> changes = new ArrayList<>();
+        final TextInput<Integer> field = TextInput.intField(fontRenderer(), 0, 0, 40, 12,
+            value::get, value::set, changes::add);
+        field.update();
+        field.setFocused(true);
+        assertTrue(field.keyPressed(259, 0, 0));
+        assertTrue(field.charTyped('1', 0));
+        for(int tick = 0; tick < 5; tick++) {
+            field.update();
+        }
+        assertTrue(field.charTyped('7', 0));
+
+        assertEquals(4, value.get());
+        assertEquals(java.util.Collections.emptyList(), changes);
+
+        for(int tick = 0; tick < 9; tick++) {
+            field.update();
+        }
+        assertEquals(4, value.get());
+        assertEquals(java.util.Collections.emptyList(), changes);
+
+        field.update();
+
+        assertEquals(17, value.get());
+        assertEquals(java.util.Collections.singletonList(17), changes);
+        assertTrue(field.isFocused());
+    }
+
+    @Test
     void exposesValidationErrorWhenIntegerCannotBeParsed() {
         final AtomicInteger value = new AtomicInteger(4);
         final TextInput<Integer> field = TextInput.intField(fontRenderer(), 0, 0, 40, 12,

@@ -19,6 +19,7 @@ import java.util.function.Supplier;
 public class TextInput<Output> extends TextFieldWidget implements ITickingWidget{
 
     private final static int ERROR_COLOR = ColorHelper.toARGB(255, 1, 1, 255);
+    private static final int INPUT_IDLE_TICKS = 10;
 
     // Selection change handling
     @Setter
@@ -37,6 +38,10 @@ public class TextInput<Output> extends TextFieldWidget implements ITickingWidget
     @Setter
     private Consumer<Output> onSourceChange;
     private Output previousData;
+    private Consumer<Output> inputSetter;
+    private BiFunction<String, Consumer<Output>, String> inputValidator;
+    private String pendingInputText;
+    private int pendingInputTicks = -1;
 
     private String previousText;
 
@@ -74,6 +79,10 @@ public class TextInput<Output> extends TextFieldWidget implements ITickingWidget
 
     @Override
     public void update() {
+        if(isFocused() && pendingInputTicks >= 0 && ++pendingInputTicks >= INPUT_IDLE_TICKS) {
+            commitPendingInput();
+        }
+
         if(!isFocused() && sourceWatcher != null) {
             final boolean sourceChanged = detectForChange();
 
@@ -115,6 +124,8 @@ public class TextInput<Output> extends TextFieldWidget implements ITickingWidget
         // Reset error feedback when we de-select
         if(!isFocusedIn) {
             errorFeedback = null;
+            pendingInputText = null;
+            pendingInputTicks = -1;
         }
 
         // Handle focus change
@@ -133,6 +144,8 @@ public class TextInput<Output> extends TextFieldWidget implements ITickingWidget
 
     public TextInput<Output> simpleHandler(Supplier<Output> getter, Consumer<Output> setter, BiFunction<String, Consumer<Output>, String> validator) {
         sourceWatcher = getter;
+        inputSetter = setter;
+        inputValidator = validator;
         focusChangedCallback = (state) -> {
             if(!state) {
                 // Parse input from user and store into tile client side
@@ -143,6 +156,54 @@ public class TextInput<Output> extends TextFieldWidget implements ITickingWidget
             }
         };
         return this;
+    }
+
+    @Override
+    public void setText(String text) {
+        super.setText(text);
+        queueInput(text);
+    }
+
+    @Override
+    public boolean charTyped(char codePoint, int modifiers) {
+        final boolean changed = super.charTyped(codePoint, modifiers);
+        if(changed) {
+            queueInput(getText());
+        }
+        return changed;
+    }
+
+    @Override
+    public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
+        final boolean changed = super.keyPressed(keyCode, scanCode, modifiers);
+        if(changed) {
+            queueInput(getText());
+        }
+        return changed;
+    }
+
+    private void queueInput(String text) {
+        if(isFocused() && inputValidator != null && !Objects.equals(text, pendingInputText)) {
+            pendingInputText = text;
+            pendingInputTicks = 0;
+        }
+    }
+
+    private void commitPendingInput() {
+        final String text = pendingInputText;
+        pendingInputText = null;
+        pendingInputTicks = -1;
+
+        final String error = inputValidator.apply(text, inputSetter);
+        if(error != null) {
+            errorFeedback = new TranslationTextComponent(error);
+            return;
+        }
+
+        errorFeedback = null;
+        if(onSourceChange != null && detectForChange()) {
+            onSourceChange.accept(previousData);
+        }
     }
 
     public TextInput<String> stringHandler(Supplier<String> getter, Consumer<String> setter) {
