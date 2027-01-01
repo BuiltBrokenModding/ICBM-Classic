@@ -6,6 +6,7 @@ import net.minecraft.item.Items;
 import net.minecraft.nbt.CompoundNBT;
 import net.minecraft.tileentity.TileEntityType;
 import net.minecraft.util.registry.Bootstrap;
+import net.minecraftforge.energy.IEnergyStorage;
 import net.minecraftforge.items.CapabilityItemHandler;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.DisplayName;
@@ -13,12 +14,14 @@ import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.mock;
 
 @Tag("unit")
-@DisplayName("Generator inventory")
+@DisplayName("Generator fuel and energy")
 public class TileGeneratorTest {
 
     @BeforeAll
@@ -61,6 +64,18 @@ public class TileGeneratorTest {
     }
 
     @Test
+    @DisplayName("has an output-only energy buffer sized for coal")
+    public void exposesEnergyBuffer() {
+        TileGenerator generator = new TileGenerator(mock(TileEntityType.class));
+        IEnergyStorage energy = generator.energyStorage;
+
+        assertNotNull(energy);
+        assertEquals(80_000, energy.getMaxEnergyStored());
+        assertFalse(energy.canReceive());
+        assertTrue(energy.canExtract());
+    }
+
+    @Test
     @DisplayName("persists its inventory")
     public void persistsInventory() {
         TileGenerator generator = new TileGenerator(mock(TileEntityType.class));
@@ -72,6 +87,17 @@ public class TileGeneratorTest {
         restored.read(savedData);
 
         assertEquals(4, restored.inventory.getStackInSlot(0).getCount());
+    }
+
+    @Test
+    @DisplayName("restores stored energy")
+    public void restoresEnergy() {
+        TileGenerator generator = new TileGenerator(mock(TileEntityType.class));
+        CompoundNBT savedData = new CompoundNBT();
+        savedData.putInt("energy", 12345);
+        generator.read(savedData);
+
+        assertEquals(12345, generator.energyStorage.getEnergyStored());
     }
 
     @Test
@@ -90,11 +116,69 @@ public class TileGeneratorTest {
 
         assertEquals(200, generator.getBurnTime());
         assertEquals(1, generator.inventory.getStackInSlot(0).getCount());
+        assertEquals(50, generator.energyStorage.getEnergyStored());
 
         generator.updateBurnTime();
 
         assertEquals(199, generator.getBurnTime());
         assertEquals(1, generator.inventory.getStackInSlot(0).getCount());
+        assertEquals(100, generator.energyStorage.getEnergyStored());
+    }
+
+    @Test
+    @DisplayName("does not start burning fuel while the energy buffer is full")
+    public void doesNotConsumeFuelWhenBufferIsFull() {
+        TileGenerator generator = new TileGenerator(mock(TileEntityType.class));
+        Item fuelItem = new Item(new Item.Properties()) {
+            @Override
+            public int getBurnTime(ItemStack itemStack) {
+                return 100;
+            }
+        };
+        CompoundNBT savedData = new CompoundNBT();
+        savedData.putInt("energy", 80_000);
+        generator.read(savedData);
+        generator.inventory.insertItem(0, new ItemStack(fuelItem, 2), false);
+
+        generator.updateBurnTime();
+
+        assertEquals(0, generator.getBurnTime());
+        assertEquals(2, generator.inventory.getStackInSlot(0).getCount());
+    }
+
+    @Test
+    @DisplayName("fills only the remaining space in the energy buffer")
+    public void capsGeneratedEnergy() {
+        TileGenerator generator = new TileGenerator(mock(TileEntityType.class));
+        Item fuelItem = new Item(new Item.Properties()) {
+            @Override
+            public int getBurnTime(ItemStack itemStack) {
+                return 100;
+            }
+        };
+        generator.inventory.insertItem(0, new ItemStack(fuelItem), false);
+        CompoundNBT savedData = new CompoundNBT();
+        savedData.putInt("energy", 79_980);
+        savedData.putInt("burnTime", 100);
+        generator.read(savedData);
+
+        generator.updateBurnTime();
+
+        assertEquals(80_000, generator.energyStorage.getEnergyStored());
+    }
+
+    @Test
+    @DisplayName("pauses active fuel while the energy buffer is full")
+    public void pausesBurnTimeWhenBufferIsFull() {
+        TileGenerator generator = new TileGenerator(mock(TileEntityType.class));
+        CompoundNBT savedData = new CompoundNBT();
+        savedData.putInt("energy", 80_000);
+        savedData.putInt("burnTime", 100);
+        generator.read(savedData);
+
+        generator.updateBurnTime();
+
+        assertEquals(100, generator.getBurnTime());
     }
 
     @Test
