@@ -167,6 +167,7 @@
   "gui.launcherscreen": "Launcher Control Panel",
   "gui.launcherscreen.inaccuracy": "Acc: %1$sm",
   "gui.launcherscreen.inaccuracy.info": "Radius in meters from target the missile could land. Driven by a range of factors, such as: number of launchers, and distances.",
+  "gui.icbm.generator": "Generator",
   "icbm:button.disable.machine": "Disable machine",
   "info.designator.noFreq": "Frequency: Not set",
   "info.detonator.linked": "Linked explosive:",

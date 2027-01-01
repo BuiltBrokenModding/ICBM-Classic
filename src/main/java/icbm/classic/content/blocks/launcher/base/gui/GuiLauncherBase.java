@@ -73,7 +73,6 @@ public class GuiLauncherBase extends GuiContainerBase<ContainerLaunchBase>
         addButton(new TooltipTranslations(this,4, 16 + 16, 14, 14, FIRING_DELAY_TOOLTIP).withDelay(1));
     }
 
-    /** Draw the foreground layer for the GuiContainer (everything in front of the items) */
     @Override
     protected void drawGuiContainerForegroundLayer(int mouseX, int mouseY)
     {

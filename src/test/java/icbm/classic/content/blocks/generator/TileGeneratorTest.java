@@ -1,5 +1,7 @@
 package icbm.classic.content.blocks.generator;
 
+import icbm.classic.lib.energy.system.EnergySystem;
+import icbm.classic.lib.energy.system.IEnergySystem;
 import net.minecraft.inventory.container.INamedContainerProvider;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
@@ -19,19 +21,29 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
 
 @Tag("unit")
 @DisplayName("Generator fuel and energy")
 public class TileGeneratorTest {
+    private static Item energyItem;
 
     @BeforeAll
     public static void initializeRegistries() {
         Bootstrap.register();
+        energyItem = new Item(new Item.Properties());
+        final IEnergySystem energySystem = mock(IEnergySystem.class);
+        when(energySystem.canSupport(any(), any())).thenAnswer(invocation -> {
+            final Object object = invocation.getArgument(0);
+            return object instanceof ItemStack && ((ItemStack) object).getItem() == energyItem;
+        });
+        EnergySystem.register(energySystem);
     }
 
     @Test
-    @DisplayName("has one slot that accepts furnace fuel")
+    @DisplayName("has a fuel slot and five battery slots")
     public void acceptsFuel() {
         TileGenerator generator = new TileGenerator(mock(TileEntityType.class));
         Item fuelItem = new Item(new Item.Properties()) {
@@ -42,8 +54,22 @@ public class TileGeneratorTest {
         };
         ItemStack fuel = new ItemStack(fuelItem);
 
-        assertEquals(1, generator.inventory.getSlots());
+        assertEquals(6, generator.inventory.getSlots());
         assertTrue(generator.inventory.insertItem(0, fuel, false).isEmpty());
+    }
+
+    @Test
+    @DisplayName("battery slots accept only energy items")
+    public void acceptsEnergyItemsInBatterySlots() {
+        TileGenerator generator = new TileGenerator(mock(TileEntityType.class));
+        ItemStack battery = new ItemStack(energyItem);
+        ItemStack stone = new ItemStack(Items.STONE);
+
+        for (int slot = 1; slot < generator.inventory.getSlots(); slot++) {
+            assertTrue(generator.inventory.insertItem(slot, battery.copy(), false).isEmpty());
+            assertSame(stone, generator.inventory.insertItem(slot, stone, false));
+            assertTrue(generator.inventory.getStackInSlot(slot).getItem() == energyItem);
+        }
     }
 
     @Test
@@ -89,6 +115,7 @@ public class TileGeneratorTest {
     public void persistsInventory() {
         TileGenerator generator = new TileGenerator(mock(TileEntityType.class));
         generator.inventory.setStackInSlot(0, new ItemStack(Items.COAL, 4));
+        generator.inventory.setStackInSlot(5, new ItemStack(Items.DIAMOND));
         CompoundNBT savedData = new CompoundNBT();
         savedData.put("inventory", generator.inventory.serializeNBT());
 
@@ -96,6 +123,7 @@ public class TileGeneratorTest {
         restored.read(savedData);
 
         assertEquals(4, restored.inventory.getStackInSlot(0).getCount());
+        assertSame(Items.DIAMOND, restored.inventory.getStackInSlot(5).getItem());
     }
 
     @Test

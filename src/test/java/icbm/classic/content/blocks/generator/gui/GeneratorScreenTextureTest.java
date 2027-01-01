@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 
 import static icbm.classic.content.blocks.generator.gui.GeneratorMenuTestHelper.cleanUp;
 import static icbm.classic.content.blocks.generator.gui.GeneratorMenuTestHelper.createContainer;
-import static icbm.classic.content.blocks.generator.gui.GeneratorMenuTestHelper.fuelInventory;
+import static icbm.classic.content.blocks.generator.gui.GeneratorMenuTestHelper.generatorInventory;
 import static icbm.classic.content.blocks.generator.gui.GeneratorMenuTestHelper.getPlayer;
 import static icbm.classic.content.blocks.generator.gui.GeneratorMenuTestHelper.setUp;
 import static icbm.classic.content.blocks.generator.gui.GeneratorMenuTestHelper.tearDown;
@@ -37,7 +37,7 @@ class GeneratorScreenTextureTest {
     @Test
     void usesPackagedGeneratorTexture() {
         final PlayerEntity player = getPlayer();
-        final ContainerGenerator container = createContainer(fuelInventory());
+        final ContainerGenerator container = createContainer(generatorInventory());
         final GuiGenerator screen = new GuiGenerator(container, player.inventory, player.getDisplayName());
 
         assertEquals(new ResourceLocation("icbm", TEXTURE_PATH), screen.getBackground());

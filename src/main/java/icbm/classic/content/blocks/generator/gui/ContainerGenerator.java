@@ -12,11 +12,17 @@ import net.minecraftforge.items.SlotItemHandler;
 
 public class ContainerGenerator extends ContainerBase<TileGenerator> {
     private static final int FUEL_SLOT_INDEX = 0;
-    private static final int PLAYER_INVENTORY_START_SLOT_INDEX = FUEL_SLOT_INDEX + 1;
+    private static final int BATTERY_SLOT_START_INDEX = FUEL_SLOT_INDEX + 1;
+    private static final int BATTERY_SLOT_COUNT = 5;
+    private static final int MACHINE_SLOT_END_INDEX_EXCLUSIVE = BATTERY_SLOT_START_INDEX + BATTERY_SLOT_COUNT;
+    private static final int PLAYER_INVENTORY_START_SLOT_INDEX = MACHINE_SLOT_END_INDEX_EXCLUSIVE;
     private static final int PLAYER_INVENTORY_SLOT_COUNT = 36;
     private static final int PLAYER_INVENTORY_END_SLOT_INDEX_EXCLUSIVE = PLAYER_INVENTORY_START_SLOT_INDEX + PLAYER_INVENTORY_SLOT_COUNT;
     private static final int FUEL_SLOT_X = 79;
     private static final int FUEL_SLOT_Y = 55;
+    private static final int FIRST_BATTERY_SLOT_X = 43;
+    private static final int BATTERY_SLOT_Y = 27;
+    private static final int BATTERY_SLOT_X_SPACING = 18;
 
     public ContainerGenerator(int id, PlayerEntity player, TileGenerator generator) {
         this(ContainerReg.GENERATOR.get(), id, player, generator, generator.inventory);
@@ -26,7 +32,11 @@ public class ContainerGenerator extends ContainerBase<TileGenerator> {
         super(type, id, player, generator);
 
         addSlot(new SlotItemHandler(inventory, FUEL_SLOT_INDEX, FUEL_SLOT_X, FUEL_SLOT_Y));
-        addPlayerInventory(player);
+        for (int battery = 0; battery < BATTERY_SLOT_COUNT; battery++) {
+            addSlot(new SlotItemHandler(inventory, BATTERY_SLOT_START_INDEX + battery,
+                FIRST_BATTERY_SLOT_X + battery * BATTERY_SLOT_X_SPACING, BATTERY_SLOT_Y));
+        }
+		addPlayerInventory(player, 7, 84); //TODO figure out why this is off by one
     }
 
     @Override
@@ -43,8 +53,7 @@ public class ContainerGenerator extends ContainerBase<TileGenerator> {
         final ItemStack targetStack = targetSlot.getStack();
         final ItemStack originalStack = targetStack.copy();
         if (slotIndex >= PLAYER_INVENTORY_START_SLOT_INDEX) {
-            if (!getSlot(FUEL_SLOT_INDEX).isItemValid(targetStack)
-                || !mergeItemStack(targetStack, FUEL_SLOT_INDEX, PLAYER_INVENTORY_START_SLOT_INDEX, false)) {
+            if (!mergeItemStack(targetStack, FUEL_SLOT_INDEX, MACHINE_SLOT_END_INDEX_EXCLUSIVE, false)) {
                 return ItemStack.EMPTY;
             }
         } else if (!mergeItemStack(targetStack, PLAYER_INVENTORY_START_SLOT_INDEX, PLAYER_INVENTORY_END_SLOT_INDEX_EXCLUSIVE, false)) {
