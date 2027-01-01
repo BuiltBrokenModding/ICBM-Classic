@@ -1,7 +1,6 @@
-package icbm.classic.content.blocks;
+package icbm.classic.content.blocks.generator;
 
 import icbm.classic.content.blocks.generator.gui.ContainerGenerator;
-import icbm.classic.content.reg.ContainerReg;
 import icbm.classic.content.reg.TileReg;
 import icbm.classic.lib.energy.storage.EnergyBuffer;
 import icbm.classic.prefab.inventory.InventorySlot;

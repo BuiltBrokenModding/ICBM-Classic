@@ -1,4 +1,4 @@
-package icbm.classic.content.blocks;
+package icbm.classic.content.blocks.generator;
 
 import icbm.classic.content.reg.TileReg;
 import icbm.classic.lib.BlockUtils;

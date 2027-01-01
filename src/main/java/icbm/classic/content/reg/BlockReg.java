@@ -2,7 +2,7 @@ package icbm.classic.content.reg;
 
 import icbm.classic.ICBMConstants;
 import icbm.classic.api.refs.ICBMExplosives;
-import icbm.classic.content.blocks.BlockGenerator;
+import icbm.classic.content.blocks.generator.BlockGenerator;
 import icbm.classic.content.blocks.BlockSpikes;
 import icbm.classic.content.blocks.emptower.BlockEmpTowerBase;
 import icbm.classic.content.blocks.emptower.BlockEmpTowerCoil;

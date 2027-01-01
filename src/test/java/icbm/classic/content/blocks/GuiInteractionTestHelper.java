@@ -22,13 +22,13 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.mockStatic;
 import static org.mockito.Mockito.when;
 
-final class GuiInteractionTestHelper {
+public final class GuiInteractionTestHelper {
     private static final BlockPos POS = new BlockPos(2, 3, 4);
 
     private GuiInteractionTestHelper() {
     }
 
-    static void assertOpensMenu(Block block, TileEntity tile) {
+    public static void assertOpensMenu(Block block, TileEntity tile) {
         final World world = mock(World.class);
         final ServerPlayerEntity player = mock(ServerPlayerEntity.class);
         final ItemStack heldStack = mock(ItemStack.class);

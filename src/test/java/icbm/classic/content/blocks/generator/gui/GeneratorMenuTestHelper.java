@@ -1,7 +1,7 @@
 package icbm.classic.content.blocks.generator.gui;
 
 import com.builtbroken.mc.testing.junit.TestManager;
-import icbm.classic.content.blocks.TileGenerator;
+import icbm.classic.content.blocks.generator.TileGenerator;
 import icbm.classic.prefab.inventory.InventorySlot;
 import icbm.classic.prefab.inventory.InventoryWithSlots;
 import net.minecraft.entity.player.PlayerEntity;

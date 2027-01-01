@@ -1,5 +1,6 @@
-package icbm.classic.content.blocks;
+package icbm.classic.content.blocks.generator;
 
+import icbm.classic.content.blocks.GuiInteractionTestHelper;
 import net.minecraft.block.Block;
 import net.minecraft.block.Blocks;
 import net.minecraft.item.BlockItemUseContext;

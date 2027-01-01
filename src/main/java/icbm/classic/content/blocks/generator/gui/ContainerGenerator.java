@@ -1,6 +1,6 @@
 package icbm.classic.content.blocks.generator.gui;
 
-import icbm.classic.content.blocks.TileGenerator;
+import icbm.classic.content.blocks.generator.TileGenerator;
 import icbm.classic.content.reg.ContainerReg;
 import icbm.classic.prefab.gui.ContainerBase;
 import icbm.classic.prefab.inventory.InventoryWithSlots;

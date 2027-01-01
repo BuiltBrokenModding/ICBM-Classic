@@ -1,7 +1,7 @@
 package icbm.classic.content.reg;
 
 import icbm.classic.ICBMConstants;
-import icbm.classic.content.blocks.TileGenerator;
+import icbm.classic.content.blocks.generator.TileGenerator;
 import icbm.classic.content.blocks.emptower.TileEMPTower;
 import icbm.classic.content.blocks.emptower.TileEmpTowerFake;
 import icbm.classic.content.blocks.launcher.base.TileLauncherBase;

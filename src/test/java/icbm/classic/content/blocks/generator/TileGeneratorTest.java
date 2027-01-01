@@ -1,4 +1,4 @@
-package icbm.classic.content.blocks;
+package icbm.classic.content.blocks.generator;
 
 import net.minecraft.inventory.container.INamedContainerProvider;
 import net.minecraft.item.Item;
