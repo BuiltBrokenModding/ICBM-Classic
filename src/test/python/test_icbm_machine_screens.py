@@ -39,6 +39,7 @@ class MachineScreenTest(unittest.TestCase):
 		self.assertEqual(
 			[
 				("icbm:emp_tower_base", "GuiEMPTower"),
+				("icbm:generator", "GuiGenerator"),
 				("icbm:radar_screen", "GuiRadarStation"),
 				("icbm:launcher_base", "GuiLauncherBase"),
 				("icbm:launcher_screen", "GuiLauncherScreen"),

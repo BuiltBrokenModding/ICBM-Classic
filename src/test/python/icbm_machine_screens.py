@@ -27,6 +27,7 @@ class MachineScreen:
 
 MACHINE_SCREENS = (
 	MachineScreen("emp_tower_base", "icbm:emp_tower_base", "GuiEMPTower"),
+	MachineScreen("generator", "icbm:generator", "GuiGenerator"),
 	MachineScreen("radar_screen", "icbm:radar_screen", "GuiRadarStation"),
 	MachineScreen("launcher_base", "icbm:launcher_base", "GuiLauncherBase"),
 	MachineScreen("launcher_screen", "icbm:launcher_screen", "GuiLauncherScreen"),
