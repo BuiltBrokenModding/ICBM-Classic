@@ -106,6 +106,9 @@ dependencies {
     // at runtime, use the full JEI jar for Forge
     runtimeOnly(fg.deobf("mezz.jei:jei-${version_mc}:${jei_version}"))
 
+    // Configuration
+    runtimeOnly fg.deobf('curse.maven:configuration-444699:3226029')
+
     //Junit 5
     testImplementation 'org.junit.jupiter:junit-jupiter-api:5.8.2'
     testImplementation 'org.junit.jupiter:junit-jupiter-params:5.8.2'
