@@ -54,11 +54,6 @@ public class ContainerBase<H extends Object> extends Container
         super.onContainerClosed(entityplayer);
     }
 
-    public void addPlayerInventory(PlayerEntity player)
-    {
-        addPlayerInventory(player, 8, 84);
-    }
-
     public void addPlayerInventory(PlayerEntity player, int x, int y)
     {
         if (this.inventory instanceof IPlayerUsing)
