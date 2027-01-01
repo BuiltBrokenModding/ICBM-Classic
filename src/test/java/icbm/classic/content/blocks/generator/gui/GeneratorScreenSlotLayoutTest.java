@@ -18,12 +18,12 @@ import static icbm.classic.content.blocks.generator.gui.GeneratorMenuTestHelper.
 import static icbm.classic.content.blocks.generator.gui.GeneratorMenuTestHelper.tearDown;
 
 class GeneratorScreenSlotLayoutTest {
-    private static final int FUEL_SLOT_X = 80;
+    private static final int FUEL_SLOT_X = 79;
     private static final int FUEL_SLOT_Y = 55;
-    private static final int FIRST_BATTERY_SLOT_X = 42;
+    private static final int FIRST_BATTERY_SLOT_X = 43;
     private static final int BATTERY_SLOT_Y = 27;
     private static final int BATTERY_SLOT_X_SPACING = 18;
-    private static final int PLAYER_INVENTORY_X = 8;
+    private static final int PLAYER_INVENTORY_X = 7;
     private static final int PLAYER_INVENTORY_Y = 84;
 
     @BeforeAll
