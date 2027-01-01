@@ -73,4 +73,38 @@ public class TileGeneratorTest {
 
         assertEquals(4, restored.inventory.getStackInSlot(0).getCount());
     }
+
+    @Test
+    @DisplayName("consumes fuel once and tracks twice its burn time")
+    public void consumesFuelAndTracksBurnTime() {
+        TileGenerator generator = new TileGenerator(mock(TileEntityType.class));
+        Item fuelItem = new Item(new Item.Properties()) {
+            @Override
+            public int getBurnTime(ItemStack itemStack) {
+                return 100;
+            }
+        };
+        generator.inventory.insertItem(0, new ItemStack(fuelItem, 2), false);
+
+        generator.updateBurnTime();
+
+        assertEquals(200, generator.getBurnTime());
+        assertEquals(1, generator.inventory.getStackInSlot(0).getCount());
+
+        generator.updateBurnTime();
+
+        assertEquals(199, generator.getBurnTime());
+        assertEquals(1, generator.inventory.getStackInSlot(0).getCount());
+    }
+
+    @Test
+    @DisplayName("restores its remaining burn time")
+    public void restoresBurnTime() {
+        TileGenerator restored = new TileGenerator(mock(TileEntityType.class));
+        CompoundNBT savedData = new CompoundNBT();
+        savedData.putInt("burnTime", 199);
+        restored.read(savedData);
+
+        assertEquals(199, restored.getBurnTime());
+    }
 }
