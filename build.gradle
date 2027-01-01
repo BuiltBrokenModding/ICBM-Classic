@@ -98,16 +98,13 @@ dependencies {
     //implementation files('libs/NBT-Exporter-1.0-forgelib.jar')
     //compileOnly "mezz.jei:jei_1.12.2:4.16.1.302:api"
     //https://github.com/mekanism/Mekanism/tree/1.12
-	
+
  // JEI
     // compile against the JEI API but do not include it at runtime
     compileOnly(fg.deobf("mezz.jei:jei-${version_mc}:${jei_version}:api"))
     testCompileOnly(fg.deobf("mezz.jei:jei-${version_mc}:${jei_version}:api"))
     // at runtime, use the full JEI jar for Forge
     runtimeOnly(fg.deobf("mezz.jei:jei-${version_mc}:${jei_version}"))
-
-    // Configuration
-    runtimeOnly fg.deobf('curse.maven:configuration-444699:3226029')
 
     //Junit 5
     testImplementation 'org.junit.jupiter:junit-jupiter-api:5.8.2'
