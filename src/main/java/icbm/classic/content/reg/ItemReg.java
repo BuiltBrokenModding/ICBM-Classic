@@ -334,6 +334,7 @@ public class ItemReg {
     public static final RegistryObject<Item> LAUNCHER_SCREEN = ITEMS.register("launcher_screen", () -> new BlockItem(BlockReg.LAUNCHER_SCREEN.get(), new Item.Properties().group(ICBMClassic.CREATIVE_TAB)));
 
     public static final RegistryObject<Item> LAUNCHER_CRUISE = ITEMS.register("launcher_cruise", () -> new BlockItem(BlockReg.LAUNCHER_CRUISE.get(), new Item.Properties().group(ICBMClassic.CREATIVE_TAB)));
+    public static final RegistryObject<Item> GENERATOR = ITEMS.register("generator", () -> new BlockItem(BlockReg.GENERATOR.get(), new Item.Properties().group(ICBMClassic.CREATIVE_TAB)));
     // </editor-fold>
 
     // <editor-fold desc="blocks-world">

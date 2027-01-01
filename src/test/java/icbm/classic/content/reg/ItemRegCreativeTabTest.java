@@ -86,7 +86,7 @@ class ItemRegCreativeTabTest {
             "glass_reinforced", "spikes_normal", "spikes_fire", "spikes_poison",
             "concrete_normal", "concrete_compact", "concrete_reinforced",
             "emp_tower_base", "emp_tower_coil", "radar_screen", "launcher_frame",
-            "launcher_base", "launcher_connector", "launcher_screen", "launcher_cruise",
+            "launcher_base", "launcher_connector", "launcher_screen", "launcher_cruise", "generator",
             "radioactive_dirt", "radioactive_stone"
         );
         final List<String> expectedRegisteredItems = new ArrayList<>(expectedTabItems);

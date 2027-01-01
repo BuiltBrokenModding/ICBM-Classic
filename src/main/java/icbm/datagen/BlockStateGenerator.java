@@ -73,6 +73,7 @@ public class BlockStateGenerator extends BlockStateProvider {
         directionalBlock(BlockReg.LAUNCHER_SCREEN.get(), new ModelFile.UncheckedModelFile(modelPath(BlockReg.LAUNCHER_SCREEN.get())));
         launcherConnector();
         horizontalFacingModel(BlockReg.LAUNCHER_CRUISE.get());
+        horizontalFacingModel(BlockReg.GENERATOR.get(), new ResourceLocation("minecraft", "block/furnace"));
     }
 
     private void launcherConnector() {
@@ -123,9 +124,13 @@ public class BlockStateGenerator extends BlockStateProvider {
     }
 
     private void horizontalFacingModel(Block block) {
+        horizontalFacingModel(block, modelPath(block));
+    }
+
+    private void horizontalFacingModel(Block block, ResourceLocation model) {
         getVariantBuilder(block).forAllStates(state -> {
             final Direction facing = state.get(BlockStateProperties.HORIZONTAL_FACING);
-            return ConfiguredModel.builder().modelFile(new ModelFile.UncheckedModelFile(modelPath(block)))
+            return ConfiguredModel.builder().modelFile(new ModelFile.UncheckedModelFile(model))
                 .rotationX(facing.getYOffset() * 180)
                 .rotationY(((int) facing.getHorizontalAngle() + 180) % 360)
                 .build();

@@ -2,6 +2,7 @@ package icbm.classic.content.reg;
 
 import icbm.classic.ICBMConstants;
 import icbm.classic.api.refs.ICBMExplosives;
+import icbm.classic.content.blocks.BlockGenerator;
 import icbm.classic.content.blocks.BlockSpikes;
 import icbm.classic.content.blocks.emptower.BlockEmpTowerBase;
 import icbm.classic.content.blocks.emptower.BlockEmpTowerCoil;
@@ -42,6 +43,8 @@ public class BlockReg {
 
     public static final RegistryObject<Block> EMP_TOWER_BASE = BLOCKS.register("emp_tower_base", () -> new BlockEmpTowerBase(Block.Properties.create(Material.IRON).hardnessAndResistance(10)));
     public static final RegistryObject<Block> EMP_TOWER_COIL = BLOCKS.register("emp_tower_coil", () -> new BlockEmpTowerCoil(Block.Properties.create(Material.IRON).hardnessAndResistance(10)));
+
+    public static final RegistryObject<BlockGenerator> GENERATOR = BLOCKS.register("generator", () -> new BlockGenerator(Block.Properties.from(Blocks.FURNACE)));
 
     public static final RegistryObject<Block> RADAR_SCREEN = BLOCKS.register(BlockRadarStation.REGISTRY_KEY.getPath(), () -> new BlockRadarStation(Block.Properties.create(Material.IRON).hardnessAndResistance(10)));
 

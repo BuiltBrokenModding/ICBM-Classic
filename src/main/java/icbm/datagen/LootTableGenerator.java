@@ -82,6 +82,7 @@ public class LootTableGenerator extends LootTableProvider {
 
 			registerDropSelf(BlockReg.RADIOACTIVE_DIRT.get());
 			registerDropSelf(BlockReg.RADIOACTIVE_STONE.get());
+			registerDropSelf(BlockReg.GENERATOR.get());
 
 			registerDropSelf(BlockReg.EXPLOSIVE_CONDENSED.get());
 			registerDropSelf(BlockReg.EXPLOSIVE_SHRAPNEL.get());

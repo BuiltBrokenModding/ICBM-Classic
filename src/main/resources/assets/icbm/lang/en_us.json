@@ -6,6 +6,7 @@
   "block.icbm.emp_tower_base.info": "Generates an emp blast using power",
   "block.icbm.emp_tower_coil": "EMP Tower Extender",
   "block.icbm.emp_tower_coil.info": "Increases max range of emp tower by %1$s",
+  "block.icbm.generator": "Generator",
   "block.icbm.explosive_gravity": "Anti-Gravitational Explosives",
   "block.icbm.explosive_gravity.info": "I think your base looks better floating",
   "block.icbm.explosive_antimatter": "Antimatter Explosives",

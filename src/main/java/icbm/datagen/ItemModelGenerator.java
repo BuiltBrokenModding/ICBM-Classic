@@ -142,6 +142,7 @@ public class ItemModelGenerator extends ItemModelProvider {
 
         block(ItemReg.RADIOACTIVE_DIRT);
         block(ItemReg.RADIOACTIVE_STONE);
+        this.withExistingParent(name(ItemReg.GENERATOR), "minecraft:block/furnace");
     }
 
     protected void cubeMC(String name, ResourceLocation texture) {
