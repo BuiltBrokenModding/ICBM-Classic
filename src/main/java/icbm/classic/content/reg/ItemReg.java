@@ -10,6 +10,7 @@ import icbm.classic.content.items.*;
 import icbm.classic.content.missile.entity.anti.item.ItemSurfaceToAirMissile;
 import icbm.classic.content.missile.entity.itemstack.item.ItemHeldItemMissile;
 import icbm.classic.prefab.item.ItemBase;
+import net.minecraft.block.Block;
 import net.minecraft.item.BlockItem;
 import net.minecraft.item.Item;
 import net.minecraftforge.fml.RegistryObject;
@@ -323,9 +324,9 @@ public class ItemReg {
 
     public static final RegistryObject<Item> RADAR_SCREEN = ITEMS.register("radar_screen", () -> new BlockItem(BlockReg.RADAR_SCREEN.get(), new Item.Properties().group(ICBMClassic.CREATIVE_TAB)));
 
-    public static final RegistryObject<Item> LAUNCHER_FRAME_BASE = ITEMS.register("launcher_frame_base", () -> new BlockItem(BlockReg.LAUNCHER_FRAME_BASE.get(), new Item.Properties()));
-    public static final RegistryObject<Item> LAUNCHER_FRAME_TOP = ITEMS.register("launcher_frame_top", () -> new BlockItem(BlockReg.LAUNCHER_FRAME_TOP.get(), new Item.Properties()));
-    public static final RegistryObject<Item> LAUNCHER_FRAME = ITEMS.register("launcher_frame", () -> new BlockItem(BlockReg.LAUNCHER_FRAME.get(), new Item.Properties().group(ICBMClassic.CREATIVE_TAB)));
+    public static final RegistryObject<Item> LAUNCHER_FRAME_BASE = ITEMS.register("launcher_frame_base", () -> launcherFrameItem(BlockReg.LAUNCHER_FRAME_BASE.get()));
+    public static final RegistryObject<Item> LAUNCHER_FRAME_TOP = ITEMS.register("launcher_frame_top", () -> launcherFrameItem(BlockReg.LAUNCHER_FRAME_TOP.get()));
+    public static final RegistryObject<Item> LAUNCHER_FRAME = ITEMS.register("launcher_frame", () -> tabbedBlockItem(BlockReg.LAUNCHER_FRAME.get()));
 
 
     public static final RegistryObject<Item> LAUNCHER_BASE = ITEMS.register("launcher_base", () -> new BlockItem(BlockReg.LAUNCHER_BASE.get(), new Item.Properties().group(ICBMClassic.CREATIVE_TAB)));
@@ -339,4 +340,12 @@ public class ItemReg {
     public static final RegistryObject<Item> RADIOACTIVE_DIRT = ITEMS.register("radioactive_dirt", () -> new BlockItem(BlockReg.RADIOACTIVE_DIRT.get(), new Item.Properties().group(ICBMClassic.CREATIVE_TAB)));
     public static final RegistryObject<Item> RADIOACTIVE_STONE = ITEMS.register("radioactive_stone", () -> new BlockItem(BlockReg.RADIOACTIVE_STONE.get(), new Item.Properties().group(ICBMClassic.CREATIVE_TAB)));
     // </editor-fold>
+
+    static BlockItem launcherFrameItem(Block block) {
+        return new BlockItem(block, new Item.Properties());
+    }
+
+    static BlockItem tabbedBlockItem(Block block) {
+        return new BlockItem(block, new Item.Properties().group(ICBMClassic.CREATIVE_TAB));
+    }
 }

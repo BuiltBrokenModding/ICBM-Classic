@@ -1,8 +1,10 @@
 package icbm.classic.prefab.gui;
 
 import net.minecraft.client.gui.FontRenderer;
+import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.util.text.StringTextComponent;
 import org.junit.jupiter.api.Test;
+import org.mockito.MockedStatic;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -12,9 +14,11 @@ import java.util.concurrent.atomic.AtomicReference;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.ArgumentMatchers.anyBoolean;
 import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.mockStatic;
 import static org.mockito.Mockito.when;
 
 class TextInputTest {
@@ -117,7 +121,10 @@ class TextInputTest {
             value::get, value::set, changes::add);
         field.update();
         field.setFocused(true);
-        assertTrue(field.keyPressed(259, 0, 0));
+        // Vanilla asks the game window about modifier keys, which does not exist in tests
+        try (MockedStatic<Screen> ignored = mockStatic(Screen.class)) {
+            assertTrue(field.keyPressed(259, 0, 0));
+        }
         assertTrue(field.charTyped('1', 0));
         for(int tick = 0; tick < 5; tick++) {
             field.update();
@@ -217,6 +224,7 @@ class TextInputTest {
     private static FontRenderer fontRenderer() {
         final FontRenderer fontRenderer = mock(FontRenderer.class);
         when(fontRenderer.trimStringToWidth(anyString(), anyInt())).thenAnswer(invocation -> invocation.getArgument(0));
+        when(fontRenderer.trimStringToWidth(anyString(), anyInt(), anyBoolean())).thenAnswer(invocation -> invocation.getArgument(0));
         return fontRenderer;
     }
 }
