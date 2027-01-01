@@ -1,6 +1,7 @@
 package icbm.classic.content.reg;
 
 import icbm.classic.ICBMConstants;
+import icbm.classic.content.blocks.TileGenerator;
 import icbm.classic.content.blocks.emptower.TileEMPTower;
 import icbm.classic.content.blocks.emptower.TileEmpTowerFake;
 import icbm.classic.content.blocks.launcher.base.TileLauncherBase;
@@ -31,6 +32,11 @@ public class TileReg {
         TileEmpTowerFake.REGISTRY_NAME,
         BlockReg.EMP_TOWER_COIL,
         TileEmpTowerFake::new
+    );
+    public static final RegistryObject<TileEntityType<TileGenerator>> GENERATOR = register(
+        new ResourceLocation(ICBMConstants.DOMAIN, "generator"),
+        BlockReg.GENERATOR,
+        TileGenerator::new
     );
 
     public static final RegistryObject<TileEntityType<TileRadarStation>> RADAR_SCREEN = register(
@@ -66,7 +72,7 @@ public class TileReg {
     );
 
     private static <TILE extends TileEntity> RegistryObject<TileEntityType<TILE>> register(
-        ResourceLocation name, RegistryObject<Block> blockSupplier, Supplier<TILE> factory) {
+        ResourceLocation name, RegistryObject<? extends Block> blockSupplier, Supplier<TILE> factory) {
         //TODO pull resource location from block to keep things consistent
         return TILES.register(
             name.getPath(),

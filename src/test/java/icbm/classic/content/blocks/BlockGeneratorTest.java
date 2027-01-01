@@ -36,4 +36,12 @@ public class BlockGeneratorTest {
                 generator.getStateForPlacement(context).get(BlockStateProperties.HORIZONTAL_FACING), facing.toString());
         }
     }
+
+    @Test
+    @DisplayName("advertises a tile entity for its fuel inventory")
+    public void hasTileEntity() {
+        BlockGenerator generator = new BlockGenerator(Block.Properties.from(Blocks.FURNACE));
+
+        Assertions.assertTrue(generator.hasTileEntity(generator.getDefaultState()));
+    }
 }

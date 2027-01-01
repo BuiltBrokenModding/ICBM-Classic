@@ -1,10 +1,18 @@
 package icbm.classic.content.blocks;
 
+import icbm.classic.content.reg.TileReg;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.item.BlockItemUseContext;
+import net.minecraft.item.ItemStack;
 import net.minecraft.state.StateContainer;
 import net.minecraft.state.properties.BlockStateProperties;
+import net.minecraft.tileentity.TileEntity;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.world.IBlockReader;
+import net.minecraft.world.World;
+
+import javax.annotation.Nullable;
 
 public class BlockGenerator extends Block {
 
@@ -20,5 +28,32 @@ public class BlockGenerator extends Block {
     @Override
     public BlockState getStateForPlacement(BlockItemUseContext context) {
         return getDefaultState().with(BlockStateProperties.HORIZONTAL_FACING, context.getPlacementHorizontalFacing());
+    }
+
+    @Override
+    public boolean hasTileEntity(BlockState state) {
+        return true;
+    }
+
+    @Nullable
+    @Override
+    public TileEntity createTileEntity(BlockState state, IBlockReader world) {
+        return TileReg.GENERATOR.get().create();
+    }
+
+    @Override
+    public void onReplaced(BlockState state, World world, BlockPos pos, BlockState newState, boolean isMoving) {
+        if (state.getBlock() != newState.getBlock()) {
+            TileEntity tile = world.getTileEntity(pos);
+            if (tile instanceof TileGenerator) {
+                TileGenerator generator = (TileGenerator) tile;
+                ItemStack contents = generator.inventory.getStackInSlot(0);
+                if (!contents.isEmpty()) {
+                    Block.spawnAsEntity(world, pos, contents);
+                    generator.inventory.setStackInSlot(0, ItemStack.EMPTY);
+                }
+            }
+        }
+        super.onReplaced(state, world, pos, newState, isMoving);
     }
 }
