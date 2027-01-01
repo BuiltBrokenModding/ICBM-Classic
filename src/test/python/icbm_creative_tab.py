@@ -18,7 +18,8 @@ SCROLLBAR_THUMB_HALF_HEIGHT = 7
 SCROLL_DIVISIONS = 10
 SCROLL_SETTLE_SECONDS = 0.5
 TOOLTIP_WAIT_SECONDS = 0.35
-ICBM_TAB_INDEX = 12
+ICBM_TAB_ID = "itemGroup.icbm"
+CREATIVE_SCREEN = "CreativeScreen"
 
 
 def visible_item_positions(harness_steps, origin):
@@ -27,6 +28,23 @@ def visible_item_positions(harness_steps, origin):
 		for row in range(GRID_ROWS)
 		for column in range(GRID_COLUMNS)
 	)
+
+
+def creative_slot_contents(container_slots, positions):
+	if container_slots.screen != CREATIVE_SCREEN:
+		raise ValueError("Expected creative-screen slots, got {!r}".format(container_slots.screen))
+	contents = []
+	for position in positions:
+		slot = icbm_ui_smoke.container_slot_at(container_slots, position)
+		details = icbm_ui_smoke.container_slot_description(slot)
+		contents.append({
+			"position": list(position),
+			"slotFound": slot is not None,
+			"slotIndex": None if details is None else details["index"],
+			"itemKey": None if details is None else details["item"],
+			"itemCount": 0 if details is None else details["count"],
+		})
+	return tuple(contents)
 
 
 def scrollbar_checkpoints(origin, divisions=SCROLL_DIVISIONS):
@@ -40,12 +58,14 @@ def scrollbar_checkpoints(origin, divisions=SCROLL_DIVISIONS):
 def drag_scrollbar(driver, origin, start_y, end_y, mouse_button_action, mouse_position):
 	x = origin[0] + SCROLLBAR_X_OFFSET
 	harness = driver.harness
-	harness.setMousePosition(x, start_y)
+	icbm_ui_smoke.harness_action(harness.setMousePosition, "setMousePosition", x, start_y)
 	try:
-		harness.sendMouseButtonEvent(0, mouse_button_action.PRESS, mouse_position(x=x, y=start_y))
-		harness.setMousePosition(x, end_y)
+		icbm_ui_smoke.harness_action(harness.sendMouseButtonEvent, "sendMouseButtonEvent", 0,
+				mouse_button_action.PRESS, mouse_position(x=x, y=start_y))
+		icbm_ui_smoke.harness_action(harness.setMousePosition, "setMousePosition", x, end_y)
 	finally:
-		harness.sendMouseButtonEvent(0, mouse_button_action.RELEASE, None)
+		icbm_ui_smoke.harness_action(harness.sendMouseButtonEvent, "sendMouseButtonEvent", 0,
+				mouse_button_action.RELEASE, None)
 	time.sleep(SCROLL_SETTLE_SECONDS)
 
 
@@ -56,6 +76,7 @@ def capture_hover_screenshots(driver, origin, positions, checkpoints, mouse_butt
 		if previous_scrollbar_y is not None and scrollbar_y != previous_scrollbar_y:
 			drag_scrollbar(driver, origin, previous_scrollbar_y, scrollbar_y, mouse_button_action, mouse_position)
 		previous_scrollbar_y = scrollbar_y
+		slot_contents = creative_slot_contents(driver.harness.getContainerSlots(), positions)
 		for position_index, (x, y) in enumerate(positions):
 			row, column = divmod(position_index, GRID_COLUMNS)
 			driver.move_to(x, y)
@@ -69,35 +90,26 @@ def capture_hover_screenshots(driver, origin, positions, checkpoints, mouse_butt
 				"gridRow": row,
 				"gridColumn": column,
 				"position": [x, y],
+				"slotFound": slot_contents[position_index]["slotFound"],
+				"slotIndex": slot_contents[position_index]["slotIndex"],
+				"itemKey": slot_contents[position_index]["itemKey"],
+				"itemCount": slot_contents[position_index]["itemCount"],
 				"screenshot": image_path.name,
 			})
 	return captures
 
 
-def select_icbm_tab(steps, harness_steps, harness, driver, origin, report):
-	vanilla_tabs_per_page = len(harness_steps.CREATIVE_TABS)
-	tab_page, tab_slot = divmod(ICBM_TAB_INDEX, vanilla_tabs_per_page)
-	screen = harness.getScreen()
-	driver.dump_screen("creative_tab_controls")
-	report.note("creativeTabControls", [
-		{"class": element.className, "bounds": [element.bounds.startX, element.bounds.startY,
-				element.bounds.endX, element.bounds.endY]}
-		for element in screen.elements if element.bounds is not None and element.clickable
-	])
+def foreign_item_keys(entries):
+	return sorted({entry["itemKey"] for entry in entries
+			if entry["itemKey"] is not None and not entry["itemKey"].startswith("icbm:")})
 
-	if tab_page:
-		controls = [element for element in screen.elements if element.bounds is not None and element.clickable
-				and "Page" in element.className]
-		if not controls:
-			controls = [element for element in screen.elements if element.bounds is not None and element.clickable
-					and "Button" in element.className and "TabButton" not in element.className]
-		if not controls:
-			raise RuntimeError("The creative screen has no visible control for the ICBM tab page")
-		driver.click_element(max(controls, key=lambda element: element.bounds.startX))
 
-	steps.select_creative_tab(origin, tab_slot)
-	report.check("the ICBM creative tab was opened", driver.screen_name() == harness_steps.CREATIVE_SCREEN,
-			"tab page {}, slot {}".format(tab_page, tab_slot))
+def select_icbm_tab(steps, harness, report):
+	tab = steps.select_creative_tab(ICBM_TAB_ID)
+	selected = harness.getCreativeTabs().selectedTabId
+	report.check("the ICBM creative tab is selected by its ID", selected == ICBM_TAB_ID, selected)
+	report.note("creativeTab", {"id": tab.id, "name": tab.name, "page": tab.page})
+	return tab
 
 
 def make_creative_tab_check(harness_steps, game_directory):
@@ -120,10 +132,19 @@ def make_creative_tab_check(harness_steps, game_directory):
 			steps.run_chat_commands(harness_steps.PEACEFUL_DAY_COMMANDS)
 			origin = steps.open_creative_inventory()
 			inventory_open = True
-			select_icbm_tab(steps, harness_steps, harness, driver, origin, report)
+			tab = select_icbm_tab(steps, harness, report)
 			driver.screenshot("icbm_creative_tab_selected")
 
 			positions = visible_item_positions(harness_steps, origin)
+			selected_slots = creative_slot_contents(harness.getContainerSlots(), positions)
+			icbm_item_keys = sorted({slot["itemKey"] for slot in selected_slots
+					if slot["itemKey"] is not None and slot["itemKey"].startswith("icbm:")})
+			report.check("the selected creative tab displays ICBM registry items", bool(icbm_item_keys), icbm_item_keys)
+			report.check("the selected creative tab snapshot covers all visible item slots",
+				all(slot["slotFound"] for slot in selected_slots),
+				"{} of {} grid positions matched live slots".format(
+					sum(1 for slot in selected_slots if slot["slotFound"]), len(selected_slots)))
+			report.note("creativeTabSelectedSlotContents", list(selected_slots))
 			checkpoints = scrollbar_checkpoints(origin)
 			from testkit_harness.ttypes import MouseButtonAction, MousePosition
 			captures = capture_hover_screenshots(driver, origin, positions, checkpoints,
@@ -140,9 +161,15 @@ def make_creative_tab_check(harness_steps, game_directory):
 			report.check("a screenshot was saved for every hovered creative-tab slot",
 					saved_screenshots == hovered_slots,
 					"{} of {} screenshots are non-empty".format(saved_screenshots, hovered_slots))
+			report.check("every creative-tab hover was matched to a live container slot",
+				all(capture["slotFound"] for capture in captures),
+				"{} of {} positions matched".format(sum(1 for capture in captures if capture["slotFound"]),
+					len(captures)))
+			foreign = foreign_item_keys(captures)
+			report.check("every item shown while scrolling the ICBM tab is an ICBM item", not foreign, foreign)
 			report.note("creativeTabHoverScreenshots", captures)
 			report.note("creativeTabSweep", {
-				"tabPage": ICBM_TAB_INDEX // len(harness_steps.CREATIVE_TABS),
+				"tabPage": tab.page,
 				"scrollCheckpoints": len(checkpoints),
 				"visibleGridSlotsPerCheckpoint": len(positions),
 				"cursorPositions": hovered_slots,

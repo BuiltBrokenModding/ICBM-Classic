@@ -8,6 +8,7 @@ import shutil
 import socket
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 
@@ -17,6 +18,11 @@ VIDEO_NAME = "icbm_ui_smoke_testing"
 COMPOSE_PROJECT_NAME = "icbm-classic"
 HARNESS_PORT = 9090
 DEFAULT_SCREEN = (1280, 720)
+BLOCK_WAIT_TIMEOUT = 5
+BLOCK_POLL_SECONDS = 0.1
+# Traders and animals, present even in peaceful worlds, can stand between the player and the block being clicked.
+# They are moved out of the world as killed ones stay clickable while their death animation plays.
+CLEAR_NEARBY_ENTITIES_COMMAND = "/tp @e[type=!minecraft:player,distance=..64] 0 -200 0"
 
 
 def parse_size(value):
@@ -32,6 +38,54 @@ def parse_size(value):
 def project_path(project_root, value):
 	path = Path(value).expanduser()
 	return path.resolve() if path.is_absolute() else (project_root / path).resolve()
+
+
+def block_matches(block, expected_key):
+	return block is not None and block.loaded and block.key == expected_key
+
+
+def wait_for_block(harness, query, expected_key, timeout=BLOCK_WAIT_TIMEOUT):
+	"""Read a block until it matches, as chat commands take a few ticks to reach the client world.
+
+	Returns the last block read, so that the caller's check reports what was there when it never matched.
+	"""
+	deadline = time.monotonic() + timeout
+	while True:
+		block = harness.getBlock(query)
+		if block_matches(block, expected_key) or time.monotonic() >= deadline:
+			return block
+		time.sleep(BLOCK_POLL_SECONDS)
+
+
+def harness_action(method, endpoint, *arguments):
+	"""Call a harness endpoint that changes the game, wait for it and return its payload."""
+	from harness_client import ACTION_WAIT_MILLIS, require_success
+
+	return require_success(method(*arguments, ACTION_WAIT_MILLIS), endpoint)
+
+
+def container_slot_at(container_slots, position):
+	x, y = position
+	slots = getattr(container_slots, "slots", None) or ()
+	matches = [slot for slot in slots if slot.bounds is not None
+			and slot.bounds.startX <= x < slot.bounds.endX and slot.bounds.startY <= y < slot.bounds.endY]
+	if len(matches) > 1:
+		raise ValueError("More than one container slot covers position {}".format(position))
+	return matches[0] if matches else None
+
+
+def container_slot_item_key(slot):
+	if slot is None or slot.stack is None or slot.stack.item is None:
+		return None
+	return slot.stack.item.key
+
+
+def container_slot_description(slot):
+	if slot is None:
+		return None
+	if slot.stack is None:
+		return {"index": slot.index, "item": None, "count": 0}
+	return {"index": slot.index, "item": container_slot_item_key(slot), "count": slot.stack.count}
 
 
 def load_testkit(project_root, testkit_root):

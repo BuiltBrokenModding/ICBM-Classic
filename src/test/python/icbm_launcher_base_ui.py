@@ -16,13 +16,19 @@ PLAYER_VIEW_COMMAND = "/tp @s 0.5 4 3.5 180 20"
 IN_WORLD_SCREEN = ""
 RIGHT_MOUSE_BUTTON = 1
 LEFT_MOUSE_BUTTON = 0
-LEFT_SHIFT_KEY = 340
 KEY_END = 269
 KEY_BACKSPACE = 259
 KEY_TAB = 258
 SCREEN_OPEN_TIMEOUT = 15
 SCREEN_CLOSE_TIMEOUT = 15
 CLEANUP_VERIFY_TIMEOUT = 3
+SLOT_WAIT_TIMEOUT = 5
+SLOT_POLL_SECONDS = 0.1
+FIELD_WAIT_TIMEOUT = 5
+# Gives the screen a few ticks to put a rejected value back before the field is read again
+FIELD_BLUR_SETTLE_SECONDS = 0.5
+# Kept short: the final state command has to fit in the 256 characters of the chat box
+STATE_OBJECTIVE = "icbmUi"
 TOOLTIP_HOVER_SECONDS = 1.25
 HOTBAR_FIRST_SLOT_CENTER = (16, 151)
 MISSILE_SLOT_CENTER = (97, 56)
@@ -105,6 +111,55 @@ def offset_position(origin, offset):
 	return origin[0] + offset[0], origin[1] + offset[1]
 
 
+def launcher_slot_contents(container_slots, origin):
+	if container_slots.screen != LAUNCHER_SCREEN:
+		raise ValueError("Expected launcher slots, got {!r}".format(container_slots.screen))
+	positions = {
+		"missile": offset_position(origin, MISSILE_SLOT_CENTER),
+		"battery": offset_position(origin, BATTERY_SLOT_CENTER),
+		"missileSource": offset_position(origin, (HOTBAR_FIRST_SLOT_CENTER[0] + 18, HOTBAR_FIRST_SLOT_CENTER[1])),
+		"batterySource": offset_position(origin, HOTBAR_FIRST_SLOT_CENTER),
+	}
+	return {
+		name: icbm_ui_smoke.container_slot_description(icbm_ui_smoke.container_slot_at(container_slots, position))
+		for name, position in positions.items()
+	}
+
+
+def item_in_launcher_slot(slot_contents, name):
+	details = slot_contents.get(name)
+	return None if details is None else details["item"]
+
+
+def item_moved(slot_contents, source_name, destination_name, item):
+	return (item_in_launcher_slot(slot_contents, destination_name) == item
+			and item_in_launcher_slot(slot_contents, source_name) is None)
+
+
+def wait_for_item_move(harness, origin, source_name, destination_name, item, timeout=SLOT_WAIT_TIMEOUT):
+	"""Read the slots until the move shows, and return the last snapshot whether or not it did."""
+	deadline = time.monotonic() + timeout
+	while True:
+		state = launcher_slot_contents(harness.getContainerSlots(), origin)
+		if item_moved(state, source_name, destination_name, item) or time.monotonic() >= deadline:
+			return state
+		time.sleep(SLOT_POLL_SECONDS)
+
+
+def field_texts(screen):
+	return tuple(None if field.content is None else field.content.text for field in find_text_fields(screen))
+
+
+def wait_for_field_texts(harness, expected, timeout=FIELD_WAIT_TIMEOUT):
+	"""Read the fields until they show the expected text, and return the last values whether or not they did."""
+	deadline = time.monotonic() + timeout
+	while True:
+		texts = field_texts(harness.getScreen())
+		if texts == expected or time.monotonic() >= deadline:
+			return texts
+		time.sleep(SLOT_POLL_SECONDS)
+
+
 def edit_integer_field(driver, field, default_value, new_value):
 	bounds = field.bounds
 	driver.click_at(bounds.endX - 2, (bounds.startY + bounds.endY) / 2.0)
@@ -114,23 +169,16 @@ def edit_integer_field(driver, field, default_value, new_value):
 	driver.type_text(str(new_value))
 
 
-def drag_item(harness, source, destination, mouse_actions, mouse_position):
-	harness.setMousePosition(*source)
-	try:
-		harness.sendMouseButtonEvent(LEFT_MOUSE_BUTTON, mouse_actions.PRESS,
-				mouse_position(x=source[0], y=source[1]))
-		harness.setMousePosition(*destination)
-	finally:
-		harness.sendMouseButtonEvent(LEFT_MOUSE_BUTTON, mouse_actions.RELEASE, None)
+def move_mouse(harness, position):
+	icbm_ui_smoke.harness_action(harness.setMousePosition, "setMousePosition", *position)
 
 
-def shift_click(harness, position, key_actions, mouse_position):
-	harness.setMousePosition(*position)
-	harness.sendKeyEvent(LEFT_SHIFT_KEY, key_actions.PRESS, 0)
-	try:
-		harness.clickMouseButton(LEFT_MOUSE_BUTTON, mouse_position(x=position[0], y=position[1]))
-	finally:
-		harness.sendKeyEvent(LEFT_SHIFT_KEY, key_actions.RELEASE, 0)
+def move_item(harness, source, destination, mouse_position):
+	"""Pick a stack up with one click and put it down with a second, as a container screen ignores the first release."""
+	for position in (source, destination):
+		move_mouse(harness, position)
+		icbm_ui_smoke.harness_action(harness.clickMouseButton, "clickMouseButton", LEFT_MOUSE_BUTTON,
+				mouse_position(x=position[0], y=position[1]))
 
 
 def screenshot_is_saved(path):
@@ -138,7 +186,8 @@ def screenshot_is_saved(path):
 
 
 def right_click_target(driver):
-	return driver.harness.clickMouseButton(RIGHT_MOUSE_BUTTON, None)
+	return icbm_ui_smoke.harness_action(driver.harness.clickMouseButton, "clickMouseButton",
+			RIGHT_MOUSE_BUTTON, None).mouseButton
 
 
 def target_matches_launcher(click_result, block_target_type):
@@ -155,6 +204,8 @@ def capture_hover(driver, name, position):
 
 def exercise_fields_and_controls(driver, report, mouse_target_type):
 	screen = driver.harness.getScreen()
+	from harness_driver import describe_screen
+	report.note("launcherScreenDetails", describe_screen(screen))
 	fields = find_text_fields(screen)
 	field_count_ok = len(fields) == len(FIELD_SPECS)
 	report.check("the launcher GUI exposes four editable integer fields", field_count_ok,
@@ -174,12 +225,20 @@ def exercise_fields_and_controls(driver, report, mouse_target_type):
 		raise RuntimeError("The launcher GUI is missing a rotation, energy, or tooltip widget")
 
 	driver.dump_screen("launcher_base_controls")
-	for (name, default_value, new_value), field in zip(FIELD_SPECS, fields):
+	defaults = tuple(str(value) for _, value, _ in FIELD_SPECS)
+	shown = wait_for_field_texts(driver.harness, defaults)
+	report.check("the launcher fields start with their default values", shown == defaults, shown)
+	for index, ((name, default_value, new_value), field) in enumerate(zip(FIELD_SPECS, fields)):
 		edit_integer_field(driver, field, default_value, new_value)
+		typed = field_texts(driver.harness.getScreen())[index]
+		report.check("the {} field shows the typed value".format(name), typed == str(new_value), typed)
 		typed_path, _ = driver.screenshot("launcher_{}_typed".format(name))
 		report.check("the {} typed value screenshot was saved".format(name), screenshot_is_saved(typed_path),
 			str(typed_path))
 		driver.press(KEY_TAB)
+		time.sleep(FIELD_BLUR_SETTLE_SECONDS)
+		blurred = field_texts(driver.harness.getScreen())[index]
+		report.check("the {} field keeps its value after losing focus".format(name), blurred == str(new_value), blurred)
 		blurred_path, _ = driver.screenshot("launcher_{}_after_blur".format(name))
 		report.check("the {} post-blur screenshot was saved".format(name), screenshot_is_saved(blurred_path),
 			str(blurred_path))
@@ -226,45 +285,48 @@ def capture_server_field_values(steps, driver, report, block_target_type):
 		"{}; click result {}".format(opened.screen, click_result))
 	report.check("the launcher block was targeted again after the server-data check",
 		target_matches_launcher(click_result, block_target_type), str(click_result.target))
+	expected = tuple(str(value) for _, _, value in FIELD_SPECS)
+	shown = wait_for_field_texts(driver.harness, expected)
+	report.check("the reopened launcher GUI shows the edited values", shown == expected, shown)
 
 
-def exercise_inventory_slots(origin, harness, driver, report, mouse_actions, key_actions, mouse_position):
+def exercise_inventory_slots(origin, harness, driver, report, mouse_position):
 	missile_source = offset_position(origin, (HOTBAR_FIRST_SLOT_CENTER[0] + 18, HOTBAR_FIRST_SLOT_CENTER[1]))
 	missile_slot = offset_position(origin, MISSILE_SLOT_CENTER)
 	battery_source = offset_position(origin, HOTBAR_FIRST_SLOT_CENTER)
 	battery_slot = offset_position(origin, BATTERY_SLOT_CENTER)
+	initial = launcher_slot_contents(harness.getContainerSlots(), origin)
+	initial_items_ok = (item_in_launcher_slot(initial, "missile") is None
+			and item_in_launcher_slot(initial, "battery") is None
+			and item_in_launcher_slot(initial, "missileSource") == "icbm:missile_explosive_condensed"
+			and item_in_launcher_slot(initial, "batterySource") == "icbm:battery")
+	report.check("the launcher starts with the expected hotbar items and empty machine slots", initial_items_ok,
+			initial)
+	report.note("launcherInitialSlotContents", initial)
 
-	drag_item(harness, missile_source, missile_slot, mouse_actions, mouse_position)
-	time.sleep(0.5)
-	missile_placed, _ = driver.screenshot("launcher_missile_dragged_into_slot")
-	report.check("drag-and-drop into the missile slot was captured",
-		driver.screen_name() == LAUNCHER_SCREEN and screenshot_is_saved(missile_placed), str(missile_placed))
-
-	shift_click(harness, missile_slot, key_actions, mouse_position)
-	time.sleep(0.5)
-	missile_removed, _ = driver.screenshot("launcher_missile_shift_clicked_out")
-	report.check("shift-click from the missile slot was captured",
-		driver.screen_name() == LAUNCHER_SCREEN and screenshot_is_saved(missile_removed), str(missile_removed))
-
-	shift_click(harness, battery_source, key_actions, mouse_position)
-	time.sleep(0.5)
-	battery_placed, _ = driver.screenshot("launcher_battery_shift_clicked_into_slot")
-	report.check("shift-click into the battery slot was captured",
-		driver.screen_name() == LAUNCHER_SCREEN and screenshot_is_saved(battery_placed), str(battery_placed))
-
-	shift_click(harness, battery_slot, key_actions, mouse_position)
-	time.sleep(0.5)
-	battery_removed, _ = driver.screenshot("launcher_battery_shift_clicked_out")
-	report.check("shift-click from the battery slot was captured",
-		driver.screen_name() == LAUNCHER_SCREEN and screenshot_is_saved(battery_removed), str(battery_removed))
+	moves = (
+		("missile", "in", missile_source, missile_slot, "missileSource", "missile", "icbm:missile_explosive_condensed"),
+		("missile", "out", missile_slot, missile_source, "missile", "missileSource", "icbm:missile_explosive_condensed"),
+		("battery", "in", battery_source, battery_slot, "batterySource", "battery", "icbm:battery"),
+		("battery", "out", battery_slot, battery_source, "battery", "batterySource", "icbm:battery"),
+	)
+	states = []
+	for name, direction, source, destination, source_name, destination_name, item in moves:
+		before = launcher_slot_contents(harness.getContainerSlots(), origin)
+		move_item(harness, source, destination, mouse_position)
+		state = wait_for_item_move(harness, origin, source_name, destination_name, item)
+		report.check("the {} moves {} its launcher slot".format(name, "into" if direction == "in" else "out of"),
+			item_in_launcher_slot(before, source_name) == item
+					and item_moved(state, source_name, destination_name, item),
+			state)
+		image, _ = driver.screenshot("launcher_{}_moved_{}".format(name, direction))
+		report.check("the {} move-{} screenshot was saved".format(name, direction),
+			driver.screen_name() == LAUNCHER_SCREEN and screenshot_is_saved(image), str(image))
+		states.append({"item": item, "direction": direction, "slots": state, "screenshot": image.name})
 
 	report.note("launcherSlotInteractions", {
-		"missileItem": "icbm:missile_explosive_condensed",
-		"batteryItem": "icbm:battery",
-		"sequence": ["drag missile into slot", "shift-click missile out", "shift-click battery in",
-			"shift-click battery out"],
-		"screenshots": [missile_placed.name, missile_removed.name, battery_placed.name, battery_removed.name],
-		"limitation": "TestKit sendKeyEvent does not keep Shift held across calls, so these shift-click attempts are not proof of successful transfers; inspect the screenshots and final NBT.",
+		"moves": states,
+		"notCovered": "Shift-click: TestKit key events do not hold Shift for Minecraft's modifier polling.",
 	})
 
 
@@ -278,30 +340,27 @@ def capture_server_inventory_state(steps, driver, report):
 		str(data_path))
 	report.note("launcherServerInventoryData", {
 		"command": block_data_command(),
-		"expectedMachineItemsAfterShiftClickOut": [],
+		"stateAssertion": "The later NBT-gated block-removal check asserts that the machine inventory is empty; this screenshot is diagnostic.",
 		"screenshot": data_path.name,
 	})
 
 
-def remove_launcher(steps, driver, report, key_actions, mouse_position, block_target_type):
+def remove_launcher(steps, driver, report, block_query):
 	try:
-		if driver.screen_name() == LAUNCHER_SCREEN:
-			screen = driver.harness.getScreen()
-			fields = find_text_fields(screen)
-			origin = gui_origin(fields)
-			for slot_center in (MISSILE_SLOT_CENTER, BATTERY_SLOT_CENTER):
-				shift_click(driver.harness, offset_position(origin, slot_center), key_actions, mouse_position)
+		if driver.screen_name() != IN_WORLD_SCREEN:
 			steps.close_screen()
 			driver.wait_for_screen(IN_WORLD_SCREEN, timeout=SCREEN_CLOSE_TIMEOUT)
 	finally:
 		steps.run_chat_command("/clear @s")
-		objective = "ui{}".format(int(time.time() * 1000) % 1000000000000)
 		try:
-			steps.run_chat_commands(field_persistence_commands(objective))
-			click_result = right_click_target(driver)
-			persisted = not target_matches_launcher(click_result, block_target_type)
-			report.check("launcher field values persisted and item slots emptied after shift-click round-trip", persisted,
-				str(click_result.target))
+			before_check = icbm_ui_smoke.wait_for_block(driver.harness, block_query, LAUNCHER_BLOCK_ID)
+			report.check("the launcher remains at its test position before the final-state predicate",
+				icbm_ui_smoke.block_matches(before_check, LAUNCHER_BLOCK_ID), str(before_check))
+			steps.run_chat_commands(field_persistence_commands(STATE_OBJECTIVE))
+			state_after_predicate = icbm_ui_smoke.wait_for_block(driver.harness, block_query, "minecraft:air")
+			persisted = icbm_ui_smoke.block_matches(state_after_predicate, "minecraft:air")
+			report.check("launcher settings persisted and machine slots were empty", persisted,
+				"conditional server-side NBT predicate; block now {}".format(state_after_predicate.key))
 			result_path, _ = driver.screenshot("launcher_final_state_result")
 			report.check("the server-side launcher state result was captured", screenshot_is_saved(result_path),
 				str(result_path))
@@ -309,18 +368,22 @@ def remove_launcher(steps, driver, report, key_actions, mouse_position, block_ta
 			if driver.screen_name() != IN_WORLD_SCREEN:
 				steps.close_screen()
 				driver.wait_for_screen(IN_WORLD_SCREEN, timeout=SCREEN_CLOSE_TIMEOUT)
-			steps.run_chat_command("/scoreboard objectives remove {}".format(objective))
+			steps.run_chat_command("/scoreboard objectives remove {}".format(STATE_OBJECTIVE))
 			steps.run_chat_command(block_command("minecraft:air"))
-		right_click_target(driver)
 		still_in_world = driver.wait_for_screen(IN_WORLD_SCREEN, timeout=CLEANUP_VERIFY_TIMEOUT)
+		removed_block = icbm_ui_smoke.wait_for_block(driver.harness, block_query, "minecraft:air")
 		removed_path, _ = driver.screenshot("launcher_base_removed")
 		report.check("the launcher block was removed after its UI check",
-			still_in_world.screen == IN_WORLD_SCREEN, str(removed_path))
+			icbm_ui_smoke.block_matches(removed_block, "minecraft:air"), str(removed_block))
+		report.check("the world screen remained open after launcher cleanup",
+			still_in_world.screen == IN_WORLD_SCREEN, still_in_world.screen)
 		report.check("the launcher cleanup screenshot was saved", screenshot_is_saved(removed_path), str(removed_path))
 
 
 def make_launcher_base_ui_check(harness_steps, game_directory):
-	from testkit_harness.ttypes import KeyAction, MouseButtonAction, MousePosition, MouseTargetType
+	from testkit_harness.ttypes import BlockPosition, BlockQuery, MousePosition, MouseTargetType
+
+	block_query = BlockQuery(position=BlockPosition(*LAUNCHER_POSITION))
 
 	def check(container, harness, driver, report):
 		steps = harness_steps.HarnessSteps(harness, driver, report, game_directory=game_directory, screenshots=True)
@@ -337,11 +400,15 @@ def make_launcher_base_ui_check(harness_steps, game_directory):
 			report.note("world", {"name": icbm_ui_smoke.WORLD_NAME, "outcome": outcome})
 			steps.run_chat_commands(harness_steps.PEACEFUL_DAY_COMMANDS)
 			steps.run_chat_command(PLAYER_VIEW_COMMAND)
+			steps.run_chat_command(icbm_ui_smoke.CLEAR_NEARBY_ENTITIES_COMMAND)
 			steps.run_chat_command("/clear @s")
 			steps.run_chat_command("/replaceitem entity @s hotbar.0 icbm:battery 1")
 			steps.run_chat_command("/replaceitem entity @s hotbar.1 icbm:missile_explosive_condensed 1")
 			steps.run_chat_command(block_command(LAUNCHER_BLOCK_ID))
 			try:
+				placed_block = icbm_ui_smoke.wait_for_block(harness, block_query, LAUNCHER_BLOCK_ID)
+				report.check("the launcher block ID was confirmed at its test position",
+					icbm_ui_smoke.block_matches(placed_block, LAUNCHER_BLOCK_ID), str(placed_block))
 				placed_path, _ = driver.screenshot("launcher_base_placed")
 				report.check("the launcher base was placed at the test pad", screenshot_is_saved(placed_path),
 					str(placed_path))
@@ -359,11 +426,10 @@ def make_launcher_base_ui_check(harness_steps, game_directory):
 				origin = exercise_fields_and_controls(driver, report, MouseTargetType.SCREEN_ELEMENT)
 				capture_server_field_values(steps, driver, report, MouseTargetType.BLOCK)
 				origin = gui_origin(find_text_fields(driver.harness.getScreen()))
-				exercise_inventory_slots(origin, harness, driver, report, MouseButtonAction, KeyAction, MousePosition)
+				exercise_inventory_slots(origin, harness, driver, report, MousePosition)
 				capture_server_inventory_state(steps, driver, report)
 			finally:
-				remove_launcher(steps, driver, report, KeyAction, MousePosition,
-					MouseTargetType.BLOCK)
+				remove_launcher(steps, driver, report, block_query)
 
 			steps.save_and_quit()
 			report.check("the smoke world was saved", steps.world_saved(icbm_ui_smoke.WORLD_NAME))

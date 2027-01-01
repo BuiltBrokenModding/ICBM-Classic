@@ -1,19 +1,68 @@
 import unittest
 from types import SimpleNamespace
+from unittest.mock import patch
 
+from testkit_fakes import fake_harness_client
+from icbm_ui_smoke import container_slot_at, container_slot_description
 from icbm_launcher_base_ui import (
 	LAUNCHER_POSITION,
+	STATE_OBJECTIVE,
 	block_command,
 	block_data_command,
-	drag_item,
 	edit_integer_field,
 	field_persistence_commands,
+	field_texts,
 	find_text_fields,
-	shift_click,
+	item_in_launcher_slot,
+	launcher_slot_contents,
+	move_item,
+	wait_for_field_texts,
+	wait_for_item_move,
 )
 
 
+def text_screen(*texts):
+	return SimpleNamespace(elements=[SimpleNamespace(className="icbm.TextInput",
+		bounds=SimpleNamespace(startX=17 + index * 50, startY=17),
+		content=None if text is None else SimpleNamespace(text=text)) for index, text in enumerate(texts)])
+
+
 class LauncherBaseUiTest(unittest.TestCase):
+	def setUp(self):
+		modules = patch.dict("sys.modules", {"harness_client": fake_harness_client()})
+		modules.start()
+		self.addCleanup(modules.stop)
+
+	def test_launcher_slot_snapshot_maps_machine_and_hotbar_positions(self):
+		origin = (100, 50)
+		positions = ((197, 106), (250, 106), (134, 201), (116, 201))
+		item_keys = (None, None, "icbm:missile_explosive_condensed", "icbm:battery")
+		slots = []
+		for index, ((x, y), item_key) in enumerate(zip(positions, item_keys)):
+			stack = None if item_key is None else SimpleNamespace(item=SimpleNamespace(key=item_key), count=1)
+			slots.append(SimpleNamespace(index=index,
+				bounds=SimpleNamespace(startX=x - 8, startY=y - 8, endX=x + 8, endY=y + 8), stack=stack))
+		snapshot = SimpleNamespace(screen="GuiLauncherBase", slots=slots)
+
+		contents = launcher_slot_contents(snapshot, origin)
+
+		self.assertIsNone(item_in_launcher_slot(contents, "missile"))
+		self.assertIsNone(item_in_launcher_slot(contents, "battery"))
+		self.assertEqual("icbm:missile_explosive_condensed", item_in_launcher_slot(contents, "missileSource"))
+		self.assertEqual("icbm:battery", item_in_launcher_slot(contents, "batterySource"))
+
+	def test_container_slot_snapshot_matches_position_and_reports_stack(self):
+		slot = SimpleNamespace(
+			index=4,
+			bounds=SimpleNamespace(startX=20, startY=30, endX=36, endY=46),
+			stack=SimpleNamespace(item=SimpleNamespace(key="icbm:battery"), count=1),
+		)
+		snapshot = SimpleNamespace(screen="GuiLauncherBase", slots=[slot])
+
+		self.assertIs(slot, container_slot_at(snapshot, (28, 38)))
+		self.assertIsNone(container_slot_at(snapshot, (36, 38)))
+		self.assertEqual({"index": 4, "item": "icbm:battery", "count": 1}, container_slot_description(slot))
+
 	def test_text_fields_are_sorted_in_screen_order(self):
 		fields = [
 			SimpleNamespace(className="icbm.TextInput", bounds=SimpleNamespace(startX=127, startY=17)),
@@ -28,6 +77,23 @@ class LauncherBaseUiTest(unittest.TestCase):
 			[(field.bounds.startX, field.bounds.startY) for field in find_text_fields(
 				SimpleNamespace(elements=fields))],
 		)
+
+	def test_field_texts_reports_each_field_and_missing_content(self):
+		self.assertEqual(("16", "", None), field_texts(text_screen("16", "", None)))
+
+	def test_wait_for_field_texts_polls_until_the_screen_shows_the_values(self):
+		screens = [text_screen("3"), text_screen("16")]
+		harness = SimpleNamespace(getScreen=lambda: screens.pop(0))
+
+		with patch("icbm_launcher_base_ui.time.sleep"):
+			texts = wait_for_field_texts(harness, ("16",))
+
+		self.assertEqual(("16",), texts)
+
+	def test_wait_for_field_texts_returns_the_last_values_when_they_never_match(self):
+		harness = SimpleNamespace(getScreen=lambda: text_screen("3"))
+
+		self.assertEqual(("3",), wait_for_field_texts(harness, ("16",), timeout=0))
 
 	def test_integer_field_replaces_the_default_value(self):
 		class Driver:
@@ -53,58 +119,48 @@ class LauncherBaseUiTest(unittest.TestCase):
 			driver.actions,
 		)
 
-	def test_drag_item_releases_mouse_after_moving_between_slots(self):
+	def test_move_item_clicks_the_source_and_then_the_destination(self):
 		class Harness:
 			def __init__(self):
 				self.actions = []
 
-			def setMousePosition(self, x, y):
+			def setMousePosition(self, x, y, wait_millis):
 				self.actions.append(("move", x, y))
 
-			def sendMouseButtonEvent(self, button, action, position):
-				self.actions.append(("mouse", button, action, position))
-
-		harness = Harness()
-		actions = SimpleNamespace(PRESS=1, RELEASE=2)
-		position = lambda x, y: (x, y)
-
-		drag_item(harness, (20, 30), (40, 50), actions, position)
-
-		self.assertEqual(
-			[("move", 20, 30), ("mouse", 0, 1, (20, 30)), ("move", 40, 50), ("mouse", 0, 2, None)],
-			harness.actions,
-		)
-
-	def test_shift_click_holds_and_releases_shift_around_mouse_click(self):
-		class Harness:
-			def __init__(self):
-				self.actions = []
-
-			def setMousePosition(self, x, y):
-				self.actions.append(("move", x, y))
-
-			def sendKeyEvent(self, key, action, modifiers):
-				self.actions.append(("key", key, action, modifiers))
-
-			def clickMouseButton(self, button, position):
+			def clickMouseButton(self, button, position, wait_millis):
 				self.actions.append(("click", button, position))
 
 		harness = Harness()
-		key_actions = SimpleNamespace(PRESS=1, RELEASE=2)
 		position = lambda x, y: (x, y)
 
-		shift_click(harness, (70, 80), key_actions, position)
+		move_item(harness, (20, 30), (40, 50), position)
 
 		self.assertEqual(
-			[("move", 70, 80), ("key", 340, 1, 0), ("click", 0, (70, 80)), ("key", 340, 2, 0)],
+			[("move", 20, 30), ("click", 0, (20, 30)), ("move", 40, 50), ("click", 0, (40, 50))],
 			harness.actions,
 		)
+
+	def test_wait_for_item_move_polls_until_the_item_reaches_the_destination(self):
+		item = {"item": "icbm:battery"}
+		empty = {"item": None}
+		snapshots = [{"source": empty, "destination": empty}, {"source": empty, "destination": item}]
+		harness = SimpleNamespace(getContainerSlots=lambda: None)
+
+		with patch("icbm_launcher_base_ui.launcher_slot_contents", side_effect=snapshots), \
+				patch("icbm_launcher_base_ui.time.sleep"):
+			state = wait_for_item_move(harness, (0, 0), "source", "destination", "icbm:battery")
+
+		self.assertEqual(item, state["destination"])
 
 	def test_block_command_uses_the_single_launcher_position(self):
 		self.assertEqual((0, 4, 0), LAUNCHER_POSITION)
 		self.assertEqual("/setblock 0 4 0 icbm:launcher_base replace", block_command("icbm:launcher_base"))
 		self.assertEqual("/setblock 0 4 0 minecraft:air replace", block_command("minecraft:air"))
 		self.assertEqual("/data get block 0 4 0", block_data_command())
+
+	def test_state_commands_fit_in_the_chat_box(self):
+		for command in field_persistence_commands(STATE_OBJECTIVE):
+			self.assertLessEqual(len(command), 256, command)
 
 	def test_state_check_requires_expected_fields_and_empty_machine_slots(self):
 		self.assertEqual(
