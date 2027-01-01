@@ -3,7 +3,6 @@ package icbm.classic.content.blocks.launcher.cruise;
 import icbm.classic.api.ICBMClassicAPI;
 import icbm.classic.api.actions.cause.IActionCause;
 import icbm.classic.api.actions.cause.IActionSource;
-import icbm.classic.api.actions.status.ActionStatusTypes;
 import icbm.classic.api.actions.status.IActionStatus;
 import icbm.classic.api.launcher.ILauncherSolution;
 import icbm.classic.api.missiles.ICapabilityMissileStack;
@@ -80,7 +79,7 @@ public class CLauncherCapability extends LauncherBaseCapability {
 
         // Do pre-checks
         final IActionStatus preCheck = preCheckLaunch(target, cause);
-        if (preCheck.isType(ActionStatusTypes.BLOCKING)) {
+        if (preCheck.isBlocking()) {
             return preCheck;
         }
         else if (simulate) {
