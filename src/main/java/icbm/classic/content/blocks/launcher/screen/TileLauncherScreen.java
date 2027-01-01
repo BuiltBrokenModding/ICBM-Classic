@@ -104,7 +104,7 @@ public class TileLauncherScreen extends TileMachine implements ILauncherComponen
 
     @Override
     public void provideInformation(BiConsumer<String, Object> consumer) {
-        consumer.accept(NEEDS_POWER, ConfigMain.REQUIRES_POWER);
+        consumer.accept(NEEDS_POWER, ConfigMain.REQUIRES_POWER.get());
     }
 
     @Override

@@ -27,7 +27,7 @@ public class WorkerThread extends Thread
     @Override
     public void interrupt()
     {
-        if (ConfigDebug.DEBUG_THREADS)
+        if (ConfigDebug.DEBUG_THREADS.get())
         {
             ICBMClassic.logger().error(toString() + " was interrupted while running tasks",
                     new RuntimeException("Trace"));

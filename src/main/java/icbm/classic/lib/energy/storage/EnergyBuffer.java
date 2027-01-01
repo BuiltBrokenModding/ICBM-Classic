@@ -123,7 +123,7 @@ public class EnergyBuffer implements IEnergyStorage, INBTSerializable<IntNBT>
      * @return true if amount was consumed
      */
     public boolean consumePower(int amount, boolean simulate) {
-        return !ConfigMain.REQUIRES_POWER || extractEnergyInternal(amount, simulate) >= amount;
+        return !ConfigMain.REQUIRES_POWER.get() || extractEnergyInternal(amount, simulate) >= amount;
     }
 
     public ItemStack dischargeItem(ItemStack itemStack) {

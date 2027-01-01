@@ -99,7 +99,7 @@ public class BlastSonic extends Blast implements IBlastTickable
                 else
                 {
                     this.endBlast();
-                    if (ConfigDebug.DEBUG_THREADS)
+                    if (ConfigDebug.DEBUG_THREADS.get())
                     {
                         String msg = String.format("BlastSonic#doPostExplode() -> Thread failed to find blocks to edit. Either thread failed or no valid blocks were found in range." +
                                 "\nWorld = %s " +

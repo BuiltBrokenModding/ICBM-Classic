@@ -30,7 +30,7 @@ public abstract class FlightLogic  implements IMissileFlightLogic, IMissileFligh
             missile.switchFlightLogic(getNextStep());
         }
 
-        if(ConfigDebug.DEBUG_MISSILE_LOGIC) {
+        if(ConfigDebug.DEBUG_MISSILE_LOGIC.get()) {
             dumpInformation((str) -> ICBMClassic.logger().info(str));
         }
     }

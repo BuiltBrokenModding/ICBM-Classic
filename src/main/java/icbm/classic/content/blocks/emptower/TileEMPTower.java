@@ -129,7 +129,7 @@ public class TileEMPTower extends TileMachine implements IGuiTile, IMachineInfo,
 
     @Override
     public void provideInformation(BiConsumer<String, Object> consumer) {
-        consumer.accept(NEEDS_POWER, ConfigMain.REQUIRES_POWER); //TODO create constant file and helpers for common keys
+        consumer.accept(NEEDS_POWER, ConfigMain.REQUIRES_POWER.get()); //TODO create constant file and helpers for common keys
         consumer.accept(ENERGY_COST_TICK, getTickingCost()); //TODO implement a per tick upkeep
         consumer.accept(ENERGY_COST_ACTION, getFiringCost());
         consumer.accept(ENERGY_RECEIVE_LIMIT, ConfigEmpTower.ENERGY_INPUT);
@@ -268,7 +268,7 @@ public class TileEMPTower extends TileMachine implements IGuiTile, IMachineInfo,
 
     public float getChargePercentage()
     {
-        if(!ConfigMain.REQUIRES_POWER) {
+        if(!ConfigMain.REQUIRES_POWER.get()) {
             return 1;
         }
         return Math.max(0, Math.min(1, energyStorage.getEnergyStored() / (float) getFiringCost()));
@@ -276,14 +276,14 @@ public class TileEMPTower extends TileMachine implements IGuiTile, IMachineInfo,
 
     public int getFiringCost()
     {
-        if(!ConfigMain.REQUIRES_POWER) {
+        if(!ConfigMain.REQUIRES_POWER.get()) {
             return 0;
         }
         return range * range * ConfigEmpTower.ENERGY_COST_AREA;// TODO change this to scale exponentially by area to discourage large area EMPs
     }
 
     public int getTickingCost() {
-        if(!ConfigMain.REQUIRES_POWER) {
+        if(!ConfigMain.REQUIRES_POWER.get()) {
             return 0;
         }
         return  range * ConfigEmpTower.ENERGY_COST_TICKING;
@@ -329,7 +329,7 @@ public class TileEMPTower extends TileMachine implements IGuiTile, IMachineInfo,
 
     public boolean isReady()
     {
-        return getCooldown() <= 0 && (!ConfigMain.REQUIRES_POWER || this.energyStorage.consumePower(getFiringCost(), true));
+        return getCooldown() <= 0 && (!ConfigMain.REQUIRES_POWER.get() || this.energyStorage.consumePower(getFiringCost(), true));
     }
 
     public int getCooldown()

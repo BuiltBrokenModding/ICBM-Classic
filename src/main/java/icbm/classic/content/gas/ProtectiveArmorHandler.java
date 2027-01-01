@@ -23,7 +23,7 @@ public class ProtectiveArmorHandler {
         configList.setDefault(new ResourceLocation("atomicscience","hazmat_leggings"), 0.05f, 1);
         configList.setDefault(new ResourceLocation("atomicscience","hazmat_boots"), 0.05f, 1);
 
-        configList.load("icbmclassic/main/protective_armor/item_ratings", ConfigMain.protectiveArmor.ITEMS);
+        configList.load("icbmclassic-main/protective_armor/item_ratings", ConfigMain.ITEM_RATINGS.get().toArray(new String[0]));
     });
 
     public static void setup() {
@@ -41,7 +41,7 @@ public class ProtectiveArmorHandler {
 
     public static float getProtectionRating(LivingEntity entityLivingBase) {
 
-        if(ConfigMain.protectiveArmor.requireHelmet && entityLivingBase.getItemStackFromSlot(EquipmentSlotType.HEAD).isEmpty()) {
+        if(ConfigMain.REQUIRE_HELMET.get() && entityLivingBase.getItemStackFromSlot(EquipmentSlotType.HEAD).isEmpty()) {
             return 0;
         }
 

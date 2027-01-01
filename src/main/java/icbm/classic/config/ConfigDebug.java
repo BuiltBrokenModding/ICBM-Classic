@@ -1,30 +1,41 @@
 package icbm.classic.config;
 
+import net.minecraftforge.common.ForgeConfigSpec;
+
 /**
  *
  * Created by Dark(DarkGuardsman, Robin) on 4/10/2018.
  */
-//@Config(modid = ICBMConstants.DOMAIN, name = "icbmclassic/debug")
-//@Config.LangKey("config.icbmclassic:debug.title")
 public class ConfigDebug
 {
-    //@Config.Name("debug_threads")
-    //@Config.Comment("Enables extra console output to check the state of the explosive threads.")
-    public static boolean DEBUG_THREADS = false;
+    public static final ForgeConfigSpec SPEC;
 
-    //@Config.Name("debug_explosives")
-    //@Config.Comment("Enables extra console output to check the state of the explosive logic.")
-    public static boolean DEBUG_EXPLOSIVES = false;
+    public static final ForgeConfigSpec.BooleanValue DEBUG_THREADS;
+    public static final ForgeConfigSpec.BooleanValue DEBUG_EXPLOSIVES;
+    public static final ForgeConfigSpec.BooleanValue DEBUG_MISSILE_LAUNCHES;
+    public static final ForgeConfigSpec.BooleanValue DEBUG_MISSILE_LOGIC;
+    public static final ForgeConfigSpec.BooleanValue DEBUG_MISSILE_TRACKER;
 
-    //@Config.Name("debug_missile_launches")
-    //@Config.Comment("When enabled, all missile launches are logged, including target and origin coordinates.")
-    public static boolean DEBUG_MISSILE_LAUNCHES = false;
+    static
+    {
+        final ForgeConfigSpec.Builder builder = new ForgeConfigSpec.Builder();
 
-    //@Config.Name("debug_missile_logic")
-    //@Config.Comment("When enabled, missile logic will be logged, including flight steps and target changes.")
-    public static boolean DEBUG_MISSILE_LOGIC = false;
+        DEBUG_THREADS = builder
+            .comment("Enables extra console output to check the state of the explosive threads.")
+            .define("debug_threads", false);
+        DEBUG_EXPLOSIVES = builder
+            .comment("Enables extra console output to check the state of the explosive logic.")
+            .define("debug_explosives", false);
+        DEBUG_MISSILE_LAUNCHES = builder
+            .comment("When enabled, all missile launches are logged, including target and origin coordinates.")
+            .define("debug_missile_launches", false);
+        DEBUG_MISSILE_LOGIC = builder
+            .comment("When enabled, missile logic will be logged, including flight steps and target changes.")
+            .define("debug_missile_logic", false);
+        DEBUG_MISSILE_TRACKER = builder
+            .comment("When enabled, additional debug output is written to the console regarding the missile tracker.")
+            .define("debug_missile_tracker", false);
 
-    //@Config.Name("debug_missile_tracker")
-    //@Config.Comment("When enabled, additional debug output is written to the console regarding the missile tracker.")
-    public static boolean DEBUG_MISSILE_TRACKER = false;
+        SPEC = builder.build();
+    }
 }

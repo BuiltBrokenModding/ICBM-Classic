@@ -123,7 +123,7 @@ public class ThreadLargeExplosion extends ThreadExplosion
             }
         }
 
-        if (ConfigDebug.DEBUG_THREADS)
+        if (ConfigDebug.DEBUG_THREADS.get())
         {
             time = System.nanoTime() - time;
             String timeString = StringHelpers.formatNanoTime(time);

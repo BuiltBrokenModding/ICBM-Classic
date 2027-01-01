@@ -25,6 +25,8 @@ too but are not repeated here.
 * Renamed: "Defuser" item to "Deactivation Tool" (functionality unchanged for now; intended to be
   expanded to work on more than EOD-flagged blocks/entities)
 * Changed: block drops for ICBM blocks now use vanilla loot tables instead of hardcoded drop logic
+* Changed: main, client, and debug configs are now `icbmclassic-*.toml` files; main and debug are
+  per world in `serverconfig`. Other settings are not configurable yet
 
 ### Dev Facing Changes
 

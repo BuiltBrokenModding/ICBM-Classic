@@ -10,6 +10,7 @@ This index is for human contributors and coding agents working on ICBM Classic. 
 | [Development Setup](../development-setup.md)                     | Setting up a machine, building, or running the game                   |
 | [Project Layout](project-layout.md)                              | Finding where code, resources, registrations, and the API live        |
 | [Test Writing Practices](testing.md)                             | Adding or changing tests                                              |
+| [Config Files](config.md)                                        | Porting or adding settings                                            |
 | [Container Menu and Inventory Practices](containers.md)          | Changing container menus, slots, or inventory screens                 |
 | [Development Tools](tools.md)                                    | Running Markdown lint and other tooling                               |
 | [Markdown Lint Configuration](markdown-lint.md)                  | Editing Markdown and needing this project's lint settings             |

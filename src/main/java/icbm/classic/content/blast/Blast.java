@@ -493,7 +493,7 @@ public abstract class Blast extends Explosion implements IBlastInit, IBlastResto
     protected void createAndStartThread(ThreadExplosion thread)
     {
         //Debug
-        if (ConfigDebug.DEBUG_THREADS)
+        if (ConfigDebug.DEBUG_THREADS.get())
         {
             ICBMClassic.logger().info("Blast#createAndStartThread(" + thread + ") -> Thread set");
         }
@@ -513,7 +513,7 @@ public abstract class Blast extends Explosion implements IBlastInit, IBlastResto
         this.thread.start();
 
         //Debug
-        if (ConfigDebug.DEBUG_THREADS)
+        if (ConfigDebug.DEBUG_THREADS.get())
         {
             ICBMClassic.logger().info("Blast#createAndStartThread(" + thread + ") -> Thread started: " + thread.isAlive());
         }
@@ -532,7 +532,7 @@ public abstract class Blast extends Explosion implements IBlastInit, IBlastResto
     public synchronized void markThreadCompleted(ThreadExplosion exThread) //This method is a work around for thread instance going null
     {
         //Debug
-        if (ConfigDebug.DEBUG_THREADS)
+        if (ConfigDebug.DEBUG_THREADS.get())
         {
             ICBMClassic.logger().info("Blast#markThreadCompleted(" + exThread + ") -> Thread responded that is has completed, Blast: " + this);
         }

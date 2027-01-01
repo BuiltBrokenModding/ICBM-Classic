@@ -54,7 +54,7 @@ public class MissileTrackerWorld extends WorldSavedData
      */
     void simulateMissile(EntityExplosiveMissile missile)
     {
-        if(ConfigDebug.DEBUG_MISSILE_TRACKER) {
+        if(ConfigDebug.DEBUG_MISSILE_TRACKER.get()) {
             final String formatted = String.format("MissileTracker[%s]: Simulating missile: %s",
                 missile.world.getDimension().getType().getId(),
                 missile
@@ -127,7 +127,7 @@ public class MissileTrackerWorld extends WorldSavedData
                 else //If we aren't at the target location then simulate it for another tick
                 {
                     missile.ticksLeftToTarget--;
-                    if(ConfigDebug.DEBUG_MISSILE_TRACKER)
+                    if(ConfigDebug.DEBUG_MISSILE_TRACKER.get())
                         ICBMClassic.logger().log(Level.INFO,"MissileTracker Missile ["+mIndex+"]: Simulation ticks left: "+missile.ticksLeftToTarget);
                 }
                 mIndex++;
@@ -186,7 +186,7 @@ public class MissileTrackerWorld extends WorldSavedData
         //Spawn entity
         missile.world.addEntity(missile);
 
-        if(ConfigDebug.DEBUG_MISSILE_TRACKER)
+        if(ConfigDebug.DEBUG_MISSILE_TRACKER.get())
             ICBMClassic.logger().info("MissileTracker[{}]: Missile spawned by missile tracker: {}", missile.world.getDimension().toString(), missile);
     }
 

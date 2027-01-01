@@ -38,7 +38,7 @@ public class BlastContagious extends BlastGasBase
 
     @Override
     protected float minGasProtection() {
-        return ConfigMain.protectiveArmor.minProtectionViralGas;
+        return ConfigMain.MIN_VIRAL_GAS_PROTECTION.get().floatValue();
     }
 
     @Override

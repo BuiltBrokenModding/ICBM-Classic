@@ -35,7 +35,7 @@ public class BlastChemical extends BlastGasBase
 
     @Override
     protected float minGasProtection() {
-        return ConfigMain.protectiveArmor.minProtectionChemicalGas;
+        return ConfigMain.MIN_CHEMICAL_GAS_PROTECTION.get().floatValue();
     }
 
     @Override

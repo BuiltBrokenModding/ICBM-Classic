@@ -28,7 +28,7 @@ public class BlastDebilitation extends BlastGasBase
 
     @Override
     protected float minGasProtection() {
-        return ConfigMain.protectiveArmor.minProtectionDebilitationGas;
+        return ConfigMain.MIN_DEBILITATION_GAS_PROTECTION.get().floatValue();
     }
 
     @Override

@@ -46,7 +46,7 @@ public abstract class ThreadExplosion extends Thread //TODO replace with worker 
     @Override
     public void interrupt()
     {
-        if (ConfigDebug.DEBUG_THREADS)
+        if (ConfigDebug.DEBUG_THREADS.get())
         {
             String msg = String.format("ThreadExplosion#interrupt() \nBlast = %s\nPosition = %s\nRadius = %s",
                     blast != null ? blast : "null", blast != null ? position : "null", radius);
@@ -60,7 +60,7 @@ public abstract class ThreadExplosion extends Thread //TODO replace with worker 
     public final void run()
     {
         //Debug
-        if (ConfigDebug.DEBUG_THREADS)
+        if (ConfigDebug.DEBUG_THREADS.get())
         {
             ICBMClassic.logger().info(String.format("ThreadExplosion#run() -> start \nBlast = %s\nPosition = %s\nRadius = %s", blast, position, radius));
         }
@@ -88,7 +88,7 @@ public abstract class ThreadExplosion extends Thread //TODO replace with worker 
         this.blast.markThreadCompleted(this);
 
         //Debug
-        if (ConfigDebug.DEBUG_THREADS)
+        if (ConfigDebug.DEBUG_THREADS.get())
         {
             ICBMClassic.logger().info(String.format("ThreadExplosion#run() -> end \nBlast = %s\nPosition = %s\nRadius = %s", blast, position, radius));
         }
@@ -99,7 +99,7 @@ public abstract class ThreadExplosion extends Thread //TODO replace with worker 
         kill = true;
 
         //Debug
-        if (ConfigDebug.DEBUG_THREADS)
+        if (ConfigDebug.DEBUG_THREADS.get())
         {
             ICBMClassic.logger().info(String.format("ThreadExplosion#kill() \nBlast = %s\nPosition = %s\nRadius = %s", blast, position, radius));
         }

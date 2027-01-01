@@ -88,7 +88,7 @@ public class BlockRadioactive extends Block {
         for (LivingEntity entity : entities) {
             if (random.nextFloat() < ConfigBlocks.radioactive.decayEffectChance) {
                 float protection = ProtectiveArmorHandler.getProtectionRating(entity);
-                if (protection < ConfigMain.protectiveArmor.minProtectionRadiation || protection < random.nextFloat()) {
+                if (protection < ConfigMain.MIN_RADIATION_PROTECTION.get() || protection < random.nextFloat()) {
                     //TODO randomize damage
                     //TODO scale damage by protection percentage
                     //TODO scale damage by range

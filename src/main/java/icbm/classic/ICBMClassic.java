@@ -11,6 +11,7 @@ import icbm.classic.client.ClientProxy;
 import icbm.classic.client.ClientReg;
 import icbm.classic.client.ICBMCreativeTab;
 import icbm.classic.command.ICBMCommands;
+import icbm.classic.config.ConfigRegistry;
 import icbm.classic.config.ConfigThread;
 import icbm.classic.content.blast.caps.CapabilityBlast;
 import icbm.classic.content.blast.caps.CapabilityBlastVelocity;
@@ -140,7 +141,7 @@ public class ICBMClassic
 
 		//TODO  modEventBus.addListener(EventPriority.LOW, this::addCustomRegistryDeferredRegisters);
 
-		//TODO ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, Config.SPEC);
+		ConfigRegistry.register(modBus);
 	}
 
 	// TODO split to a seperate datagen module

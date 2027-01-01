@@ -1,17 +1,28 @@
 package icbm.classic.config;
 
+import net.minecraftforge.common.ForgeConfigSpec;
+
 /**
  * Client only settings
  */
-//@Config(modid = ICBMConstants.DOMAIN, name = "icbmclassic/client")
-//@Config.LangKey("config.icbmclassic:client.title")
 public class ConfigClient
 {
-    //@Config.Name("missile_engine_smoke")
-    //@Config.Comment("Enables engine smoke effect for missiles")
-    public static boolean MISSILE_ENGINE_SMOKE = true;
+    public static final ForgeConfigSpec SPEC;
 
-    //@Config.Name("missile_launch_smoke")
-    //@Config.Comment("Enables smoke effect for launched missiles")
-    public static boolean MISSILE_LAUNCH_SMOKE = true;
+    public static final ForgeConfigSpec.BooleanValue MISSILE_ENGINE_SMOKE;
+    public static final ForgeConfigSpec.BooleanValue MISSILE_LAUNCH_SMOKE;
+
+    static
+    {
+        final ForgeConfigSpec.Builder builder = new ForgeConfigSpec.Builder();
+
+        MISSILE_ENGINE_SMOKE = builder
+            .comment("Enables engine smoke effect for missiles")
+            .define("missile_engine_smoke", true);
+        MISSILE_LAUNCH_SMOKE = builder
+            .comment("Enables smoke effect for launched missiles")
+            .define("missile_launch_smoke", true);
+
+        SPEC = builder.build();
+    }
 }

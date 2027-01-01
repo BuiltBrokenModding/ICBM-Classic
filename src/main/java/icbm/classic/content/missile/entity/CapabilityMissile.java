@@ -73,7 +73,7 @@ public class CapabilityMissile implements IMissile, INBTSerializable<CompoundNBT
 
     @Override
     public void switchFlightLogic(IMissileFlightLogic logic) {
-        if(ConfigDebug.DEBUG_MISSILE_LOGIC) {
+        if(ConfigDebug.DEBUG_MISSILE_LOGIC.get()) {
             // TODO move to event system
             ICBMClassic.logger().info(this + ": Switching flight logic from '" + getFlightLogic() + "' to '" + logic + "'");
         }
@@ -126,7 +126,7 @@ public class CapabilityMissile implements IMissile, INBTSerializable<CompoundNBT
             1F, (1.0F + CalculationHelpers.randFloatRange(getMissileEntity().world.rand, 0.2F)) * 0.7F, true);
 
 
-        if (ConfigDebug.DEBUG_MISSILE_LAUNCHES)
+        if (ConfigDebug.DEBUG_MISSILE_LAUNCHES.get())
         {
             ICBMClassic.logger().info(
                 String.format("Missile(%s): Launch triggered of type[%s] starting from '%s' and aimed at `%s`",

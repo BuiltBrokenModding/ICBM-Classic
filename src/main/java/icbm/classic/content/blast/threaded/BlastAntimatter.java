@@ -55,7 +55,7 @@ public class BlastAntimatter extends BlastThreaded
             }
         });
         time = System.currentTimeMillis() - time;
-        if(ConfigDebug.DEBUG_EXPLOSIVES) {
+        if(ConfigDebug.DEBUG_EXPLOSIVES.get()) {
             ICBMClassic.logger().info("Antimatter: thread calculations ran in " + time + "ms");
         }
         return false;
@@ -74,7 +74,7 @@ public class BlastAntimatter extends BlastThreaded
             edits.sort(buildSorter());
 
             time = System.currentTimeMillis() - time;
-            if(ConfigDebug.DEBUG_EXPLOSIVES) {
+            if(ConfigDebug.DEBUG_EXPLOSIVES.get()) {
                 ICBMClassic.logger().info("Antimatter: sorting blocks ran in " + time + "ms");
             }
 
@@ -87,7 +87,7 @@ public class BlastAntimatter extends BlastThreaded
                     .collect(Collectors.toList());
 
             time = System.currentTimeMillis() - time;
-            if(ConfigDebug.DEBUG_EXPLOSIVES) {
+            if(ConfigDebug.DEBUG_EXPLOSIVES.get()) {
                 ICBMClassic.logger().info("Antimatter: filtering first edits ran in " + time + "ms");
             }
 
@@ -104,7 +104,7 @@ public class BlastAntimatter extends BlastThreaded
         removeFirst.forEach(blockPos -> world.setBlockState(blockPos, replaceState, 2));
 
         time = System.currentTimeMillis() - time;
-        if(ConfigDebug.DEBUG_EXPLOSIVES) {
+        if(ConfigDebug.DEBUG_EXPLOSIVES.get()) {
             ICBMClassic.logger().info("Antimatter: remove#first blocks ran in " + time + "ms,  edits:" + removeFirst.size());
         }
 
@@ -114,7 +114,7 @@ public class BlastAntimatter extends BlastThreaded
         BlockEditHandler.queue(world, edits, this::destroyBlock);
 
         time = System.currentTimeMillis() - time;
-        if(ConfigDebug.DEBUG_EXPLOSIVES) {
+        if(ConfigDebug.DEBUG_EXPLOSIVES.get()) {
             ICBMClassic.logger().info("Antimatter: remove#second ran in " + time + "ms,  edits:" + edits.size());
         }
 

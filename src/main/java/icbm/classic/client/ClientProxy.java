@@ -86,7 +86,7 @@ public class ClientProxy
 
     public void spawnMissileSmoke(Entity entity, IMissileFlightLogic flightLogic, int ticksInAir)
     {
-        if (entity.world.isRemote && ConfigClient.MISSILE_ENGINE_SMOKE)
+        if (entity.world.isRemote && ConfigClient.MISSILE_ENGINE_SMOKE.get())
         {
             final double smokeVelocityScale = 0.5f;
             final double smokeRandomPercent = 0.025;
@@ -132,7 +132,7 @@ public class ClientProxy
 
     public void spawnPadSmoke(Entity entity, IMissileFlightLogic flightLogic, int ticksInAir)
     {
-        if(ConfigClient.MISSILE_LAUNCH_SMOKE) {
+        if(ConfigClient.MISSILE_LAUNCH_SMOKE.get()) {
             final World world = entity.world;
             final Random random = world.rand;
 

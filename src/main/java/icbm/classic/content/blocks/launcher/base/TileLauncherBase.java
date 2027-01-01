@@ -162,7 +162,7 @@ public class TileLauncherBase extends TileMachine implements ILauncherComponent,
 
     @Override
     public void provideInformation(BiConsumer<String, Object> consumer) {
-        consumer.accept(NEEDS_POWER, ConfigMain.REQUIRES_POWER);
+        consumer.accept(NEEDS_POWER, ConfigMain.REQUIRES_POWER.get());
         consumer.accept(ENERGY_COST_ACTION, getFiringCost());
         consumer.accept("MAX_RANGE", ConfigLauncher.RANGE); //TODO min range
         consumer.accept("INACCURACY_BASE", ConfigLauncher.MIN_INACCURACY);

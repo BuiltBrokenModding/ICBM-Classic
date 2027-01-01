@@ -167,7 +167,7 @@ public class TileCruiseLauncher extends TileMachine implements IGuiTile, ILaunch
 
     @Override
     public void provideInformation(BiConsumer<String, Object> consumer) {
-        consumer.accept("NEEDS_POWER", ConfigMain.REQUIRES_POWER);
+        consumer.accept("NEEDS_POWER", ConfigMain.REQUIRES_POWER.get());
         consumer.accept("ENERGY_COST_ACTION", getFiringCost());
     }
 
