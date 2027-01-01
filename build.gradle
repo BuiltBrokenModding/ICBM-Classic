@@ -110,10 +110,10 @@ dependencies {
     testImplementation 'org.junit.jupiter:junit-jupiter-api:5.8.2'
     testImplementation 'org.junit.jupiter:junit-jupiter-params:5.8.2'
     testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:5.8.2'
-    testImplementation fg.deobf('com.builtbroken.modding.mc:testkit-forge:1.6.0-SNAPSHOT.20270101T002028968')
-    runtimeOnly fg.deobf('com.builtbroken.modding.mc:testkit-harness-forge:1.6.0-SNAPSHOT.20270101T002028968')
+    testImplementation fg.deobf('com.builtbroken.modding.mc:testkit-forge:1.6.0-SNAPSHOT.20270101T175232949')
+    runtimeOnly fg.deobf('com.builtbroken.modding.mc:testkit-harness-forge:1.6.0-SNAPSHOT.20270101T175232949')
     runtimeOnly 'org.apache.thrift:libthrift:0.19.0'
-    testkitPython 'com.builtbroken.modding.mc:testkit-harness-forge:1.6.0-SNAPSHOT.20270101T002028968:python@zip'
+    testkitPython 'com.builtbroken.modding.mc:testkit-harness-forge:1.6.0-SNAPSHOT.20270101T175232949:python@zip'
 
     //Resource injector
     // https://hosuaby.github.io/inject-resources/0.3.2/asciidoc/#inject-resources-junit-jupiter
