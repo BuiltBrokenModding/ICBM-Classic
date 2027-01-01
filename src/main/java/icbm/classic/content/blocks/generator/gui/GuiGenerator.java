@@ -6,7 +6,7 @@ import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.text.ITextComponent;
 
 public class GuiGenerator extends GuiContainerBase<ContainerGenerator> {
-    private static final ResourceLocation TEXTURE = new ResourceLocation("minecraft", "textures/gui/container/furnace.png");
+    private static final ResourceLocation TEXTURE = new ResourceLocation("icbm", "textures/gui/gui_generator.png");
 
     public GuiGenerator(ContainerGenerator container, PlayerInventory inventory, ITextComponent title) {
         super(container, inventory, title);
