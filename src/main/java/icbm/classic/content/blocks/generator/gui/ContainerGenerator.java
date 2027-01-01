@@ -15,8 +15,8 @@ public class ContainerGenerator extends ContainerBase<TileGenerator> {
     private static final int PLAYER_INVENTORY_START_SLOT_INDEX = FUEL_SLOT_INDEX + 1;
     private static final int PLAYER_INVENTORY_SLOT_COUNT = 36;
     private static final int PLAYER_INVENTORY_END_SLOT_INDEX_EXCLUSIVE = PLAYER_INVENTORY_START_SLOT_INDEX + PLAYER_INVENTORY_SLOT_COUNT;
-    private static final int FUEL_SLOT_X = 56;
-    private static final int FUEL_SLOT_Y = 53;
+    private static final int FUEL_SLOT_X = 79;
+    private static final int FUEL_SLOT_Y = 55;
 
     public ContainerGenerator(int id, PlayerEntity player, TileGenerator generator) {
         this(ContainerReg.GENERATOR.get(), id, player, generator, generator.inventory);

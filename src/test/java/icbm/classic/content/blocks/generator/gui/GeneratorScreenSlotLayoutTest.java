@@ -15,8 +15,8 @@ import static icbm.classic.content.blocks.generator.gui.GeneratorMenuTestHelper.
 import static icbm.classic.content.blocks.generator.gui.GeneratorMenuTestHelper.tearDown;
 
 class GeneratorScreenSlotLayoutTest {
-    private static final int FUEL_SLOT_X = 56;
-    private static final int FUEL_SLOT_Y = 53;
+    private static final int FUEL_SLOT_X = 79;
+    private static final int FUEL_SLOT_Y = 55;
     private static final int PLAYER_INVENTORY_X = 8;
     private static final int PLAYER_INVENTORY_Y = 84;
 

@@ -17,7 +17,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 class GeneratorScreenTextureTest {
-    private static final String TEXTURE_PATH = "textures/gui/container/gui_generator.png";
+    private static final String TEXTURE_PATH = "textures/gui/gui_generator.png";
 
     @BeforeAll
     static void initialize() {
