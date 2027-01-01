@@ -1,13 +1,4 @@
 {
   "mcpServers": {
-    "minecraft-mod-mcp": {
-      "command": "cmd",
-      "args": [
-        "/c",
-        "npx",
-        "--yes",
-        "minecraft-mod-mcp@0.4.40"
-      ]
-    }
   }
 }

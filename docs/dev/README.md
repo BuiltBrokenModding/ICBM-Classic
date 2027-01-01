@@ -14,12 +14,7 @@ This index is for human contributors and coding agents working on ICBM Classic. 
 | [Container Menu and Inventory Practices](containers.md)          | Changing container menus, slots, or inventory screens                 |
 | [Development Tools](tools.md)                                    | Running Markdown lint and other tooling                               |
 | [Markdown Lint Configuration](markdown-lint.md)                  | Editing Markdown and needing this project's lint settings             |
-| [Test Playbooks](test-playbooks.md)                              | Creating or maintaining repeatable manual and UI test procedures      |
 | [Policies](../policies/README.md)                                | Before contributing, especially AI usage, ports, and pull requests    |
-
-For repeatable, non-destructive Minecraft client checks, see the [Minecraft UI Smoke Suite](../tests/minecraft-ui-smoke-suite.md) and its individual [UI test playbooks](../tests/playbooks/).
-
-For configured game-control bridge use, see the [Minecraft Mod MCP guide](minecraft-mod-mcp.md).
 
 ## Run the TestKit client in a container
 
@@ -60,7 +55,6 @@ The repository is required for this project. If it is not cloned, agents must st
 | `development/git-hooks`            | Storing and enabling Git hooks, and staged-only checks                      |
 | `development/markdown`             | Writing rules (facts with sources, small files) and Markdown linting        |
 | `development/agent-workflow`       | Which pages apply to which files, work logs, and local notes                |
-| `minecraft/mcp-ui-testing.md`      | Driving a development client through Minecraft Mod MCP                      |
 | `minecraft/forge`                  | Forge `build.gradle` setup and decoupled custom recipes                     |
 | `minecraft/forge/1.14`             | Forge 1.14 containers, registries, testing, and Java 8 Gradle notes         |
 

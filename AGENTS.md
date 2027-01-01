@@ -41,7 +41,7 @@ The rules are not all loaded for every task. Read only the pages that match the 
 * Tests in `src/test/java`: read `development/testing`, `development/junit5`, and `minecraft/forge/1.14/testing.md`.
 * `build.gradle` and `gradle.properties`: read `minecraft/forge/build-gradle.md`.
 * Markdown only (`docs/`, `README.md`, `AGENTS.md`): no code rules and no test-driven workflow. Read `development/markdown`, which links the [writing guidance](https://github.com/DarkGuardsman/Minecraft-Modding-Guidance/blob/main/AGENTS.md#writing-style-facts-with-sources) (facts with sources, small focused files, reference documents). Follow the project docs and run `gradlew markdownlint`.
-* Manual test playbooks or in-game UI testing (`docs/tests`): read `development/testing/playbooks.md` and `minecraft/mcp-ui-testing.md`.
+* Manual test playbooks: read `development/testing/playbooks.md`.
 * Git hook scripts in `scripts/`: read `development/git-hooks`.
 * Creating a commit: read `development/conventional-commits`.
 
@@ -55,7 +55,7 @@ Check `.scratch/USER_NOTES.md` (if present) at the start of a session for user-s
 
 Shared contributor and coding-agent guidance for this project lives in `docs/dev/`; start at [the developer guide index](docs/dev/README.md) for the project layout, the shared coding guidance, and the verification checklist. Follow [the test-writing practices](docs/dev/testing.md) when adding tests, and [the container menu and inventory practices](docs/dev/containers.md) for container-specific guidance.
 
-For agent-driven Minecraft UI interactions, follow the [Minecraft Mod MCP skill](.junie/skills/minecraft-mod-mcp/SKILL.md) and its [human-readable developer guide](docs/dev/minecraft-mod-mcp.md).
+For automated live-client testing, follow the [TestKit container instructions](docs/dev/README.md#run-the-testkit-client-in-a-container).
 
 ## Work Logging: `.scratch/ai-work-log`
 
