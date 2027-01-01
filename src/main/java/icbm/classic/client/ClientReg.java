@@ -10,6 +10,7 @@ import icbm.classic.content.blocks.emptower.TESREmpTower;
 import icbm.classic.content.blocks.emptower.TileEMPTower;
 import icbm.classic.content.blocks.emptower.TileEmpTowerFake;
 import icbm.classic.content.blocks.emptower.gui.GuiEMPTower;
+import icbm.classic.content.blocks.generator.gui.GuiGenerator;
 import icbm.classic.content.blocks.launcher.base.TESRLauncherBase;
 import icbm.classic.content.blocks.launcher.base.TileLauncherBase;
 import icbm.classic.content.blocks.launcher.base.gui.GuiLauncherBase;
@@ -123,6 +124,7 @@ public class ClientReg {
 
     public static void registerScreens() {
         ScreenManager.registerFactory(ContainerReg.EMP_TOWER_BASE.get(), GuiEMPTower::new);
+        ScreenManager.registerFactory(ContainerReg.GENERATOR.get(), GuiGenerator::new);
         ScreenManager.registerFactory(ContainerReg.RADAR_STATION.get(), GuiRadarStation::new);
         ScreenManager.registerFactory(ContainerReg.LAUNCHER_BASE.get(), GuiLauncherBase::new);
         ScreenManager.registerFactory(ContainerReg.LAUNCHER_SCREEN.get(), GuiLauncherScreen::new);

@@ -44,4 +44,12 @@ public class BlockGeneratorTest {
 
         Assertions.assertTrue(generator.hasTileEntity(generator.getDefaultState()));
     }
+
+    @Test
+    @DisplayName("opens the generator menu when activated")
+    public void opensMenuWhenActivated() {
+        BlockGenerator generator = new BlockGenerator(Block.Properties.from(Blocks.FURNACE));
+
+        GuiInteractionTestHelper.assertOpensMenu(generator, mock(TileGenerator.class));
+    }
 }

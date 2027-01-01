@@ -1,5 +1,6 @@
 package icbm.classic.content.blocks;
 
+import net.minecraft.inventory.container.INamedContainerProvider;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
@@ -61,6 +62,14 @@ public class TileGeneratorTest {
         TileGenerator generator = new TileGenerator(mock(TileEntityType.class));
 
         assertTrue(generator.getCapability(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY, null).isPresent());
+    }
+
+    @Test
+    @DisplayName("provides a named container for its menu")
+    public void providesNamedContainer() {
+        TileGenerator generator = new TileGenerator(mock(TileEntityType.class));
+
+        assertTrue(generator instanceof INamedContainerProvider);
     }
 
     @Test

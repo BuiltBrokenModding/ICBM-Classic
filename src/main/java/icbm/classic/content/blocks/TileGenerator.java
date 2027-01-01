@@ -1,9 +1,15 @@
 package icbm.classic.content.blocks;
 
+import icbm.classic.content.blocks.generator.gui.ContainerGenerator;
+import icbm.classic.content.reg.ContainerReg;
 import icbm.classic.content.reg.TileReg;
 import icbm.classic.lib.energy.storage.EnergyBuffer;
 import icbm.classic.prefab.inventory.InventorySlot;
 import icbm.classic.prefab.inventory.InventoryWithSlots;
+import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.entity.player.PlayerInventory;
+import net.minecraft.inventory.container.Container;
+import net.minecraft.inventory.container.INamedContainerProvider;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.CompoundNBT;
 import net.minecraft.tileentity.FurnaceTileEntity;
@@ -11,6 +17,8 @@ import net.minecraft.tileentity.ITickableTileEntity;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.tileentity.TileEntityType;
 import net.minecraft.util.Direction;
+import net.minecraft.util.text.ITextComponent;
+import net.minecraft.util.text.TranslationTextComponent;
 import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.common.util.LazyOptional;
 import net.minecraftforge.energy.CapabilityEnergy;
@@ -20,7 +28,7 @@ import net.minecraftforge.items.IItemHandler;
 
 import javax.annotation.Nullable;
 
-public class TileGenerator extends TileEntity implements ITickableTileEntity {
+public class TileGenerator extends TileEntity implements ITickableTileEntity, INamedContainerProvider {
 
     private static final String NBT_INVENTORY = "inventory";
     private static final String NBT_BURN_TIME = "burnTime";
@@ -29,6 +37,8 @@ public class TileGenerator extends TileEntity implements ITickableTileEntity {
     private static final int ENERGY_PER_TICK = 50;
     private static final int COAL_BURN_TIME = 1600;
     private static final int ENERGY_CAPACITY = ENERGY_PER_TICK * COAL_BURN_TIME;
+
+    private static final ITextComponent DISPLAY_NAME = new TranslationTextComponent("block.icbm.generator");
 
     private int burnTime;
 
@@ -104,6 +114,17 @@ public class TileGenerator extends TileEntity implements ITickableTileEntity {
 
     public int getBurnTime() {
         return burnTime;
+    }
+
+    @Override
+    public ITextComponent getDisplayName() {
+        return DISPLAY_NAME;
+    }
+
+    @Nullable
+    @Override
+    public Container createMenu(int windowId, PlayerInventory inventory, PlayerEntity player) {
+        return new ContainerGenerator(windowId, player, this);
     }
 
     @Override
